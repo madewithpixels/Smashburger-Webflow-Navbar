@@ -37,6 +37,12 @@
   touch-action: manipulation;
   user-select: none;
 }
+:where(summary[data-mwp-trigger])::-webkit-details-marker {
+  display: none;
+}
+:where(summary[data-mwp-trigger])::marker {
+  content: "";
+}
 :where([data-mwp-trigger] > *) {
   pointer-events: none;
 }

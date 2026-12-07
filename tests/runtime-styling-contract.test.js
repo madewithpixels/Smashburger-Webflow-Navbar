@@ -96,6 +96,7 @@ test('build guard visits nested grouping rules beyond media queries', () => {
 
 test('display behavior exceptions require the behavior selector itself', () => {
   const genuineBehavior = [
+    ':where(summary[data-mwp-trigger])::-webkit-details-marker{display:none}',
     '[data-mwp-navbar][data-mwp-collapsed="false"] [data-mwp-trigger]{display:none}',
     '[data-mwp-submenu]:not([open]) > .sb-nav-submenu-list{display:none}',
     '[data-mwp-navbar][data-icon-lines="2"] [data-mwp-line]:nth-child(2){display:none}'
@@ -103,6 +104,8 @@ test('display behavior exceptions require the behavior selector itself', () => {
   for (const snippet of genuineBehavior) assert.deepEqual(violations(snippet), [], snippet);
 
   const broadMentions = [
+    'summary[data-mwp-trigger]{display:none}',
+    ':where(summary[data-mwp-trigger])::-webkit-details-marker{display:block}',
     '#site [data-mwp-navbar][data-mwp-collapsed="false"] [data-mwp-trigger]{display:none}',
     '#site [data-mwp-submenu] [data-mwp-panel]{display:none}',
     '#site [data-icon-lines="2"] [data-mwp-line]:nth-child(2){display:none}'

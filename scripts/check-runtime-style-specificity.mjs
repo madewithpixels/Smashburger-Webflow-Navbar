@@ -30,7 +30,7 @@ export function violations(css, label = 'CSS') {
       if (!rule.selectorText || !authorTargets.test(rule.selectorText)) continue;
       const properties = [...authorProperties].filter(property => rule.style.getPropertyValue(property));
       const displayBehavior = properties.length === 1 && properties[0] === 'display'
-        && isDisplayBehavior(rule.selectorText.trim());
+        && isDisplayBehavior(rule.selectorText.trim(), rule.style.getPropertyValue('display'));
       if (displayBehavior) continue;
       if (properties.length && !isZeroSpecificity(rule.selectorText.trim())) {
         bad.push(`${label}: ${properties.join(', ')} — ${rule.selectorText}`);
@@ -42,8 +42,9 @@ export function violations(css, label = 'CSS') {
   return bad;
 }
 
-function isDisplayBehavior(selector) {
-  return /^\[data-mwp-navbar\]\[data-icon-lines="2"\] \[data-mwp-line\]:nth-child\(2\)$/.test(selector)
+function isDisplayBehavior(selector, value) {
+  return (selector === ':where(summary[data-mwp-trigger])::-webkit-details-marker' && value === 'none')
+    || /^\[data-mwp-navbar\]\[data-icon-lines="2"\] \[data-mwp-line\]:nth-child\(2\)$/.test(selector)
     || /^\[data-mwp-navbar\]\[data-mwp-collapsed=(?:"false"|false)\] \[data-mwp-trigger\]$/.test(selector)
     || /^\[data-mwp-submenu\]:not\(\[open\]\)\s*>\s*\.sb-nav-submenu-list$/.test(selector);
 }

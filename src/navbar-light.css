@@ -2,7 +2,7 @@
  * SmashBurger
  * Functional state plus low-specificity structural defaults.
  * Neutral layout presets use overridable colour and spacing tokens.
- * No pseudo-elements are used.
+ * Visible structure uses native elements.
  */
 
 :where([data-mwp-navbar]) {
@@ -47,6 +47,15 @@
   list-style: none;
   touch-action: manipulation;
   user-select: none;
+}
+
+/* Hide the browser's disclosure marker on the native burger trigger. */
+:where(summary[data-mwp-trigger])::-webkit-details-marker {
+  display: none;
+}
+
+:where(summary[data-mwp-trigger])::marker {
+  content: "";
 }
 
 :where([data-mwp-trigger] > *) {

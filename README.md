@@ -32,7 +32,7 @@ Published acceptance builds:
 
 - Visible structure is made from native Webflow elements.
 - Links, submenu, submenu arrow, CTA, social/contact navigation and replaceable icon Images, backdrop, icon bars, settings and embed remain visible in Designer.
-- There are no pseudo-elements.
+- The burger trigger hides the browser's disclosure marker so the native bars form the icon.
 - Webflow classes remain editable for project-specific visual design.
 - The shared CSS supplies neutral visual defaults for each collapsed layout, alongside functional state and motion behavior.
 - Native `<details>`/`<summary>` plus CSS provide the no-script baseline.

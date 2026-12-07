@@ -229,3 +229,11 @@ For Disposable SB test site, b545 Smashburger Test, New Smashburger Test, SB Unl
 For Disposable SB test site, b545 Smashburger Test, New Smashburger Test, SB Unlink Clean Trial and Griddle Native Test, a before backup is not required for authorised work. Do not create, name, confirm or wait for one as a condition of that work. This supersedes the earlier project backup gate only for these five sites; other sites keep their existing rules. This decision does not authorise publishing or work outside a brief's stated scope.
 **Rationale:** Michael has repeatedly removed the backup requirement for these disposable test sites; a stalled backup must not block an authorised test.
 **Consequence:** Read and record the requested before state, then work only within the brief's site and change limits. Do not publish unless the brief explicitly authorises it.
+
+## D-025 - Suppress the browser marker on the native burger trigger
+**Status:** Accepted
+**Qualifier:** Technical clarification to D-001, recorded by Codex on 7 December 2026 under boss D-096.
+**Date:** 7 December 2026
+The native burger summary may use `::-webkit-details-marker` and `::marker` to suppress the browser's own triangle. The three bars and all visible structure stay native Webflow elements.
+**Source:** R-273 and the madewithpixels Safari workaround (MWP R-140).
+**Consequence:** Native Details disclosure continues to work with CSS alone. The rule applies only to the burger summary, leaving nested menus and other summaries to their existing styling.
