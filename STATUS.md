@@ -1,5 +1,87 @@
 # SmashBurger — Status
 
+## 7 December 2026 — In-app Designer checks paused — Codex
+
+**Changed (R-269, R-272):** Checked access through the in-app browser. Webflow redirected the disposable site's Designer address to sign-in. Michael asked to hold off because signing in would interrupt the Designer session he is using.
+
+**Outputs:** Sign-in page left ready. No sign-in, Webflow edits or publication performed.
+
+**Checked how:** Opened `https://disposable-sb-test-site.design.webflow.com/` in the in-app browser and observed Webflow's login form.
+
+**Still open:** Designer/Preview comparison and Preview console investigation. Browser work is paused at Michael's request.
+
+**Needs Michael:** Nothing.
+
+**Next useful action:** Resume only when Michael says he has finished his Designer session and is ready.
+
+**Reviewed at commit:** `cee6bb9` — unchanged baseline from this session's review.
+
+## 7 December 2026 — Roadmap recap after Safari candidate fix — Codex
+
+**Changed (R-115, R-121, R-125–R-126, R-178–R-186, R-268–R-269, R-272–R-273):** Reviewed the current release order and outstanding checks. No implementation, roadmap state or acceptance changed.
+
+**Outputs:** Recap in chat: finish the Webflow comparisons and safe styling checks, complete Library and upgrade/rollback verification, release the renamed version, then build and test Lite. The Safari marker fix is now built locally; physical iPad verification remains open.
+
+**Checked how:** Read the latest STATUS, SCOPE, ROADMAP, relevant DECISIONS and v0.2.9 release record. Git has no commits after the latest reviewed baseline. Existing uncommitted STATUS entries and the untracked MWP diagnosis were preserved. This was a record review; no tests or live checks were repeated.
+
+**Still open:** Matched single-menu Designer/Preview/published comparisons, short-height scrolling, duplicate-name style targeting, Preview compiler investigation, saved shared Embed comparison, physical-device checks, Library consumer and real upgrade/rollback trials, renamed release and native Lite build. Older roadmap summaries contain historical counts and gates; the dated item updates and accepted successor decisions give the current position.
+
+**Needs Michael:** Nothing.
+
+**Next useful action:** Compare one menu at matched sizes in Designer, Preview and on staging, including short-screen scrolling, and capture the Preview console in the same session.
+
+**Reviewed at commit:** `cee6bb9`.
+
+## 7 December 2026 — Safari marker fix and staging check — Codex
+
+**Changed (R-269, R-272, R-273):** Built the shared iPad Safari marker fix in the local candidate. It hides the browser triangle only on the native burger trigger. Updated the roadmap with the in-app browser checks.
+
+**Outputs:** Candidate CSS, self-contained Embeds, proposed release loader and a test that keeps the CSS guard exception scoped to the marker. Local commit `cee6bb9`. The fixed Library review pin still points at its earlier published commit.
+
+**Checked how:** The release gate passed with 695 tests passed, 15 expected TODOs and zero failures. It verified the candidate build and the stable release files. On the published Disposable SB test Home page at 471 × 400, the bottom Full-width menu opened with Space and closed with Escape, with focus on Menu. It measured 298 px for both client and scroll height after opening. The Email link sat below the viewport and the panel did not move on wheel input. The published browser console showed no warnings or errors. At 1280 × 720 the page showed three header rows.
+
+**Still open:** The Designer URL redirected to Webflow sign-in. The matched single-menu Designer, Preview and published comparison, the Preview console check, the saved shared Embed comparison and a physical iPad Safari test remain open.
+
+**Needs Michael:** Nothing.
+
+**Next useful action:** Continue the single-menu comparison and saved Embed check in a signed-in in-app Designer session. Include touch, keyboard and native fallback on a physical iPad when the fixed candidate is available there.
+
+**Reviewed at commit:** `cee6bb9` — verified against the tested working changes based on `2211e09`.
+
+## 7 December 2026 — Roadmap recap — Codex
+
+**Changed (R-115, R-121, R-125, R-126, R-178–R-186, R-268–R-269, R-272–R-273):** Reviewed the route to launch. v0.2.9 is the stable release, the shared Library is on v0.2.6, and the renamed 0.3.0-rc.1 candidate is unreleased. Lite's native Webflow build follows the renamed release (D-021).
+
+**Outputs:** Roadmap recap in chat. The earlier note below records the madewithpixels menu-flash diagnosis. The [madewithpixels roadmap](../mwp-webflow/ROADMAP.md) records that the fix was published to staging and accepted on 20 November (MWP R-163), and the link-close task was marked done on 24 November (MWP R-077).
+
+**Checked how:** Compared the roadmap, decisions, release evidence, madewithpixels roadmap and Git history. The source, candidate and stable distribution have no committed changes since the 12 November local evidence baseline. Evidence for this review comes from the existing test and staging records.
+
+**Still open:** Compare all five layouts at matched sizes in Designer, Preview and on a published single-menu page (R-269). The latest R-268 check could save a local edit in Designer but could not read the style IDs needed to prove safe targeting. The general Preview compiler error remains unexplained (R-272). Consumer Library checks, the cloned-site upgrade and rollback trial, release promotion, the shared iPad marker fix and the native Lite build remain open.
+
+**Needs Michael:** Nothing.
+
+**Next useful action:** Run the matched single-menu comparison and check the Preview console during the same session. The shared iPad marker fix can be implemented independently and needs a physical iPad Safari check.
+
+**Reviewed at commit:** `2211e09`.
+
+## 20 November 2026 — MWP menu flash trigger isolated — Codex
+
+**Changed (R-066, R-067; related MWP R-077/R-081):** Diagnosis only. The MWP site's extra 8px scrollbar adjustment shrinks the page when the menu opens and widens it again when it closes. Both changes trigger delayed refreshes of the page animations. Temporarily removing that site adjustment stopped both refreshes; restoring it brought them back. The delayed redraw is a strong explanation for the second closing flash, but painted flash frames were not recorded.
+
+**Outputs:** [Diagnosis and controlled comparison](webflow/mwp-menu-flash-diagnosis-2026-11-20.md). The repair belongs first in MWP's custom code. No SB runtime, Webflow content, publication, backup, task or acceptance changed.
+
+**Checked how:** Read the published Home page, current loader and CSS, and Webflow site metadata. Sampled live menu transitions at fixed 1440 × 900 in the in-app browser. In a dedicated Chrome tab, compared original → temporary width-rule removal → original restored. The original produced refreshes around 309ms after opening and 536ms after the closing click; the temporary rule produced none. Closed the test tab and reset the temporary viewport. Git was clean at the checked baseline; the only commit since the previous review was the documented R-273 planning entry.
+
+**Still open:** Permanent MWP repair; direct recording of painted flashes; link-close behaviour; Safari, Firefox and real-phone verification. A separate asymmetric SB opening/closing transform was observed but was not established as the flash cause.
+
+**Needs Michael:** Nothing for this diagnosis.
+
+**Next useful action:** In an authorised MWP implementation session, remove the redundant width adjustment safely across scrollbar modes, then check button, Escape and link closure in all three browsers.
+
+**Handoff:** MWP agent: read the linked evidence first. Keep SB v0.2.9 pinned for the first fix; the diagnostic zero-padding override was temporary, not a general solution for every scrollbar configuration. No changes were made in the MWP repo.
+
+**Reviewed at commit:** `2211e09` — checked baseline before documenting this diagnosis.
+
 ## 15 November 2026 — iPad Safari burger-button fix planned — Codex
 
 **Changed (R-273):** Added a planned fix for the extra triangle beside the burger bars reported on Voice Focus and madewithpixels.
