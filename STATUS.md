@@ -4322,3 +4322,11 @@ Written in from the Needs you queue on boss's Agents page. The verdicts are Mich
 Written in from the Needs you queue on boss's Agents page. The verdicts are Michael's; the runner only records them.
 - 11 November 2026 — Accepted by Michael in boss: R-271 (checked: not stated)
 
+
+## Night-shift self-test - 18 December 2026 (Codex)
+
+The Chrome page title was “Smashburger”. The visible navigation links, in order, were Home, CDN build, Self-hosted, Style guide, More, VIEW RELEASE, Facebook, Instagram, LinkedIn, TikTok, Threads, X, WhatsApp, Telephone and Email. The screenshot showed the navigation across the top and a blank page area; no heading was visible, so heading text could not be recorded.
+
+The Webflow MCP returned the site name “Smashburger” and 9 pages. No Webflow changes, publication or backup were made. The Chrome tab opened for this check was closed.
+
+**Signed:** Codex (night shift)
