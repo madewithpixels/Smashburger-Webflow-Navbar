@@ -60,6 +60,8 @@ export async function checkNamespace() {
   const libraryCanvas = await read('candidate/webflow/library/navbar-light-canvas-embed.html');
   assertNoLegacyClasses(libraryCanvas, 'unshared Library Canvas helper');
   assertContracts(libraryCanvas, contracts.sourceTokens['src/navbar-light-canvas.css'], 'unshared Library Canvas helper');
+  assert.ok(libraryCanvas.length <= 50000, 'Library Canvas helper exceeds Webflow Embed limit');
+  assert.doesNotMatch(libraryCanvas, /<script/i, 'Library Canvas helper must remain style-only');
   const libraryCdn = await read('candidate/webflow/library/navbar-light-cdn-candidate-loader.html');
   assertNoLegacyClasses(libraryCdn, 'unshared Library CDN verification loader');
   assertLibraryVerificationLoader(libraryCdn);
@@ -69,6 +71,10 @@ export async function checkNamespace() {
     const text = await read(path);
     assertNoLegacyClasses(text, path);
     assertContracts(text, contracts.sourceTokens[path.includes('canvas') ? 'src/navbar-light-canvas.css' : 'src/navbar-light.js'], path);
+    if (path.includes('canvas')) {
+      assert.ok(text.length <= 50000, 'Canvas helper exceeds Webflow Embed limit');
+      assert.doesNotMatch(text, /<script/i, 'Canvas helper must remain style-only');
+    }
   }
   const demo = await read('demo/index.html');
   assertNoLegacyClasses(demo, 'reference demo');

@@ -10,8 +10,9 @@ const imported = {
   id: 'library-panel', name, selector: '.mwp-component-library--sb-nav-panel', isFromLibrary: true
 };
 
-function check(inventory) {
-  const { status, stdout } = spawnSync(process.execPath, [script, name], {
+function check(inventory, expectedId) {
+  const args = expectedId === undefined ? [script, name] : [script, name, expectedId];
+  const { status, stdout } = spawnSync(process.execPath, args, {
     input: JSON.stringify(inventory), encoding: 'utf8'
   });
   return { status, ...JSON.parse(stdout) };
@@ -22,6 +23,15 @@ test('a same-named Library class blocks a name-only write even when the local se
   assert.equal(result.status, 1);
   assert.equal(result.safe, false);
   assert.deepEqual(result.records, [local, imported]);
+});
+
+test('a reviewed ID prevents a name-only write from following a replacement class', () => {
+  assert.equal(check([local], local.id).status, 0);
+  const replacement = { ...local, id: 'replacement-panel' };
+  const result = check([replacement], local.id);
+  assert.equal(result.status, 1);
+  assert.match(result.reason, /differs from the reviewed record/);
+  assert.deepEqual(result.records, [replacement]);
 });
 
 test('only a unique local style with a stable ID and selector passes', () => {

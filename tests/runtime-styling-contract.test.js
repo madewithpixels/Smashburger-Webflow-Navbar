@@ -64,6 +64,37 @@ test('the overlay default centres fitting content and keeps the start reachable 
   assert.match(alignment ?? '', /align-content: start;\s+align-content: safe center;/);
 });
 
+test('viewport-fixed layouts clear the anchored centre translation at zero specificity', () => {
+  const dom = new JSDOM(`<style>${css}</style>`);
+  try {
+    const rules = [...dom.window.document.styleSheets[0].cssRules];
+    const fixed = rules.find(rule => rule.style?.getPropertyValue('position') === 'fixed'
+      && rule.selectorText.includes('[data-layout="overlay"]') && rule.selectorText.includes('[data-mwp-panel]'));
+    assert.ok(fixed);
+    assert.match(fixed.selectorText, /^:where\(/);
+    for (const layout of ['left', 'right', 'overlay']) {
+      assert.ok(fixed.selectorText.includes(`[data-layout="${layout}"]`));
+    }
+    assert.equal(fixed.style.getPropertyValue('translate'), 'none');
+  } finally {
+    dom.window.close();
+  }
+});
+
+test('draft test controls start with the saved right drawer and preset values', async () => {
+  const controls = await readFile(new URL('../webflow/fixtures/sb-nav-test-controls.html', import.meta.url), 'utf8');
+  const dom = new JSDOM(`<header data-mwp-navbar data-layout="right" data-align="center"
+    data-presets="False" data-motion="fade" data-collapse="mobile-portrait"></header>${controls}`,
+  { runScripts: 'dangerously' });
+  try {
+    const form = dom.window.document.querySelector('.sb-proof-controls');
+    assert.deepEqual([...form.querySelectorAll('select')].map(select => select.value),
+      ['mobile-portrait', 'right', 'fade', 'center', 'false']);
+  } finally {
+    dom.window.close();
+  }
+});
+
 test('single author class wins over layout defaults in every layout with stale Grid tracks', () => {
   const layouts = ['dropdown', 'overlay', 'left', 'right', 'full-width'];
   for (const layout of layouts) {
@@ -107,7 +138,7 @@ test('visual preset rules remain gated; open and closed state selectors still pr
   assert.ok(flat.some(rule => rule.style.getPropertyValue('visibility') === 'hidden' && rule.selectorText.includes('[data-state="closed"]')));
 });
 
-test('Canvas-open helper only hides closed panels and has no competing layout or appearance rules', () => {
+test('maintained Canvas helper hides closed panels before the generated open placement layer', () => {
   assert.match(canvasCss, /:not\(\[data-canvas-open="true" i\]\)/);
   const runtime = new JSDOM(`<style>${css}</style>`).window.document.styleSheets[0].cssRules;
   const text = [...runtime].map(rule => rule.cssText).join(' ');

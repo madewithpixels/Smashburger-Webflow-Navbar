@@ -1,5 +1,9 @@
 # Designer-only closed panel fixture
 
+## December 2026 candidate placement
+
+The generated candidate helper uses the open runtime's panel defaults in Designer when the root has `data-canvas-open="true"`, a supported `data-layout` value and an active collapsed breakpoint. Existing author classes still override those defaults. For a native fixture, set the layout on the root. For a component whose Layout prop only writes to the settings inspector, bind its root `data-layout` attribute to that prop when preparing the Library edition. The [native draft checks](canvas-placement-and-cdn-verification-2026-12-28.md) cover the five layouts, Canvas-open off and expanded desktop. The exact root binding on the Library editions remains open.
+
 On 2026-10-02, the linked self-contained `SmashBurger` instance on [SB Test Four Home](https://sb-test-four.webflow.io/) was used to test an authoring-only panel rule. A separate Code Embed on that page contains:
 
 ```html

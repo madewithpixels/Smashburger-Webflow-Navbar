@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 
-const name = process.argv[2];
+const [name, expectedId] = process.argv.slice(2);
 if (!name) {
-  console.error('Usage: node scripts/check-webflow-style-target.mjs "Style name" < styles.json');
+  console.error('Usage: node scripts/check-webflow-style-target.mjs "Style name" [expected-id] < styles.json');
   process.exit(1);
 }
 
@@ -25,6 +25,8 @@ if (matches.length === 0) {
   reason = 'Style name is ambiguous. Select the intended record in Designer.';
 } else if (style.isFromLibrary !== false || !style.id || !style.selector) {
   reason = 'A local style with a stable ID and selector could not be verified.';
+} else if (expectedId && style.id !== expectedId) {
+  reason = 'The style ID differs from the reviewed record. Read back the current assignment before editing.';
 }
 
 const records = matches.map(({ id, name, selector, isFromLibrary }) => ({ id, name, selector, isFromLibrary }));

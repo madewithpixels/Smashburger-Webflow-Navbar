@@ -19,9 +19,15 @@ body:has(.sb-proof-controls [name="short-screen"]:checked) [data-mwp-panel] [dat
 (() => {
   const form = document.querySelector('.sb-proof-controls');
   const root = document.querySelector('[data-mwp-navbar]');
+  const settings = ['collapse', 'layout', 'motion', 'align', 'presets'];
+  for (const name of settings) {
+    const select = form.elements.namedItem(name);
+    const value = root.dataset[name]?.toLowerCase();
+    if ([...select.options].some(option => option.value === value)) select.value = value;
+  }
   form.addEventListener('change', event => {
     const { name, value } = event.target;
-    if (!['collapse', 'layout', 'motion', 'align', 'presets'].includes(name)) return;
+    if (!settings.includes(name)) return;
     root.mwpNavbarLight?.destroy();
     root.dataset[name] = value;
     globalThis.initNavbarLight();

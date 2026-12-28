@@ -454,6 +454,8 @@
   max-width: 100%;
   position: fixed;
   top: 0;
+  /* Centring an anchored dropdown must not displace a viewport-fixed panel. */
+  translate: none;
 }
 
 :where([data-mwp-navbar][data-mwp-collapsed="true"]:is([data-layout="left"], [data-layout="right"]) [data-mwp-panel]) {
@@ -498,14 +500,7 @@
   transform: translateY(100%);
 }
 
-/* Overlay placement is structural; the panel's display and grid tracks stay
- * with the Webflow class so authored Flex and Grid layouts both survive. */
-:where([data-mwp-navbar][data-mwp-collapsed="true"][data-layout="overlay"] [data-mwp-panel]) {
-  /* Panel alignment belongs to anchored layouts. A centred alignment on a
-   * viewport overlay otherwise translates it left by half its width. */
-  translate: none;
-}
-
+/* Overlay placement is structural; authored Flex and Grid layouts survive. */
 :where([data-mwp-navbar][data-mwp-collapsed="true"][data-layout="overlay"] [data-mwp-panel]) {
   /* Centre content only while it fits, so scrolling can always reach the start. */
   align-content: start;

@@ -16,6 +16,9 @@ const aliases = [
   'mwp-component-library--smashburger-0-3-0-rc-1-candidate',
   'mwp-component-library--smashburger-cdn-0-3-0-rc-1-candidate'
 ];
+export const canvasAliases = aliases;
+export const embedAliases = aliases.filter(name => !name.includes('cdn-'));
+
 export function addCandidateAliases(code, names = aliases) {
   // A single old selector in each list receives the aliases, without replacing
   // old hooks or changing specificity. The JavaScript is copied unchanged.
@@ -33,7 +36,7 @@ export async function buildLibraryCandidates() {
   await mkdir(resolve(outputRoot, 'webflow/library'), { recursive: true });
   for (const name of ['navbar-light-embed.html', 'navbar-light-canvas-embed.html']) {
     const source = await readFile(resolve(outputRoot, `webflow/${name}`), 'utf8');
-    const names = name.includes('canvas') ? aliases : aliases.filter(name => !name.includes('cdn-'));
+    const names = name.includes('canvas') ? canvasAliases : embedAliases;
     let output = addCandidateAliases(source, names);
     // CSS-only minification leaves room under the native Embed character limit.
     // Preserve the already-verified candidate JavaScript byte for byte.

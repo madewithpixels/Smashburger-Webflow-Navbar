@@ -362,6 +362,7 @@
   max-width: 100%;
   position: fixed;
   top: 0;
+  translate: none;
 }
 :where([data-mwp-navbar][data-mwp-collapsed=true]:is([data-layout=left], [data-layout=right]) [data-mwp-panel]) {
   align-content: start;
@@ -395,9 +396,6 @@
 }
 [data-mwp-navbar][data-mwp-collapsed=true][data-layout=overlay] [data-mwp-panel] {
   transform: translateY(100%);
-}
-:where([data-mwp-navbar][data-mwp-collapsed=true][data-layout=overlay] [data-mwp-panel]) {
-  translate: none;
 }
 :where([data-mwp-navbar][data-mwp-collapsed=true][data-layout=overlay] [data-mwp-panel]) {
   align-content: start;

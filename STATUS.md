@@ -1,5 +1,25 @@
 # SmashBurger — Status
 
+## 28 December 2026 — Canvas placement and delivery verification — Codex
+
+**Changed (R-121, R-122, R-125, R-126, R-150, R-155, R-268, R-269):** Canvas-open now shows the open panel placement on an explicitly configured native menu. Fixed a centred alignment setting pulling the Left and Right drawers away from the viewport edges. Tightened the Library CSS comparison and added an optional reviewed ID to the style lookup check.
+
+**Outputs:** The [ten-part Canvas and CDN record](webflow/canvas-placement-and-cdn-verification-2026-12-28.md) links the unpublished draft, measurements and exact Embed hashes.
+
+**Checked how:** All five panel positions matched in Designer and Preview at 667 px. Canvas-open off hid the panel and expanded desktop stayed in flow. Local Chrome passed 45 placement comparisons, 30 Flex and Grid style cases, 18 scope checks and the previous runtime interaction suite. A macOS WebKit view matched all five layouts. The release gate passed with 705 passes, zero failures and 15 expected legacy TODOs.
+
+**Delivery and asset checks:** The three existing jsDelivr CSS and JavaScript responses matched the fixed Git pin byte for byte. The published Facebook SVG confirmed the original black artwork seen with presets off. The Canvas draft and the release remain unpublished.
+
+**Still open:** Bind the Layout property to the root in the two unshared Library candidates before checking linked consumer authoring. Physical iPad Safari, the Webflow Preview compiler cause and the final release checks remain open. The Facebook icon has a confirmed source cause and awaits a design choice.
+
+**Needs Michael:** Nothing.
+
+**Next useful action:** Verify the Library Layout binding on the unshared definitions and retest a linked consumer in Designer.
+
+**Handoff:** Begin with the Canvas placement verification draft. It retains Right, Centre, Tablet collapse and Canvas-open on. The earlier December draft is the separate runtime baseline.
+
+**Reviewed at commit:** `428f289` — clean baseline before this work.
+
 ## 28 December 2026 — Ten-part December candidate verification — Codex
 
 **Changed (R-115, R-121, R-122, R-125, R-126, R-150, R-155, R-268, R-269, R-272, R-273):** Created an unpublished copy of the native test page and installed the exact December Embed. Added a short-screen stress control and a read-only check that stops an ambiguous Webflow style-name lookup.

@@ -1,46 +1,34 @@
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { transform } from 'esbuild';
-import { addCandidateAliases } from './build-webflow-library-candidates.mjs';
+import { addCandidateAliases, canvasAliases, embedAliases } from './build-webflow-library-candidates.mjs';
 
 const root = new URL('../', import.meta.url);
-const paths = {
-  source: 'src/navbar-light.css',
-  readable: 'candidate/webflow/navbar-light-embed.html',
-  library: 'candidate/webflow/library/navbar-light-embed.html'
-};
-
 async function css(path) {
   const text = await readFile(new URL(path, root), 'utf8');
-  if (!path.endsWith('.html')) return text.trim();
-  const match = text.match(/<style>([\s\S]*?)<\/style>/);
-  if (!match) throw new Error(`No style block in ${path}`);
-  return match[1].trim();
+  const match = text.match(/<style>\n([\s\S]*?)<\/style>/);
+  if (!match) throw new Error(`No generated style block in ${path}`);
+  return match[1];
 }
 
 function sha256(text) {
   return createHash('sha256').update(text).digest('hex');
 }
 
-const [source, readable, library] = await Promise.all(Object.values(paths).map(css));
-if (source !== readable) throw new Error('Readable candidate Embed CSS differs from maintained CSS');
+const source = await readFile(new URL('src/navbar-light.css', root), 'utf8');
+const runtime = await css('candidate/webflow/navbar-light-embed.html');
+if (`${source.trim()}\n` !== runtime) throw new Error('Readable candidate Embed CSS differs from maintained CSS');
 
-const aliasNames = [
-  'smashburger-0-3-0-rc-1-candidate',
-  'mwp-component-library--smashburger-0-3-0-rc-1-candidate'
-];
-const expanded = addCandidateAliases(readable, aliasNames);
-const { code: expected } = await transform(expanded, { loader: 'css', minify: true });
-const exact = expected === library;
-const trailingNewlineOnly = expected.trimEnd() === library.trimEnd();
-
-console.log(`Maintained CSS == readable Embed CSS: yes (${source.length} characters each)`);
-console.log(`Library CSS == minified aliased Embed CSS: ${exact ? 'yes' : 'no'}`);
-console.log(`Equal after trimming trailing whitespace: ${trailingNewlineOnly ? 'yes' : 'no'}`);
-if (!exact && trailingNewlineOnly) console.log('Difference: trailing whitespace only; generated CSS content matches.');
-console.log(`Expected SHA-256: ${sha256(expected)}`);
-console.log(`Library SHA-256:  ${sha256(library)}`);
-console.log(`Expected length: ${expected.length}; Library length: ${library.length}`);
-
-if (!trailingNewlineOnly) process.exitCode = 1;
+for (const [name, aliases] of [
+  ['navbar-light-embed.html', embedAliases],
+  ['navbar-light-canvas-embed.html', canvasAliases]
+]) {
+  const [readable, library] = await Promise.all([
+    css(`candidate/webflow/${name}`), css(`candidate/webflow/library/${name}`)
+  ]);
+  const expanded = addCandidateAliases(readable, aliases);
+  const { code: expected } = await transform(expanded, { loader: 'css', minify: true });
+  if (expected !== library) throw new Error(`Library ${name} CSS differs from minified alias expansion`);
+  console.log(`Library ${name} CSS matches byte for byte (${library.length} characters, SHA-256 ${sha256(library)}).`);
+}
 

@@ -756,5 +756,15 @@ test('Canvas helper hides a closed collapsed panel only on the Designer Canvas',
   // Webflow shows a placeholder for any Embed whose code contains this text, even in a comment.
   assert.doesNotMatch(css, /<script/i);
   const embed = readFileSync(new URL('../candidate/webflow/navbar-light-canvas-embed.html', import.meta.url), 'utf8');
-  assert.equal(embed, `<style>\n${css.trim()}\n</style>\n`);
+  assert.ok(embed.startsWith(`<style>\n${css.trim()}\n\n`), 'preserve the original hide and edit controls');
+  assert.doesNotMatch(embed, /<script|--mwp-nav-css-ready/i);
+  const placement = embed.slice(embed.indexOf('/* Canvas-open layout'));
+  const scopes = [...placement.matchAll(/:where\(html\.wf-design-mode :is\([\s\S]*?\)\)\s*\{/g)];
+  assert.equal(scopes.length, 4, 'one open placement group per collapse mode');
+  for (const [scope] of scopes) {
+    assert.match(scope, /\[data-canvas-open="true" i\]/);
+    assert.match(scope, /\[data-layout="overlay"\]/);
+    assert.doesNotMatch(scope, /data-collapse="never"/);
+  }
+  assert.doesNotMatch(placement, /\[data-state|\[data-mwp-collapsed|transition|pointer-events|visibility/);
 });
