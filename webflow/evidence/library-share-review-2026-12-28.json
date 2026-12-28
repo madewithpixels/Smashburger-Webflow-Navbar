@@ -1,0 +1,21 @@
+{
+  "status": "finished",
+  "firstShare": false,
+  "changes": [
+    {
+      "type": "Component",
+      "subtype": "COMPONENT",
+      "id": "f5b0a303-de0f-3ff8-adbe-6369ae720de8",
+      "displayName": "SmashBurger 0.3.0-rc.1 candidate",
+      "state": "changed"
+    },
+    {
+      "type": "Component",
+      "subtype": "COMPONENT",
+      "id": "6dc7881f-30d8-cf8a-c2c5-1efdfa57f459",
+      "displayName": "SmashBurger CDN 0.3.0-rc.1 candidate",
+      "state": "changed"
+    }
+  ],
+  "invalid": []
+}

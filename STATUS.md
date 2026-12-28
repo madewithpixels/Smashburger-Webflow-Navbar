@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 28 December 2026 — Library sharing review and consumer checks — Codex
+
+**Changed (R-121, R-125, R-126, R-137, R-155)** Captured the complete Webflow sharing review for both editions. It contains exactly the two versioned SmashBurger components as Changed, with zero invalid items or conflicts. Fixed the historical evidence script to use the October Git artifacts and gave it an exact check for future copies of this review.
+
+**Outputs** The [ten-part sharing and consumer record](webflow/library-sharing-review-2026-12-28.md) links the raw review and records the three destination changelogs, installed versions, tag styles and rollback baselines.
+
+**Checked how** Read 214 saved settings and matched the original and candidate tree inventories, properties and variants against October. Verified the exact saved Embeds and the CDN pin's integrity attributes. Webflow's existing version 24 and all six installations remained at their original versions. The local release gate passed with 705 passes, zero failures and 15 expected legacy TODOs. The exact-scope check passed the captured review and rejected nine altered reviews. No Chrome access was needed.
+
+**Still open** The pending Library update remains unshared and the release unpublished. The published version 24 reviews describe the existing Library. A review of the new version, the clean consumer trial, linked update and rollback, and published/device checks remain open.
+
+**Needs Michael** Separate approval of any future Library share and consumer trial.
+
+**Next useful action** Continue local or draft checks while sharing is paused. When approved, regenerate the share review, then capture the actual newly shared version's consumer changelog and backup before the trial.
+
+**Handoff** Start from the two-resource sharing review and the exact destination baselines. New Smashburger Test has three native pages. The disposable test site's existing version 23 to 24 review offers only a Cookie Consent change.
+
+**Reviewed at commit** `fe49d89` · baseline before the review and script repair.
+
 ## 28 December 2026 — Library Layout on linked instances — Codex
 
 **Changed (R-121, R-126, R-269, R-272)** Bound Layout and Panel alignment on the menu root of both unshared Library editions. Installed the exact December self-contained Embed and both Designer helpers. The CDN verification loader retains its existing pin.

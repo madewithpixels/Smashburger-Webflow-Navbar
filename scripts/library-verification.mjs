@@ -12,16 +12,16 @@ const assets = [
   { kind: 'javascript', selector: 'script', attribute: 'src', name: 'navbar-light.js' }
 ];
 
-export function readPinnedArtifact(path) {
+export function readPinnedArtifact(path, commit = verificationCommit) {
   try {
     // Read raw blob bytes, never today's working tree. Disable partial-clone
     // lazy fetching and replacement objects so this remains exact and offline.
-    return execFileSync('git', ['--no-pager', 'show', `${verificationCommit}:${path}`], {
+    return execFileSync('git', ['--no-pager', 'show', `${commit}:${path}`], {
       cwd: root, encoding: 'buffer', stdio: ['ignore', 'pipe', 'pipe'],
       env: { ...process.env, GIT_NO_LAZY_FETCH: '1', GIT_NO_REPLACE_OBJECTS: '1' }
     });
   } catch (cause) {
-    throw new Error(`Library verification artifact unavailable in local Git objects: ${verificationCommit}:${path}. No network or current-source fallback is allowed.`, { cause });
+    throw new Error(`Library verification artifact unavailable in local Git objects: ${commit}:${path}. No network or current-source fallback is allowed.`, { cause });
   }
 }
 

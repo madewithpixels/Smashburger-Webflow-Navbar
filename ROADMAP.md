@@ -22,7 +22,7 @@ item and its continuation notes retain any explicit required outcomes.
 
 **Michael now:** Nothing for the authorised local styling brief #164. Agent work comes first; do not re-raise historical access requests without a fresh failure. Local Chrome test permission is recorded, with no publishing.
 
-**Next:** The R-269 Designer and Preview placement checks now include linked instances in both unshared Library editions. Reconcile the exact sharing scope and retain the consumer, published, visual and physical-device release checks. R-268 style targeting remains a separate check. See the [linked Library comparison](webflow/library-layout-binding-2026-12-28.md) and the [Boss attention cleanup](webflow/boss-attention-cleanup-2026-10-31.md) for open gates and reactivation conditions.
+**Next:** The current Library sharing review lists only the two SmashBurger candidate revisions. The update is unshared. The R-269 placement checks cover linked source instances in both editions. The matching consumer, published, visual and physical-device release checks remain open, alongside R-268 style targeting. See the [sharing and consumer record](webflow/library-sharing-review-2026-12-28.md) and the [linked Library comparison](webflow/library-layout-binding-2026-12-28.md).
 
 ## Current route to launch — 16 October 2026
 
@@ -1200,6 +1200,8 @@ Keep the current Canvas-visible, self-contained Embed as the dependable default.
 
 **28 December 2026 — linked source instances:** Saved and read back Layout and Panel alignment bindings on both unshared definitions. Each retains 144 nodes, 60 properties, five variants and nine image bindings. Verified overrides in Designer and Preview and restored the two test instances exactly. CDN Preview exercised the existing verification pin. Sharing and the clean cross-site test remain open. See the [Library verification](webflow/library-layout-binding-2026-12-28.md).
 
+**28 December 2026 — current sharing scope:** Webflow now lists only the two `0.3.0-rc.1` editions as Changed, with no conflicts or invalid items. The three older rows from October are absent. Both editions already exist in published Library version 24, whose installation reviews differ by destination. Audited the saved settings, installed versions, backup coverage and tag styles. The pending update remains unshared. See the [current review and destination baselines](webflow/library-sharing-review-2026-12-28.md).
+
 
 #### R-127 · Archive the old compatibility repository only after the new release and old pinned URLs have both been independently verified.
 **State:** planned · **Evidence:** none · **Acceptance:** pending
@@ -1310,6 +1312,8 @@ Follow-up: the isolated `Unlink Fallback Isolation` route also contains a native
 **Evidence boundary:** Candidate-specific source/clean-destination records through 14 October 2026; not a new runtime release or a universal unlink guarantee.
 
   - 2026-10-13: completed for this one-Base candidate in `SB Unlink Clean Trial`; the staging isolation route is published, while the MWP Component Library remains unpublished. No guarantee is made for future Webflow unlink behavior. Keep v0.2.6 as the released baseline pending a separate release decision. Full evidence: `webflow/unlink-hardening-candidate.md`.
+
+**28 December 2026 — renamed-edition preparation:** The latest published Library's fresh-install preview on New Smashburger Test contains both candidates and 43 other resources, including both tag styles. The three existing native pages are recorded as the comparison baseline. Install and unlink checks for the pending update remain open. See the [consumer exposure](webflow/library-sharing-review-2026-12-28.md#consumer-exposure-and-exact-update-previews).
 
 #### R-138 · Demote functional-CSS panel geometry defaults beneath ordinary Webflow classes: `display`, `position`, physical insets, width, maximum width, alignment translation and transform origin must use zero-specificity selectors at every collapse breakpoint and layout.
 **State:** built · **Evidence:** none · **Acceptance:** accepted (historical)

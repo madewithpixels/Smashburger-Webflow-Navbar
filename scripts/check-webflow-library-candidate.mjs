@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { readPinnedArtifact } from './library-verification.mjs';
+
 const root = new URL('../', import.meta.url);
 const read = path => readFile(new URL(path, root), 'utf8');
 const baseline = JSON.parse(await read('webflow/evidence/library-sb-nav-baseline-2026-10-15.json'));
@@ -7,9 +9,13 @@ const after = JSON.parse(await read('webflow/evidence/library-sb-nav-candidate-2
 const map = name => name.replace(/^mwp-css-nav/, 'sb-nav').replace(/_/g, '-');
 const settings = (rows, edition, id) => rows.find(row => row.label === `${edition}:${id}`).result[0].data.matches;
 const withoutVariantIds = ({ id, ...prop }) => prop;
-const runtime = await read('candidate/webflow/library/navbar-light-embed.html');
-const canvas = await read('candidate/webflow/library/navbar-light-canvas-embed.html');
-const cdn = await read('candidate/webflow/library/navbar-light-cdn-candidate-loader.html');
+// The dated snapshots describe the generated files at the evidence commit.
+// Current generated files are checked separately by the release gate.
+const evidenceCommit = '11a1e2a32bc7e3e20a64aba190d7dc87c4dd909b';
+const historicalEmbed = name => readPinnedArtifact(`candidate/webflow/library/${name}`, evidenceCommit).toString('utf8');
+const runtime = historicalEmbed('navbar-light-embed.html');
+const canvas = historicalEmbed('navbar-light-canvas-embed.html');
+const cdn = historicalEmbed('navbar-light-cdn-candidate-loader.html');
 for (let edition = 0; edition < 2; edition++) {
   const old = baseline.editions[edition], candidate = after.editions[edition];
   assert.equal(candidate.props.length, 60);
@@ -53,4 +59,22 @@ assert.equal(after.variantStyles.length, baseline.variantStyles.length);
 for (const row of after.releasedVariantRecheck) assert.deepEqual(row.result[0].properties, baseline.variantStyles.find(old => old.label === row.label).result[0].properties, `Released variant changed: ${row.label}`);
 assert.equal(after.orphanOverrideCleanup.length, 34);
 assert.ok(after.orphanOverrideCleanup.every(row => Object.keys(row.result[0].properties).length === 0), 'Unused legacy-class overrides remain on duplicate variants');
-console.log('Both Library candidates retain 144 nodes, 60 properties, five variants, nine assets and 67 bindings. Checked original settings/styles and their v0.2.6 pin match baseline; Webflow still flags three existing definitions in sharing review.');
+console.log('October evidence verified for both Library editions: 144 nodes, 60 properties, five variants, nine assets and 67 bindings each.');
+
+const [reviewFile, ...extra] = process.argv.slice(2);
+assert.equal(extra.length, 0, 'Usage: node scripts/check-webflow-library-candidate.mjs [sharing-review.json]');
+if (reviewFile) {
+  const review = JSON.parse(await readFile(reviewFile, 'utf8'));
+  assert.equal(review.status, 'finished', 'Sharing review must be complete');
+  assert.equal(review.firstShare, false, 'Expected an update to the existing Library');
+  assert.deepEqual(review.invalid, [], 'Expected zero invalid items in the review');
+  assert.deepEqual(review.conflicts ?? [], [], 'Review contains conflicts');
+  const byId = (a, b) => a.id.localeCompare(b.id);
+  const expected = after.editions.map(edition => ({
+    type: 'Component', subtype: 'COMPONENT', id: edition.id,
+    displayName: edition.name, state: 'changed'
+  }));
+  assert.ok(Array.isArray(review.changes), 'Sharing review must include its changes');
+  assert.deepEqual([...review.changes].sort(byId), expected.sort(byId), 'Expected exactly the two named candidate changes');
+  console.log('Saved sharing review verified: the two expected component changes and zero invalid items.');
+}
