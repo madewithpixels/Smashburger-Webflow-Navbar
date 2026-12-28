@@ -22,7 +22,7 @@ item and its continuation notes retain any explicit required outcomes.
 
 **Michael now:** Nothing for the authorised local styling brief #164. Agent work comes first; do not re-raise historical access requests without a fresh failure. Local Chrome test permission is recorded, with no publishing.
 
-**Next:** The current Library sharing review lists only the two SmashBurger candidate revisions. The update is unshared. The R-269 placement checks cover linked source instances in both editions. The matching consumer, published, visual and physical-device release checks remain open, alongside R-268 style targeting. See the [sharing and consumer record](webflow/library-sharing-review-2026-12-28.md) and the [linked Library comparison](webflow/library-layout-binding-2026-12-28.md).
+**Next:** New Smashburger Test has a clean trial draft and a saved rollback checkpoint. The sharing review lists only the two SmashBurger candidate revisions and the update is unshared. The matching consumer, published, visual and physical-device release checks remain open. See the [trial preparation](webflow/new-smashburger-install-rollback-prep-2026-12-28.md), the [sharing review](webflow/library-sharing-review-2026-12-28.md) and the [linked source comparison](webflow/library-layout-binding-2026-12-28.md).
 
 ## Current route to launch — 16 October 2026
 
@@ -1018,6 +1018,8 @@ Keep the current Canvas-visible, self-contained Embed as the dependable default.
 
 **Offline fixture follow-up — 10 November 2026, brief #420:** Added explicit local checks for preservation of responsive/focus author CSS, an unsupported legacy-looking class and a Webflow-style numbered collision class; the full saved fixture is asserted exact after rollback. Focused rehearsal checks passed 6/6. This is fixture-only evidence; the cloned-Webflow upgrade and rollback remain unrun. State, Evidence and Acceptance remain unchanged.
 
+**28 December 2026 — trial checkpoint:** New Smashburger Test has a dedicated unpublished page and an exact saved-state checkpoint for its four pages, including the three native comparison pages. The local comparator catches residual Library resources, changed authoring state and publication drift. Actual versioned upgrade and rollback remain open. See the [ready state and rollback sequence](webflow/new-smashburger-install-rollback-prep-2026-12-28.md).
+
 
 #### R-116 · Document switching safely between self-contained Embed, pinned CDN and self-hosted delivery without rebuilding the component.
 **State:** built · **Evidence:** verified (local) · **Acceptance:** accepted (historical)
@@ -1201,6 +1203,8 @@ Keep the current Canvas-visible, self-contained Embed as the dependable default.
 **28 December 2026 — linked source instances:** Saved and read back Layout and Panel alignment bindings on both unshared definitions. Each retains 144 nodes, 60 properties, five variants and nine image bindings. Verified overrides in Designer and Preview and restored the two test instances exactly. CDN Preview exercised the existing verification pin. Sharing and the clean cross-site test remain open. See the [Library verification](webflow/library-layout-binding-2026-12-28.md).
 
 **28 December 2026 — current sharing scope:** Webflow now lists only the two `0.3.0-rc.1` editions as Changed, with no conflicts or invalid items. The three older rows from October are absent. Both editions already exist in published Library version 24, whose installation reviews differ by destination. Audited the saved settings, installed versions, backup coverage and tag styles. The pending update remains unshared. See the [current review and destination baselines](webflow/library-sharing-review-2026-12-28.md).
+
+**28 December 2026 — clean consumer prepared:** New Smashburger Test has an empty draft and an exact rollback checkpoint. Its three native comparison pages remain as saved, and its install review still shows a first install. The pending update remains unshared. See the [trial and verification record](webflow/new-smashburger-install-rollback-prep-2026-12-28.md).
 
 
 #### R-127 · Archive the old compatibility repository only after the new release and old pinned URLs have both been independently verified.

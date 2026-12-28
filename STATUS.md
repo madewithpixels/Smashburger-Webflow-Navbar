@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 28 December 2026 — New Smashburger Test ready for the Library trial — Codex
+
+**Changed (R-115, R-121, R-126, R-137, R-155, R-268)** Created the empty, unpublished Library install and rollback draft. Captured the four-page rollback checkpoint under the disposable-site rule in D-024. Added an offline saved-state comparison.
+
+**Outputs** The [ten-part trial preparation](webflow/new-smashburger-install-rollback-prep-2026-12-28.md) links the draft, exact insertion point, style and dependency inventory, install review, rollback sequence and fingerprint.
+
+**Checked how** The three original pages matched their before state across all 135 tree nodes, 105 raw settings records and nine Embeds. Read 26 local styles across seven breakpoints and confirmed the incoming edition name overlap. The saved rollback comparison detected ten simulated changes. All eight focused rollback/migration tests passed. The release gate recorded 706 passes, zero failures and 15 expected legacy TODOs. The target still has no installed Library. Both site publication timestamps and the existing Library version matched their earlier values.
+
+**Still open** Actual install, linked authoring and rollback, using the version-specific review for the pending update. The update remains unshared and the release unpublished. Chrome was free throughout this batch.
+
+**Needs Michael** Separate authorisation of any future share and matching consumer trial.
+
+**Next useful action** When the matching Library version is available, recapture the target, confirm the new version's install review and use the ready draft for both linked instances.
+
+**Handoff** The empty Body and the three unchanged native pages are the ready state. A rollback comparison includes both the pages and the Library, tags, styles, assets, variables, interactions and runtime inventory. Preserve the native pages for comparison.
+
+**Reviewed at commit** `928df9a` · baseline before the trial draft and local comparator.
+
 ## 28 December 2026 — Library sharing review and consumer checks — Codex
 
 **Changed (R-121, R-125, R-126, R-137, R-155)** Captured the complete Webflow sharing review for both editions. It contains exactly the two versioned SmashBurger components as Changed, with zero invalid items or conflicts. Fixed the historical evidence script to use the October Git artifacts and gave it an exact check for future copies of this review.
