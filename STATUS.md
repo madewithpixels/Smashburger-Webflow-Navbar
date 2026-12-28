@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 28 December 2026 — Saved Embed and five-layout Webflow comparison — Codex
+
+**Changed (R-121, R-269, R-272):** Michael resumed Designer access and asked to keep the release unpublished. Compared the saved Library and Home Embeds, then checked Dropdown, Full-width, Left, Right and Overlay in Designer, Preview and on the existing staging assets.
+
+**Outputs:** The [Webflow comparison](webflow/r269-r272-webflow-comparison-2026-12-28.md) records the Embed hashes, panel measurements and Preview console errors. The saved copies match the November Embed. The December fixes are still local.
+
+**Checked how:** At 667 px the Designer panel stayed in normal page flow for all five settings. Preview and staging showed the expected positions and returned focus to Menu on Escape. Full-width was the actual published setting. The other staging settings were tested with temporary browser changes. At 471 × 400, the old Full-width panel still extended below the screen in Home Preview and staging. The two Preview sessions logged the same generic Webflow compilation error while their menus continued to work. Restored the Library verification draft and compared all 60 properties and override flags after reload. Verified the staging publish date was still 10 November.
+
+**Still open:** Testing the exact December Embed in a Webflow draft, matching Canvas placement to Preview, and identifying what Webflow's compiler rejects. The physical iPad check remains separate.
+
+**Needs Michael:** Nothing for this comparison.
+
+**Next useful action:** Test the current self-contained Embed in a dedicated unpublished draft and repeat the short-screen and compiler checks there.
+
+**Handoff:** Start with the comparison and the `7447551` Embed. Keep the two saved November copies as the baseline for the before/after test. The staging alternatives are local browser measurements of the existing assets.
+
+**Reviewed at commit:** `7447551` — clean baseline before the comparison. The prior review was at `daa9864`.
+
 ## 28 December 2026 — Short-screen fixes and candidate browser checks — Codex
 
 **Changed (R-121, R-269, R-272, R-273):** Started with the renamed runtime and its browser checks. Dropdown and Full-width now use the space below their actual panel position. Overlay centres the menu when the links fit and starts at the top when they need to scroll. Both rules remain overridable by a normal author class.
