@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 28 December 2026 — Library Layout on linked instances — Codex
+
+**Changed (R-121, R-126, R-269, R-272)** Bound Layout and Panel alignment on the menu root of both unshared Library editions. Installed the exact December self-contained Embed and both Designer helpers. The CDN verification loader retains its existing pin.
+
+**Outputs** The [ten-part Library verification](webflow/library-layout-binding-2026-12-28.md) links both drafts and records the saved bindings, panel measurements and release checks.
+
+**Checked how** Across the two linked source instances, all five layouts aligned as expected in Designer and Preview at 667 px. Space opened each menu and Escape returned focus to Menu. Read all source property definitions and variants back unchanged, compared nine image bindings per edition, and verified exact restoration of all 60 values and override flags on each test instance. Confirmed both default panels hid in Designer after restoration. The local release gate passed with 705 passes and 15 expected legacy TODOs. Both pages remain drafts and the source publish timestamp is unchanged.
+
+**Still open** The generic Preview compiler error remains unexplained. The CDN tests used the existing verification pin. Cross-site linked install, update and rollback, published checks and physical iPad checks remain open. The Library and release remain unpublished.
+
+**Needs Michael** Approval of the exact Library share review before any consumer rollout.
+
+**Next useful action** Reconcile the current Library sharing review with the saved five-resource scope. Keep the cross-site consumer trial pending approval.
+
+**Handoff** Both linked draft instances are back on their default properties. The source definitions retain the new root bindings and saved Embeds. Use the draft links and Layout values in the verification record to reproduce the checks.
+
+**Reviewed at commit** `f7ff864` · baseline before the Library changes.
+
 ## 28 December 2026 — Canvas placement and delivery verification — Codex
 
 **Changed (R-121, R-122, R-125, R-126, R-150, R-155, R-268, R-269):** Canvas-open now shows the open panel placement on an explicitly configured native menu. Fixed a centred alignment setting pulling the Left and Right drawers away from the viewport edges. Tightened the Library CSS comparison and added an optional reviewed ID to the style lookup check.
