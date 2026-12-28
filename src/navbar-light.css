@@ -348,7 +348,7 @@
  * classes own the whole look. Presets are on when the attribute is absent. */
 :where([data-mwp-navbar][data-mwp-collapsed="true"] [data-mwp-panel]) {
   box-sizing: border-box;
-  max-height: calc(100dvh - var(--mwp-nav-header-height, 4.5rem));
+  max-height: max(0px, calc(100dvh - max(var(--mwp-nav-header-height, 4.5rem), var(--sb-nav-panel-top, 0px))));
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -425,7 +425,6 @@
 
 :where([data-mwp-navbar][data-mwp-collapsed="true"][data-layout="full-width"] [data-mwp-panel]) {
   grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr);
-  max-height: calc(100dvh - var(--mwp-nav-header-height, 4.5rem));
 }
 
 :where([data-mwp-navbar][data-mwp-collapsed="true"][data-layout="full-width"]:not([data-presets="false" i]) [data-mwp-panel]) {
@@ -507,7 +506,9 @@
 }
 
 :where([data-mwp-navbar][data-mwp-collapsed="true"][data-layout="overlay"] [data-mwp-panel]) {
-  align-content: center;
+  /* Centre content only while it fits, so scrolling can always reach the start. */
+  align-content: start;
+  align-content: safe center;
   height: 100dvh;
   justify-items: center;
   max-height: 100dvh;

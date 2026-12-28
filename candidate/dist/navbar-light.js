@@ -9,6 +9,7 @@
   };
   var TRUE_VALUES = /* @__PURE__ */ new Set(["", "1", "true", "yes", "on"]);
   var CSS_READY_PROPERTY = "--mwp-nav-css-ready";
+  var PANEL_TOP_PROPERTY = "--sb-nav-panel-top";
   var scrollLocks = /* @__PURE__ */ new WeakMap();
   function acquireScrollLock(document2) {
     let lock = scrollLocks.get(document2);
@@ -92,6 +93,7 @@
         "--mwp-nav-submenu-icon-rotation",
         "--mwp-nav-icon-auto-shift"
       ]],
+      [panel, [PANEL_TOP_PROPERTY]],
       ...items.map((item) => [item, ["--mwp-item-index"]])
     ].map(([element, names]) => [element, element.hasAttribute("style"), names.map((name) => [name, element.style.getPropertyValue(name), element.style.getPropertyPriority(name)])]);
     const inert = panel.inert;
@@ -143,6 +145,7 @@
       this.onToggle = this.onToggle.bind(this);
       this.onBreakpointChange = this.onBreakpointChange.bind(this);
       this.syncIconGeometry = this.syncIconGeometry.bind(this);
+      this.syncPanelTop = this.syncPanelTop.bind(this);
       if (!this.menu || !this.trigger || !this.panel || !navbarStylesAvailable(this.root)) return;
       this.restoreEnhancement = snapshotEnhancement(this);
       this.configure();
@@ -210,6 +213,16 @@
         this.iconObserver = new ResizeObserver(this.syncIconGeometry);
         this.iconObserver.observe(this.icon);
       }
+      const view = this.root.ownerDocument.defaultView;
+      if (view && ["dropdown", "full-width"].includes(this.root.dataset.layout)) {
+        this.panelView = view;
+        view.addEventListener("resize", this.syncPanelTop);
+        view.addEventListener("scroll", this.syncPanelTop, true);
+        if (view.ResizeObserver) {
+          this.panelObserver = new view.ResizeObserver(() => this.syncPanelTop());
+          this.panelObserver.observe(this.root);
+        }
+      }
     }
     syncIconGeometry() {
       const firstLine = this.icon?.querySelector("[data-mwp-line]");
@@ -219,6 +232,14 @@
       if (Number.isFinite(lineHeight) && lineHeight > 0) {
         this.root.style.setProperty("--mwp-nav-icon-auto-shift", `${lineHeight + gap}px`);
       }
+    }
+    syncPanelTop(event) {
+      if (this.root.dataset.mwpCollapsed !== "true" || !this.menu.open) return;
+      if (event?.type === "scroll" && event.target.nodeType === 1 && (event.target === this.panel || !event.target.contains(this.panel))) return;
+      const parent = this.panel.offsetParent;
+      if (!parent) return;
+      const top = parent.getBoundingClientRect().top + parent.clientTop + this.panel.offsetTop - parent.scrollTop;
+      this.panel.style.setProperty(PANEL_TOP_PROPERTY, `${Math.max(0, Math.ceil(top))}px`);
     }
     collapsePreset() {
       if (this.root.dataset.collapse) return this.root.dataset.collapse;
@@ -323,6 +344,7 @@
     }
     transitionToOpen(notify = true) {
       this.syncIconGeometry();
+      if (this.panelView) this.syncPanelTop();
       this.clearStateTimer();
       this.setState("opening", notify);
       if (this.usesScrollLock()) this.lockScroll();
@@ -424,6 +446,9 @@
       window.removeEventListener("resize", this.onBreakpointChange);
       this.mediaQuery?.removeEventListener?.("change", this.onBreakpointChange);
       this.iconObserver?.disconnect();
+      this.panelView?.removeEventListener("resize", this.syncPanelTop);
+      this.panelView?.removeEventListener("scroll", this.syncPanelTop, true);
+      this.panelObserver?.disconnect();
       this.focusOnOpened = false;
       this.restoreEnhancement();
     }

@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 28 December 2026 — Short-screen fixes and candidate browser checks — Codex
+
+**Changed (R-121, R-269, R-272, R-273):** Started with the renamed runtime and its browser checks. Dropdown and Full-width now use the space below their actual panel position. Overlay centres the menu when the links fit and starts at the top when they need to scroll. Both rules remain overridable by a normal author class.
+
+**Outputs:** Updated the runtime, regenerated the candidate distribution and both self-contained Embeds, and added repeatable short-screen cases to the [local fixture](webflow/fixtures/full-width-short-height-use.md). The compatibility check verified the existing release files against their pinned versions.
+
+**Checked how:** At 471 × 400, the anchored panels now end at y=400 rather than y=448 in the offset-header case. Overlay's first link is within the scrollable area. Chrome and macOS WebKit agreed on the geometry. Chrome passed 20 short-screen cases, 30 authored-style cases, and wheel, Tab, Enter and Escape checks in all five layouts. Two copies of the candidate Embed ran independently. The CSS-only burger toggle worked in both engines. The full local release gate passed with 700 checks passed, 15 expected legacy TODOs and no failures. See the [browser evidence and exact Embed hash](webflow/browser-matrix.md#28-december-2026--short-screens-authored-styles-and-embed-checks).
+
+**Still open:** The saved shared Embed comparison, the Webflow Preview compiler error, the matched Designer/Preview/published styling pass and the physical iPad Safari check. Library consumer verification and the cloned-site upgrade and rollback trial are still pending. Lite follows the renamed release under D-021.
+
+**Needs Michael:** Nothing for the local candidate work. The existing Designer sign-in pause still applies.
+
+**Next useful action:** Run the saved Embed and five-layout checks together on the named disposable Webflow site when Designer access can resume. Then continue with a physical iPad check and the Library/release steps.
+
+**Handoff:** Start with the browser matrix and the short-screen fixture. Compare the exact saved Embed against the newly built bytes before correlating any Preview console error. The fixed-commit Library CDN test pin still points at the older runtime.
+
+**Reviewed at commit:** `daa9864` — clean baseline before edits. The three commits since the previous review held documentation and the night-shift self-test.
+
 ## 7 December 2026 — In-app Designer checks paused — Codex
 
 **Changed (R-269, R-272):** Checked access through the in-app browser. Webflow redirected the disposable site's Designer address to sign-in. Michael asked to hold off because signing in would interrupt the Designer session he is using.

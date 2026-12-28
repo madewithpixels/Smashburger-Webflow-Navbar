@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SmashBurger Full-width short-height fixture</title>
+  <title>SmashBurger short-height fixture</title>
   <link rel="stylesheet" href="../../candidate/dist/navbar-light.css">
   <script defer src="../../candidate/dist/navbar-light.js"></script>
   <style>
@@ -39,7 +39,7 @@
         </nav>
       </div>
     </header>
-    <section id="home"><h1>Full-width menu fixture</h1><p>Open Menu to inspect the long link list.</p></section>
+    <section id="home"><h1>Short-height menu fixture</h1><p>Open Menu to inspect the long link list.</p></section>
     <section id="menu"><h2>Our menu</h2></section>
     <section id="offers"><h2>Offers</h2></section>
     <section id="restaurants"><h2>Restaurants</h2></section>
@@ -50,5 +50,13 @@
     <section id="nutrition"><h2>Nutrition</h2></section>
     <section id="contact"><h2>Contact us</h2><p>Final menu link destination.</p></section>
   </main>
+  <script>
+    const options = new URLSearchParams(location.search);
+    const navbar = document.querySelector('[data-mwp-navbar]');
+    const layout = options.get('layout');
+    if (['dropdown', 'full-width', 'left', 'right', 'overlay'].includes(layout)) navbar.dataset.layout = layout;
+    if (options.has('offset')) navbar.style.marginTop = '64px';
+    if (options.get('presets') === 'on') navbar.dataset.presets = 'true';
+  </script>
 </body>
 </html>

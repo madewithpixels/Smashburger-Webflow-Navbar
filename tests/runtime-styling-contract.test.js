@@ -3,9 +3,66 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
 import { violations } from '../scripts/check-runtime-style-specificity.mjs';
+import { change, deliveries, runtimeFixture } from '../scripts/runtime-test-fixture.mjs';
 
 const css = await readFile(new URL('../src/navbar-light.css', import.meta.url), 'utf8');
 const canvasCss = await readFile(new URL('../src/navbar-light-canvas.css', import.meta.url), 'utf8');
+
+const candidateDeliveries = process.env.SMASHBURGER_CANDIDATE ? deliveries : ['source'];
+
+for (const delivery of candidateDeliveries) {
+  test(`${delivery}: anchored panel measures its resting top and restores authored styles on destroy`, async () => {
+    const fixture = runtimeFixture(delivery);
+    const { dom, root } = fixture;
+    try {
+      root.dataset.layout = 'full-width';
+      const parent = root.querySelector('[data-mwp-inner]');
+      const panel = root.querySelector('[data-mwp-panel]');
+      const property = '--sb-nav-panel-top';
+      let parentTop = 64;
+      parent.getBoundingClientRect = () => ({ top: parentTop });
+      Object.defineProperties(parent, {
+        clientTop: { value: 2 },
+        scrollTop: { value: 4 }
+      });
+      Object.defineProperties(panel, {
+        offsetParent: { value: parent },
+        offsetTop: { value: 56 }
+      });
+      panel.style.setProperty(property, '25px', 'important');
+      panel.style.setProperty('color', 'teal');
+
+      const navbar = fixture.create();
+      assert.equal(panel.style.getPropertyValue(property), '25px');
+      await change(fixture, () => navbar.open(), 'opened');
+      assert.equal(panel.style.getPropertyValue(property), '118px');
+
+      parentTop = 44;
+      panel.dispatchEvent(new dom.window.Event('scroll'));
+      assert.equal(panel.style.getPropertyValue(property), '118px', 'scrolling inside the panel does not remeasure');
+      dom.window.dispatchEvent(new dom.window.Event('scroll'));
+      assert.equal(panel.style.getPropertyValue(property), '98px', 'scrolling the page remeasures the panel');
+
+      parentTop = 73;
+      dom.window.dispatchEvent(new dom.window.Event('resize'));
+      assert.equal(panel.style.getPropertyValue(property), '127px');
+
+      navbar.destroy();
+      dom.window.dispatchEvent(new dom.window.Event('resize'));
+      assert.equal(panel.style.getPropertyValue(property), '25px');
+      assert.equal(panel.style.getPropertyPriority(property), 'important');
+      assert.equal(panel.style.color, 'teal');
+    } finally {
+      fixture.close();
+    }
+  });
+}
+
+test('the overlay default centres fitting content and keeps the start reachable on overflow', () => {
+  const rules = css.match(/:where\([^\n]*\[data-layout="overlay"\][^\n]*\[data-mwp-panel\]\) \{[^}]*\}/g) ?? [];
+  const alignment = rules.find(rule => rule.includes('align-content:'));
+  assert.match(alignment ?? '', /align-content: start;\s+align-content: safe center;/);
+});
 
 test('single author class wins over layout defaults in every layout with stale Grid tracks', () => {
   const layouts = ['dropdown', 'overlay', 'left', 'right', 'full-width'];
