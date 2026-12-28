@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 28 December 2026 — Ten-part December candidate verification — Codex
+
+**Changed (R-115, R-121, R-122, R-125, R-126, R-150, R-155, R-268, R-269, R-272, R-273):** Created an unpublished copy of the native test page and installed the exact December Embed. Added a short-screen stress control and a read-only check that stops an ambiguous Webflow style-name lookup.
+
+**Outputs:** The [ten-part verification record](webflow/december-draft-verification-2026-12-28.md) links the draft and records the Preview measurements, compiler controls, source inventory and rollback.
+
+**Checked how:** Passed 35 layout and motion combinations and the exact collapse boundaries in Preview. Verified the short-screen repair and CSS-only keyboard fallback. Webflow reported the same compiler error with all three Embed fields empty of executable code. Restored and replayed the October runtime on the draft, then reapplied the December files and verified the saved bytes. The style check rejected the live local and imported panel name collision. The release gate passed with 702 checks and 15 expected legacy TODOs.
+
+**Still open:** Canvas and Preview placement parity, the source of Webflow's compiler rejection, iPad Safari and physical-device checks, exact CDN response checks and the Library consumer trial. The simulator booted, but access to the Device Hub window timed out twice, including after Michael approved access. The release and draft remain unpublished.
+
+**Needs Michael:** Nothing for this draft pass.
+
+**Next useful action:** Use the code-free compiler reproduction for a targeted Webflow investigation and continue the device check on a working iPad interface or physical iPad.
+
+**Handoff:** Use Preview with custom code enabled on the December verification draft. Its saved runtime is the exact December candidate and the original Home remains the October comparison. Do not use the older saved CDN verification loader as evidence for the December runtime.
+
+**Reviewed at commit:** `9b549ac` — clean baseline before the draft work.
+
 ## 28 December 2026 — Saved Embed and five-layout Webflow comparison — Codex
 
 **Changed (R-121, R-269, R-272):** Michael resumed Designer access and asked to keep the release unpublished. Compared the saved Library and Home Embeds, then checked Dropdown, Full-width, Left, Right and Overlay in Designer, Preview and on the existing staging assets.
