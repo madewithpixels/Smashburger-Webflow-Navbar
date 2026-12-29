@@ -1,0 +1,32 @@
+# SmashBurger candidate on Disposable SB staging
+
+29 December 2026 · Codex · R-125, R-269, R-272, R-273
+
+The exact native `0.3.0-rc.1` candidate is available on the [Disposable SB staging verification page](https://disposable-sb-test-site.webflow.io/smashburger-release-candidate). Michael authorised the staging publish. Webflow recorded the final publish at `2026-12-29T11:24:37.027Z` and lists zero custom domains. The pending MWP Component Library update remains unshared and the semantic release remains unpublished.
+
+## What shipped to staging
+
+- Created a separate static page from Disposable SB Home, retained its native `sb-nav` copy and removed the two old menus from the new copy. The saved Home tree matched its before state. The new page uses Tablet, Full-width, Right alignment, presets off and Canvas-open on.
+- The runtime Embed and Designer helper matched their generated files byte for byte at `3efb153`. The final published HTML contained one navbar. Its inline runtime CSS, JavaScript and Canvas CSS matched the same generated bodies after trimming surrounding whitespace. Their SHA-256 values are `afb010018b1d7b6da97db007c9d6fcdda59264910980b670b3d75ad306bb98ec`, `23db9fd0b936e455c45a53c8aaf630f6a759bf011af362f256ce7c2c75b0c10a` and `4375baa3dc3faf05f4f572370b78a5d42c34c57805d7f537d2f34bdd83aa6369` respectively.
+- Webflow rejected the single-page API request with `Invalid parameter: pageId`. The authorised site publish targeted the staging subdomain. The unrelated CSS timeline page stayed a draft. The publish rebuilt Home from its existing saved state. Its third menu now serves the local `sb-nav` class instead of the old published Library-prefixed class. The three menu layouts and link counts matched the before snapshot. No Home settings or classes were edited in Designer.
+- A stage-only [stylesheet](fixtures/disposable-staging-candidate-head.html) restores the Tablet trigger without changing the candidate Embeds or global Webflow classes. The new copy inherited `.sb-nav-menu { display: none }` with a mobile-landscape override at 767 px and a Tablet override tied to a Webflow variant class. The unlinked test page set `data-collapse="tablet"` without that variant class. At 820 px the native Details parent therefore computed to `display: none` in both Chrome and WebKit, giving the trigger and all three bars zero size. The new page style shows the Details parent when the candidate's runtime reports collapse and when the saved Tablet setting runs without JavaScript. It also makes the test select values readable and hides the test controls while the menu is open.
+
+## Verification
+
+| Check | Result |
+| --- | --- |
+| Saved Designer Canvas | The default Full-width panel was visible for editing at 667 px and used the authored 12 px grid gap. Its box was `0, 72 · 667 × 178`. |
+| Preview at 667 px | Dropdown, Full-width, Left, Right and Overlay held their expected positions with presets off and the authored 12 px gap. Space opened, Tab reached a panel link and Escape returned focus to Menu. All closed panels became hidden. |
+| Published Chrome at 667 and 820 px | All ten layout and width combinations passed. Dropdown and Full-width were anchored. Left and Right touched the corresponding viewport edge. Overlay covered the viewport. All passed keyboard open, link focus and focus return with no horizontal overflow. |
+| Published narrow and desktop checks | At 393 px, a pointer click opened Full-width, Enter opened More, and two Escapes closed More then the outer menu. The published Tablet menu was collapsed at 991 px and expanded at 992 px. At 1280 px the authored Flex navigation stayed in flow. |
+| Published short-screen stress | From fresh loads at 471 × 250 px, Dropdown and Full-width capped at the viewport bottom, and Overlay filled the viewport. The first link was visible in each case. Bringing Email into keyboard focus scrolled the panel and left the link within the viewport. |
+| Console | Published Chrome captured zero warnings or errors from navigation, reload and interaction. Webflow Preview still logged its previously observed generic `CompilationError: Invalid source code` from `webflow.js`. The menu and fixture controls ran, and the logs contained no duplicate-script declaration. The [code-free Preview control](december-draft-verification-2026-12-28.md#preview-error-evidence) reproduces the generic error separately. |
+| macOS WebKit and script-free copy | At 820 px the enhanced staging menu had three 24 × 2 px bars and empty marker content. It opened and Escape restored focus. A local copy of the published HTML and styles with every script removed retained the three bars, opened with Space, exposed links to Tab and closed with Enter. The copy had zero scripts and no runtime-ready attribute. |
+| iPad Air simulator, fourth generation, iPadOS 27.3 | Safari loaded the final staging page. The closed trigger showed three bars with no extra triangle. The simulated tap opened the panel and a second tap restored the bars. The test controls stayed clear of the open menu. |
+| Local candidate gate and proposed release assets | 709 passes, zero failures and 15 expected legacy TODOs. The illustrative candidate CDN loader still points to the proposed `v0.3.0-rc.1` tag, with SHA-384 matching the 23,342-byte CSS and 22,792-byte readable JavaScript. The staged page runs the self-contained Embed. |
+
+## Physical iPad and release handoff
+
+Open the [staging candidate](https://disposable-sb-test-site.webflow.io/smashburger-release-candidate) in Safari on a physical iPad. In portrait, look at the closed Menu button, tap it open and tap again to close it. Expect three centred bars, no extra triangle, and the full-width menu to open beneath the header. If your iPad shows the expanded menu, set **Collapse** to **always** first. With a hardware keyboard, check Space to open and Escape to close. Repeat the native open and close check with JavaScript disabled if available. Restore the original Safari setting after that comparison.
+
+Physical iPad verification is pending. Once the physical result and release approval are recorded, confirm the release version, promote the exact tested bytes and compare both published CDN assets with their local checksums. Use the readable JavaScript asset in the release loader. The stable rollback target remains the verified [v0.2.9 delivery](v0.2.9-release-verification.md). The Library update has its own sharing decision and linked consumer trial.

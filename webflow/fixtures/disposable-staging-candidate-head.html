@@ -1,0 +1,22 @@
+<!-- Disposable SB verification page. The copied Mobile landscape menu style hides Details above 767px. -->
+<style>
+[data-mwp-navbar][data-mwp-collapsed="true"] .sb-nav-menu[data-mwp-menu] {
+  display: block;
+}
+
+/* The saved test menu uses Tablet, including when custom JavaScript is disabled. */
+@media (max-width: 991px) {
+  [data-mwp-navbar][data-collapse="tablet"]:not([data-mwp-ready]) .sb-nav-menu[data-mwp-menu] {
+    display: block;
+  }
+}
+
+.sb-proof-controls select {
+  color: #101411;
+  background-color: #fff;
+}
+
+body:has([data-mwp-menu][open]) .sb-proof-controls {
+  visibility: hidden;
+}
+</style>

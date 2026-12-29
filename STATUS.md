@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 29 December 2026 — Exact candidate verified on disposable staging — Codex
+
+**Changed (R-125, R-269, R-272, R-273)** Published the exact self-contained candidate to the Disposable SB Webflow staging subdomain with Michael's approval. Added a separate candidate page and scoped its Tablet menu styles so the copied Mobile landscape class could not hide the test trigger.
+
+**Outputs** The [staging release-candidate record](webflow/disposable-staging-release-candidate-2026-12-29.md) links the test page and records the publication, byte checks, five-layout comparison and physical iPad steps.
+
+**Checked how** The exact saved Embeds and published inline code matched the local candidate. Designer displayed the saved Full-width layout. Preview passed five layouts at 667 px. Published staging passed the same five at 667 and 820 px, the 393 px nested keyboard checks, the Tablet boundary and the short-screen stress cases. The staging console was clear. The iPad Air simulator showed three bars and opened and closed by simulated tap. A script-free local copy passed in WebKit. The local release gate recorded 709 passes, zero failures and 15 expected legacy TODOs.
+
+**Still open** Physical iPad Safari, release version and approval, hosted CDN verification, and the pending Library update’s linked consumer trial. Preview still reports the known general compilation error while the menu works. The public release and pending Library update remain paused.
+
+**Needs Michael** The physical iPad Safari check, which Michael offered to run later today. Public release and Library sharing are separate decisions.
+
+**Next useful action** Record the physical iPad result against the exact staging page, then make the release decision using the byte-checked candidate and known v0.2.9 rollback path.
+
+**Handoff** Use the separate staging candidate page for the physical test. Webflow published the disposable subdomain at site scope and rebuilt Home from its existing saved state. The CSS timeline page stayed a draft.
+
+**Reviewed at commit** `3efb153` · candidate and project baseline checked before the staging work.
+
 ## 29 December 2026 — Library fallback matrix and rollback comparison — Codex
 
 **Changed (R-115, R-125, R-126, R-150, R-155, R-268, R-269, R-272)** Added a 56-case local browser matrix across both Library editions and the shared and pending deliveries. Extended the saved rollback comparison to show added, removed and changed resources by ID.
