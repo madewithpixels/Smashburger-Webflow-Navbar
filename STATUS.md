@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 29 December 2026 — SmashBurger Lite private clone trial — Codex
+
+**Changed (R-185)** Duplicated the unpublished Lite source into a new Webflow project. In the copy I renamed the Workbench link to **Editing guide**, chose the copied Read Me as its destination and changed the Styled example's background to plum.
+
+**Outputs** The [clone trial record](webflow/smashburger-lite-clone-trial-2026-12-29.md) links to the edited copy and documents the backup, saved edits and browser results.
+
+**Checked how** Reopened both example pages and verified the label, native page destination and colour. Repeated the four-width Preview checks and stylesheet-only keyboard tests at both phone widths. Restored the exact release loader and reopened the copy to confirm it ran. The source link and loader matched their original values.
+
+**Still open** A plain URL change reverted on reopening. Webflow's native Page picker persisted. The copy's console reported the Designer warnings and known compiler error. The public Clone button remains untested. The source and copy remain unpublished, and the pending Library update remains unshared.
+
+**Needs Michael** Nothing for the completed private trial.
+
+**Next useful action** Check the root cause of the copied link's stale custom `href` and the Preview warnings before preparing the public clonable.
+
+**Handoff** The trial copy retains the visible edits. Use the original b545 project as the Lite source. The copy has its own pre-edit backup and still uses the released v0.3.0 Embed.
+
+**Reviewed at commit** `a74ad71` · the clean local baseline that records the first native Lite draft.
+
 ## 29 December 2026 — First native SmashBurger Lite draft — Codex
 
 **Changed (R-178–R-185)** Built one local component with one Base on b545 Smashburger Test. The plain and styled pages, static workbench and native Read Me are saved. The component uses the exact released v0.3.0 Embed.
