@@ -34,7 +34,7 @@ The name and canonical destination are settled. The original item wording and da
 **Release blocker added 24 October 2026:** Fix runtime CSS overriding Designer layout and appearance, and prove Canvas/Preview/published parity before promoting the combined candidate (R-269). This is separate from ambiguous class targeting (R-268).
 
 3. **Release the renamed version first.** Select/promote the verified bytes, generate exact loader/integrity values and verify the real CDN and fallback before release approval. v0.2.6 and old pins remain protected (R-120–R-127). Michael selected this as Lite's runtime prerequisite on 11 November 2026 (D-021).
-4. **Finish Lite after that release.** Turn the local examples/workbench into the editable Webflow component using the released `sb-nav` runtime, check a blank-project clone and prepare the public clonable (R-164, R-178–R-186). Do not install the unreleased candidate loader or change Lite to v0.2.9 classes.
+4. **Finish Lite after that release.** The plain and styled examples, workbench and Read Me now use the released `sb-nav` runtime on the unpublished Lite sandbox. The next check is the blank-project clone before preparing the public clonable (R-164, R-178–R-186). [Native draft and Preview evidence](webflow/smashburger-lite-native-draft-2026-12-29.md).
 
 Designer Extension / Make local remains deferred until Lite works. Mega-menu and commercial/backend choices remain separate (D-014/D-015). Built work and passing simulated tests do not constitute Michael's acceptance or a released product.
 
@@ -1759,27 +1759,31 @@ Follow-up: the isolated `Unlink Fallback Isolation` route also contains a native
 
 
 #### R-178 · Supply a preconfigured, editable local Webflow component so clonable users do not need to install, configure and unlink a shared-Library instance first.
-**State:** planned · **Evidence:** none · **Acceptance:** pending
+**State:** built · **Evidence:** verified (live) · **Acceptance:** pending
 **Source:** [todo.md](todo.md), original line 251 (now 252); baseline `c808ca4`.
 **Exit criteria:**
+**Draft evidence — 29 December 2026:** Designer and Webflow Data show one editable local component, one Base, two instances and zero installed Libraries. The consumer clone is still open under R-185. [Native draft](webflow/smashburger-lite-native-draft-2026-12-29.md).
 
 
 #### R-179 · Ensure the clonable's local component does not ship with the Library unlink workflow's generated `.always*` combo-class trail; retain only deliberately named, explainable classes.
-**State:** planned · **Evidence:** none · **Acceptance:** pending
+**State:** built · **Evidence:** verified (live) · **Acceptance:** pending
 **Source:** [todo.md](todo.md), original line 252 (now 253); baseline `c808ca4`.
 **Exit criteria:**
+**Draft evidence — 29 December 2026:** Webflow Data and the expanded Base Navigator show the authored `sb-nav` structure with no `.always*` combos. [Native draft](webflow/smashburger-lite-native-draft-2026-12-29.md).
 
 
 #### R-180 · Leave structural elements on their default class-based Navigator labels; do not add custom display names that hide the clonable's `sb-*` selectors.
-**State:** planned · **Evidence:** none · **Acceptance:** pending
+**State:** built · **Evidence:** verified (live) · **Acceptance:** pending
 **Source:** [todo.md](todo.md), original line 253 (now 254); baseline `c808ca4`.
 **Exit criteria:**
+**Draft evidence — 29 December 2026:** Expanded the Base in Designer and read the class-based root, inner, brand, menu, summary, label, icon, line, panel, link and backdrop labels. [Native draft](webflow/smashburger-lite-native-draft-2026-12-29.md).
 
 
 #### R-181 · Include a plain baseline and a separately styled example, with one shared set of native links and no duplicated desktop/mobile navigation.
-**State:** in progress · **Evidence:** verified (local) · **Acceptance:** pending
+**State:** built · **Evidence:** verified (live) · **Acceptance:** pending
 **Source:** [todo.md](todo.md), original line 254 (now 255); baseline `c808ca4`.
 **Exit criteria:**
+**Draft evidence — 29 December 2026:** Home and Styled example each render the same local Base with one native link tree. Chrome Preview verified both appearances at all four core widths and the native disclosure with only the released stylesheet at both phone widths. [Native draft](webflow/smashburger-lite-native-draft-2026-12-29.md).
 **Local preparation — 16 October 2026:** Candidate plain/styled HTML examples each contain one native panel and one set of three links. A DOM regression checks the link tree and candidate class/runtime hooks. This does not provide a native Webflow component or clonable.
 **Runtime evidence — brief #71, 16 October 2026:** The actual page, declared local stylesheets and candidate browser bundle pass automatic discovery of both navbars, unique panel IDs and trigger relationships, closed ARIA/inert state, independent public opening/closing in both orders and repeat initialisation without duplicate completion events. Simulated Escape returns focus with either menu open on its own. This remains DOM simulation; browser rendering, native keyboard activation, Webflow Canvas and clone flow are unverified. [Evidence and limits](webflow/lite-examples-runtime-2026-10-16.md).
 **Current automated check — brief #90, 16 October 2026:** `npm run test:candidate` passed 685/685, including the Lite structure/runtime tests. Chrome rejected the local `file:` page under its URL policy, so no rendered layout was checked. See the [native build sheet](webflow/lite-native-build-sheet-2026-10-16.md).
@@ -1794,9 +1798,10 @@ Follow-up: the isolated `Unlink Fallback Isolation` route also contains a native
 
 
 #### R-182 · Include the Navbar workbench with prepared closed/open examples and a backdrop reference so common styling work does not obstruct the clonable's real pages.
-**State:** in progress · **Evidence:** verified (local) · **Acceptance:** pending
+**State:** built · **Evidence:** verified (live) · **Acceptance:** pending
 **Source:** [todo.md](todo.md), original line 255 (now 256); baseline `c808ca4`.
 **Exit criteria:**
+**Draft evidence — 29 December 2026:** The dedicated native workbench rendered closed and open references with the expected panel visibility, a labelled backdrop swatch, and zero enhanced menus. [Native draft](webflow/smashburger-lite-native-draft-2026-12-29.md).
 **Local preparation — 16 October 2026:** Candidate HTML contains one closed and one open native disclosure reference plus a labelled backdrop swatch. A DOM regression checks the two states and retained candidate structure. This is a static workbench reference, not a Webflow workbench.
 **Reference evidence — brief #71, 16 October 2026:** The actual workbench with its local CSS retains the native closed/open states and adjacent panels without a runtime, injected ARIA/inert state or readiness marker. Its labelled backdrop remains a static sample. All fragment links now resolve after adding the two missing article IDs. No design or script changed. This does not prove rendering or Canvas editability. [Evidence and limits](webflow/lite-examples-runtime-2026-10-16.md).
 **Current automated check — brief #90, 16 October 2026:** The full `npm run test:candidate` run passed 685/685, including the workbench state and fragment checks. Browser rendering and Canvas behavior remain unchecked. See the [native build sheet](webflow/lite-native-build-sheet-2026-10-16.md).
@@ -1808,9 +1813,10 @@ Follow-up: the isolated `Unlink Fallback Isolation` route also contains a native
 
 
 #### R-183 · Install one exact-version pinned CDN Embed with integrity metadata and keep the settings/structure understandable on the Canvas.
-**State:** planned · **Evidence:** verified (local) · **Acceptance:** pending
+**State:** built · **Evidence:** verified (live) · **Acceptance:** pending
 **Source:** [todo.md](todo.md), original line 256 (now 257); baseline `c808ca4`.
 **Exit criteria:**
+**Draft evidence — 29 December 2026:** The single Base Embed matches the tagged v0.3.0 loader byte-for-byte. Both Preview pages loaded the released CSS and JavaScript with integrity metadata and initialised after restoring the loader from the stylesheet-only trial. [Native draft](webflow/smashburger-lite-native-draft-2026-12-29.md).
 **Build gate — 16 October 2026:** Local `0.3.0-rc.1` candidate loader checks pass, but that tag is unreleased and must not be installed. Released v0.2.6 uses the earlier `mwp-*` classes. No released loader matching the settled `sb-nav` migration is verified; final URL and integrity values await an authorised released runtime. See the [native build sheet](webflow/lite-native-build-sheet-2026-10-16.md).
 **Instruction integrity — brief #421, 10 November 2026:** `npm run check:lite` checks that the safe-editing guide and native build sheet state the unreleased loader is not installable and do not present it as an installation step. No loader was installed and no Webflow component was created.
 **Resilient preflight — brief #446, 10 November 2026:** The seven-file check continues to name unreleased-loader misuse and retains the explicit warning. Missing-file failures now remain inside the per-file report instead of aborting startup.
@@ -1821,18 +1827,19 @@ Follow-up: the isolated `Unlink Fallback Isolation` route also contains a native
 **Scheduling — 31 October 2026:** Deferred dependency work, not an immediate request for Michael. The runtime/test-site prerequisites remain unmet; resume at the gate recorded in the Boss attention cleanup. Evidence and Acceptance are unchanged.
 
 #### R-184 · Include a short in-project safe-editing guide covering functional data hooks, the trigger/panel relationship, native Menu Button restrictions, stacking, icon-only accessible names and final duplicate-header removal. *(accepted by Michael in boss, 15 Oct 2026)*
-**State:** built · **Evidence:** verified (local) · **Acceptance:** accepted (15 October 2026)
+**State:** built · **Evidence:** verified (live) · **Acceptance:** accepted (15 October 2026)
 **Try:** Open the safe-editing guide and check how it explains editing the menu safely, including what to keep in place and what needs updating before using it in a future project.
 **Source:** [todo.md](todo.md), original line 257 (now 258); baseline `c808ca4`.
-**Exit criteria:** Draft covers each listed topic and labels current runtime selectors and instructions for refresh after class migration and runtime selection.
-**Evidence links:** [SmashBurger Lite safe-editing guide](webflow/smashburger-lite-safe-editing.md)
-**Evidence boundary:** Local documentation review only. Lite is not built or published; final selectors, structure and pinned loader require refresh and verification against the selected released runtime.
+**Exit criteria:** The in-project Read Me covers each listed topic for the v0.3.0 component.
+**Evidence links:** [SmashBurger Lite safe-editing guide](webflow/smashburger-lite-safe-editing.md) and [saved Read Me](https://b545-smashburger-test.design.webflow.com/?pageId=6b33db5fde5c7eaa005f692e).
+**Evidence boundary:** The 15 October acceptance belongs to the original guide. On 29 December the updated Read Me was built on the unpublished draft and its headings were checked in Designer.
 
 
 #### R-185 · Verify the clone flow into a blank test project, including Canvas editability, all four core breakpoints, keyboard behavior, asset loading, zero overflow and a clean console.
 **State:** planned · **Evidence:** none · **Acceptance:** pending
 **Source:** [todo.md](todo.md), original line 258 (now 259); baseline `c808ca4`.
 **Exit criteria:**
+**Source draft — 29 December 2026:** The [native draft](webflow/smashburger-lite-native-draft-2026-12-29.md) passed the browser matrix in Chrome Preview, where Webflow's generic compiler error still appeared. The real clone path, saved edits after cloning and the clone's console are outstanding. The source draft is unpublished.
 **Project access check — brief #90, 16 October 2026:** Read-only Webflow site listing returned 16 accessible sites but no blank SmashBurger Lite test project. SB Unlink Clean Trial is a populated fixture, so it does not satisfy this clone-flow gate. New Smashburger Test was not re-probed. See the [native build sheet](webflow/lite-native-build-sheet-2026-10-16.md).
 **Local instruction integrity — brief #421, 10 November 2026:** The Lite local gate checks the build sheet's unreleased-loader boundary. It does not perform or claim blank-project clone-flow evidence.
 **Trial preparation — brief #428, 10 November 2026:** Prepared the [blank-project trial sheet](webflow/lite-blank-project-trial-sheet.md), distinguishing existing local evidence from the required Canvas, breakpoint, keyboard, fallback, asset, overflow and console checks. The gate and DOM checks pass locally. No blank project was cloned or inspected, so this preparation is not clone-flow evidence and the Evidence field remains none.

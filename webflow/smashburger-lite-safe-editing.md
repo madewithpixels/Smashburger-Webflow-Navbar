@@ -1,13 +1,10 @@
 # SmashBurger Lite: safe editing
 
-Read Me copy for the future clonable. Lite is not built or published yet. Keep
-released-install instructions and unreleased candidate review separate: current
-Webflow Libraries and released v0.2.6 installations still use `mwp-css-nav_*`
-classes and `mwp-*` runtime hooks. The isolated 0.3.0-rc.1 candidate uses
-`sb-nav-*` classes and retains those runtime hooks. Its generated loader points
-at an unpublished tag, so it is evidence only and must not be installed.
-Michael accepted the `sb-nav` / `sb-nav-{role}` class mapping (D-012) on
-15 October 2026.
+Read Me guidance for the [unpublished Lite draft](smashburger-lite-native-draft-2026-12-29.md).
+Lite uses one native Base and the released v0.3.0 files. Its authored classes
+follow the `sb-nav` and `sb-nav-{role}` mapping Michael accepted under D-012 on
+15 October 2026. Existing projects on v0.2.6 retain their own classes and loader.
+The 0.3.0-rc.1 loader is unreleased review material and not an installation instruction.
 
 ## Safe changes
 
@@ -16,25 +13,16 @@ Michael accepted the `sb-nav` / `sb-nav-{role}` class mapping (D-012) on
 - Keep the one native navigation tree; it serves desktop and collapsed layouts.
 - Keep the single Base structure. Do not add collapse variants as a styling
   shortcut or duplicate the links for desktop and mobile.
-- Retain the supplied pinned runtime Embed. Do not mix versions or replace it
-  with a floating URL. Its final version and integrity values must match the
-  released files selected for Lite.
+- Retain the supplied v0.3.0 Embed and its integrity values. Update the URL
+  and integrity value for each file together if you later upgrade Lite.
 
 ## Keep the functional structure
 
-In the released v0.2.6 structure, `[data-mwp-navbar]` marks the root;
-`[data-mwp-menu]` marks the native `<details>` menu; `[data-mwp-trigger]` marks
-its `<summary>` trigger; and `[data-mwp-panel]` marks the panel. The menu and
-panel are adjacent direct children of the navigation inner wrapper. Keep these
-hooks, the native elements and their relationship intact. The CSS-only open
-state depends on the `<details>` menu and adjacent panel.
-
-The 0.3.0-rc.1 candidate keeps the same `data-mwp-*` runtime hooks and native
-element relationships. Its maintained structural classes include
-`.sb-nav-inner`, `.sb-nav-panel` and `.sb-nav-submenu-list`; a Webflow Library
-may add its own prefix to authored class names. Check candidate files under
-`candidate/` when reviewing this migration. Do not copy their classes or loader
-into a released project.
+In Lite, `[data-mwp-navbar]` marks the `.sb-nav` root. `[data-mwp-menu]` marks
+the native `.sb-nav-menu` `<details>` element and `[data-mwp-trigger]` marks
+its `.sb-nav-summary` `<summary>` trigger. `[data-mwp-panel]` marks the
+`.sb-nav-panel`. Keep the menu and panel as adjacent direct children of
+`.sb-nav-inner`. The CSS-only open state depends on that relationship.
 
 Do not rename, remove, duplicate or move these functional hooks. Do not replace
 the native `<details>`/`<summary>` menu with Webflow's Menu Button, a separate
@@ -69,12 +57,10 @@ navigation landmark, remove the other instance, then check the remaining header
 at Desktop, Tablet, Mobile landscape and Mobile portrait, including open and
 closed menu states and keyboard focus.
 
-## Version-specific instructions to refresh
+## Checking the version
 
-For an existing released project, follow its current classes and exact pinned
-runtime together; do not mix its classes with the candidate. For future Lite
-work, refresh this guide only after a released runtime and native Webflow
-structure have been selected. Verify exact CDN URLs, version markers, integrity
-hashes and `crossorigin` attributes against those released files.
-`candidate/webflow/navbar-light-cdn-loader.html` is unreleased review material,
-not an installation instruction.
+When upgrading Lite, compare the Embed's CDN URLs, version markers, integrity
+hashes and `crossorigin` attributes with the selected release. Then repeat the
+four breakpoint checks with the script and the native fallback test with only
+the stylesheet. For an existing project, follow its current classes and exact
+pinned runtime together.

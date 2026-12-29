@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 29 December 2026 — First native SmashBurger Lite draft — Codex
+
+**Changed (R-178–R-185)** Built one local component with one Base on b545 Smashburger Test. The plain and styled pages, static workbench and native Read Me are saved. The component uses the exact released v0.3.0 Embed.
+
+**Outputs** The [native draft record](webflow/smashburger-lite-native-draft-2026-12-29.md) links to all four Designer pages and the responsive checks. The [editing guide](webflow/smashburger-lite-safe-editing.md) now describes the released structure.
+
+**Checked how** Inspected Webflow Data and the expanded Base Navigator. Both examples passed enhanced Chrome Preview checks across four core widths. Both passed the stylesheet-only trial at 667 and 393 px. The full Embed was restored byte-for-byte and both examples initialised again. Read the workbench states in Preview and the guide headings in Designer.
+
+**Still open** The blank-project clone and saved authoring edits remain untested. Webflow Preview logged its known generic compiler error while both assets loaded. The Lite sandbox is unpublished, and the pending Library update was kept unshared.
+
+**Needs Michael** Nothing for reviewing this draft. Publication of Lite requires separate approval.
+
+**Next useful action** Trial the real clone in a separate blank project using the [trial sheet](webflow/lite-blank-project-trial-sheet.md), then capture saved edits, navigation, asset loading and console results there.
+
+**Handoff** Keep b545 as the source draft, with its three added pages still flagged draft. Use the restored shared Base for any copy trial. The prior New Smashburger Test rollback checkpoint remains separate.
+
+**Reviewed at commit** `97147d8` · clean local baseline with v0.3.0 release and the completed CDN upgrade and rollback record.
+
 ## 29 December 2026 — Released CDN upgrade and rollback on New Smashburger Test — Codex
 
 **Changed (R-115, R-121, R-125, R-150, R-269)** Rehearsed the v0.2.9 to v0.3.0 upgrade on the isolated New Smashburger Test draft using the exact released CDN files. Restored v0.2.9 and then cleared the temporary footer fixture.
