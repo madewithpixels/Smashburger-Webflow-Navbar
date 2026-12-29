@@ -22,7 +22,7 @@ item and its continuation notes retain any explicit required outcomes.
 
 **Michael now:** Nothing for the authorised local styling brief #164. Agent work comes first; do not re-raise historical access requests without a fresh failure. Local Chrome test permission is recorded, with no publishing.
 
-**Next:** New Smashburger Test has a clean trial draft and a saved rollback checkpoint. The sharing review lists only the two SmashBurger candidate revisions and the update is unshared. The matching consumer, published, visual and physical-device release checks remain open. See the [trial preparation](webflow/new-smashburger-install-rollback-prep-2026-12-28.md), the [sharing review](webflow/library-sharing-review-2026-12-28.md) and the [linked source comparison](webflow/library-layout-binding-2026-12-28.md).
+**Next:** New Smashburger Test passed the clean install and exact rollback of the already-shared Library version 24. The pending update lists the two SmashBurger candidate revisions and remains unshared. Its matching consumer, published and physical-device checks stay open. See the [version 24 trial](webflow/new-smashburger-version24-trial-2026-12-29.md), the [sharing review](webflow/library-sharing-review-2026-12-28.md) and the [linked source comparison](webflow/library-layout-binding-2026-12-28.md).
 
 ## Current route to launch — 16 October 2026
 
@@ -1020,6 +1020,8 @@ Keep the current Canvas-visible, self-contained Embed as the dependable default.
 
 **28 December 2026 — trial checkpoint:** New Smashburger Test has a dedicated unpublished page and an exact saved-state checkpoint for its four pages, including the three native comparison pages. The local comparator catches residual Library resources, changed authoring state and publication drift. Actual versioned upgrade and rollback remain open. See the [ready state and rollback sequence](webflow/new-smashburger-install-rollback-prep-2026-12-28.md).
 
+**29 December 2026 — exact Library rollback:** Installed and rolled back the existing shared Library version 24 on New Smashburger Test. Uninstall left local copies that had to be removed. The restored four-page and inventory fingerprint matched the before state, and native Home worked in Preview. The canonical semantic-version upgrade remains planned. See the [trial and rollback evidence](webflow/new-smashburger-version24-trial-2026-12-29.md).
+
 
 #### R-116 · Document switching safely between self-contained Embed, pinned CDN and self-hosted delivery without rebuilding the component.
 **State:** built · **Evidence:** verified (local) · **Acceptance:** accepted (historical)
@@ -1206,6 +1208,8 @@ Keep the current Canvas-visible, self-contained Embed as the dependable default.
 
 **28 December 2026 — clean consumer prepared:** New Smashburger Test has an empty draft and an exact rollback checkpoint. Its three native comparison pages remain as saved, and its install review still shows a first install. The pending update remains unshared. See the [trial and verification record](webflow/new-smashburger-install-rollback-prep-2026-12-28.md).
 
+**29 December 2026 — linked version 24 consumer:** Installed the already-shared version on New Smashburger Test, verified both editions' links, 60 properties, five variants, assets and Preview behaviour, then restored the exact baseline. Uninstall left detached resources, and removing the recorded trial copies completed rollback. The matching consumer test for the pending revision remains open. See the [thirty-part record](webflow/new-smashburger-version24-trial-2026-12-29.md).
+
 
 #### R-127 · Archive the old compatibility repository only after the new release and old pinned URLs have both been independently verified.
 **State:** planned · **Evidence:** none · **Acceptance:** pending
@@ -1318,6 +1322,8 @@ Follow-up: the isolated `Unlink Fallback Isolation` route also contains a native
   - 2026-10-13: completed for this one-Base candidate in `SB Unlink Clean Trial`; the staging isolation route is published, while the MWP Component Library remains unpublished. No guarantee is made for future Webflow unlink behavior. Keep v0.2.6 as the released baseline pending a separate release decision. Full evidence: `webflow/unlink-hardening-candidate.md`.
 
 **28 December 2026 — renamed-edition preparation:** The latest published Library's fresh-install preview on New Smashburger Test contains both candidates and 43 other resources, including both tag styles. The three existing native pages are recorded as the comparison baseline. Install and unlink checks for the pending update remain open. See the [consumer exposure](webflow/library-sharing-review-2026-12-28.md#consumer-exposure-and-exact-update-previews).
+
+**29 December 2026 — clean install of the existing version:** Verified both linked editions and both active tag styles in version 24. The native comparison pages remained intact. On uninstall, Webflow left detached component, style, asset and variable copies. The exact rollback included cleaning those copies. The pending update's linked and unlink checks remain open. See the [rollback evidence](webflow/new-smashburger-version24-trial-2026-12-29.md#rollback-evidence).
 
 #### R-138 · Demote functional-CSS panel geometry defaults beneath ordinary Webflow classes: `display`, `position`, physical insets, width, maximum width, alignment translation and transform origin must use zero-specificity selectors at every collapse breakpoint and layout.
 **State:** built · **Evidence:** none · **Acceptance:** accepted (historical)
@@ -2438,6 +2444,8 @@ Treat a mega-menu as a separate component or extension-installed premium feature
 
 **28 December 2026 — reviewed ID check:** The preflight now rejects a unique name when it resolves to a different ID than the one reviewed. This covers a replaced class or a stale before snapshot. A live style write and its recovery remain open.
 
+**29 December 2026 — clean consumer collision:** On New Smashburger Test, the name guard rejected the real local and version 24 Library `sb-nav-panel` records. The local ID and declarations stayed fixed through install and rollback. Uninstall detached the imported counterpart as `sb-nav-panel 2`. The trial removed that record and preserved the original. A controlled write on an unlinked instance remains open. See the [recorded IDs and rollback evidence](webflow/new-smashburger-version24-trial-2026-12-29.md#rollback-evidence).
+
 
 #### R-269 · Make Designer styling survive the runtime in every menu layout.
 **State:** in progress · **Evidence:** verified (live) · **Acceptance:** accepted (5 November 2026)
@@ -2454,6 +2462,8 @@ Treat a mega-menu as a separate component or extension-installed premium feature
 **28 December 2026 — native Canvas placement:** The generated helper now shows the open runtime panel placement on the native draft. All five placements matched Canvas and Preview at 667 px. Fixed Centre alignment displacing Left and Right drawers. The Library Layout-to-root binding, linked consumer checks and exact published candidate comparison remain open. The dark Facebook icon was traced to the original SVG displayed with presets off. See the [Canvas and CDN evidence](webflow/canvas-placement-and-cdn-verification-2026-12-28.md).
 
 **28 December 2026 — linked Canvas placement:** Both unshared Library definitions now bind Layout and Panel alignment to the root. The five layouts matched their expected placement in Designer and Preview across the two linked source instances at 667 px. Dropdown centre and left alignment matched with presets off. The published candidate, cross-site consumer and physical-device checks remain open. See the [linked measurements](webflow/library-layout-binding-2026-12-28.md#rendered-measurements).
+
+**29 December 2026 — existing Library consumer comparison:** Already-shared version 24 placed the old Layout values in the settings inspector and kept Canvas panels in flow. All five layouts took their expected positions in linked Preview; the closed Canvas also honoured the Canvas-open switch. The pending root-binding update still needs the matching consumer comparison. See the [linked Preview measurements](webflow/new-smashburger-version24-trial-2026-12-29.md#linked-preview-measurements).
 **Brief #453 published icon trace (11 November 2026):** On the exact published Home page, Chrome Responsive mode measured 667 × 900 CSS px (DPR 2; `innerWidth`/`innerHeight` read back). The bottom third row is `header.mwp-component-library--sb-nav[data-layout="full-width"][data-presets="False"][data-wf--mwp-component-library--smashburger-0-3-0-rc-1-candidate--variant="mobile-landscape"]`. Its Facebook link loads the external 150 × 150 Webflow SVG recorded in STATUS. The image has computed `filter:none`, computed `fill:rgb(0, 0, 0)`, inherited pale text colour and no inline style; the panel itself is transparent over root `rgb(11, 14, 12)`, while the VIEW RELEASE CTA text and border are pale and visible. This rules out a computed filter as the darkening source. It does not expose the SVG's path fill or saved Style-panel declarations, so the source-art cause and a repair remain unconfirmed. Loaded CSS/JS identify candidate commit `58e09a204a94156aa2a15f8107d30949560a24d8`; the Webflow publish revision was not exposed. See [published icon trace](STATUS.md#11-november-2026--published-dark-social-icon-traced--codex-night-shift). No page, asset or setting changed.
 **Brief #499 local SVG/style trace (11 November 2026):** Started from that exact asset URL. The asset bytes are absent locally; the prior STATUS browser report records a fetched path without explicit fill and default-black rendering, but this follow-up could not independently inspect the SVG. Local source and built candidate CSS show that recolouring to link `currentColor` is excluded when `data-presets="false"`; no replacement fill is declared for that mode. This makes a black asset path a plausible explanation for the reported dark icon, conditional on the prior asset observation and candidate CSS applying. The exact published image's saved Style-panel declarations remain unavailable, so authored Webflow image styles and the rendered cause are not confirmed. See the [local trace](webflow/r269-dark-social-icons-trace-2026-11-10.md). No repair proposed or made.
 **Try:** Compare the chosen menu layout, colours and spacing in Designer, Preview and the published test page at desktop and mobile widths. Check all five layouts, because the staging console check alone does not show that styles survive the runtime.

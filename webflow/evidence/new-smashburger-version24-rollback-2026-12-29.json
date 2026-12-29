@@ -1,0 +1,335 @@
+{
+  "date": "2026-12-29",
+  "siteId": "6ad10fe7ca9deaf9a5ea7498",
+  "draftId": "6b32f40b7f45d504526a65d8",
+  "draftBodyId": "6b32f40b7f45d504526a65de",
+  "version": {
+    "id": "6b2ef03a86fbc878647cd50b",
+    "label": "24.0.0-rc.0"
+  },
+  "changeReview": {
+    "Asset": 9,
+    "Variable": 26,
+    "Component": 8,
+    "TagStyle": 2
+  },
+  "instanceIds": [
+    {
+      "id": "d530f5e5-34f8-2f88-71d2-c84deaace8eb",
+      "componentId": "8a8a6f33-5018-0866-2c5b-0bff79673fd9",
+      "name": "SmashBurger 0.3.0-rc.1 candidate"
+    },
+    {
+      "id": "27c31071-7e48-d898-b52c-3a52a1c21734",
+      "componentId": "cc7ac7a7-d8c4-a8d3-beec-576e5c0f8adb",
+      "name": "SmashBurger CDN 0.3.0-rc.1 candidate"
+    }
+  ],
+  "uninstallResidue": {
+    "components": [
+      {
+        "id": "8a8a6f33-5018-0866-2c5b-0bff79673fd9",
+        "name": "SmashBurger 0.3.0-rc.1 candidate",
+        "instanceCount": 0
+      },
+      {
+        "id": "cc7ac7a7-d8c4-a8d3-beec-576e5c0f8adb",
+        "name": "SmashBurger CDN 0.3.0-rc.1 candidate",
+        "instanceCount": 0
+      }
+    ],
+    "styles": [
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1f9e",
+        "name": "sb-nav 2",
+        "selector": ".sb-nav-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1f9f",
+        "name": "sb-nav-inner 2",
+        "selector": ".sb-nav-inner-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fa0",
+        "name": "sb-nav-brand 2",
+        "selector": ".sb-nav-brand-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fa1",
+        "name": "sb-nav-menu 2",
+        "selector": ".sb-nav-menu-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fa2",
+        "name": "sb-nav-summary 2",
+        "selector": ".sb-nav-summary-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fa3",
+        "name": "sb-nav-label 2",
+        "selector": ".sb-nav-label-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fa4",
+        "name": "sb-nav-icon 2",
+        "selector": ".sb-nav-icon-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fa5",
+        "name": "sb-nav-line 2",
+        "selector": ".sb-nav-line-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fa6",
+        "name": "sb-nav-panel 2",
+        "selector": ".sb-nav-panel-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fa7",
+        "name": "sb-nav-primary 2",
+        "selector": ".sb-nav-primary-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fa8",
+        "name": "sb-nav-links 2",
+        "selector": ".sb-nav-links-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fa9",
+        "name": "sb-nav-link 2",
+        "selector": ".sb-nav-link-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1faa",
+        "name": "sb-nav-submenu 2",
+        "selector": ".sb-nav-submenu-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fab",
+        "name": "sb-nav-submenu-trigger 2",
+        "selector": ".sb-nav-submenu-trigger-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fac",
+        "name": "sb-nav-submenu-icon 2",
+        "selector": ".sb-nav-submenu-icon-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fad",
+        "name": "sb-nav-submenu-icon-line-left 2",
+        "selector": ".sb-nav-submenu-icon-line-left-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fae",
+        "name": "sb-nav-submenu-icon-line-right 2",
+        "selector": ".sb-nav-submenu-icon-line-right-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1faf",
+        "name": "sb-nav-submenu-list 2",
+        "selector": ".sb-nav-submenu-list-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fb0",
+        "name": "sb-nav-submenu-link 2",
+        "selector": ".sb-nav-submenu-link-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fb1",
+        "name": "sb-nav-cta 2",
+        "selector": ".sb-nav-cta-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fb2",
+        "name": "sb-nav-secondary 2",
+        "selector": ".sb-nav-secondary-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fb3",
+        "name": "sb-nav-socials 2",
+        "selector": ".sb-nav-socials-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fb4",
+        "name": "sb-nav-secondary-link 2",
+        "selector": ".sb-nav-secondary-link-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fb5",
+        "name": "sb-nav-secondary-icon",
+        "selector": ".sb-nav-secondary-icon",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fb6",
+        "name": "sb-nav-secondary-label 2",
+        "selector": ".sb-nav-secondary-label-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fb7",
+        "name": "sb-nav-contacts 2",
+        "selector": ".sb-nav-contacts-2",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fb8",
+        "name": "sb-nav-settings",
+        "selector": ".sb-nav-settings",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fb9",
+        "name": "sb-nav-settings-summary",
+        "selector": ".sb-nav-settings-summary",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fba",
+        "name": "sb-nav-settings-title",
+        "selector": ".sb-nav-settings-title",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fbb",
+        "name": "sb-nav-settings-help",
+        "selector": ".sb-nav-settings-help",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fbc",
+        "name": "sb-nav-settings-note",
+        "selector": ".sb-nav-settings-note",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fbd",
+        "name": "sb-nav-config-title",
+        "selector": ".sb-nav-config-title",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fbe",
+        "name": "sb-nav-config-row",
+        "selector": ".sb-nav-config-row",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fbf",
+        "name": "sb-nav-config-label",
+        "selector": ".sb-nav-config-label",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fc0",
+        "name": "sb-nav-config-value",
+        "selector": ".sb-nav-config-value",
+        "type": "global"
+      },
+      {
+        "id": "3142b181-669f-04c0-71cb-138ead6e1fc1",
+        "name": "sb-nav-backdrop 2",
+        "selector": ".sb-nav-backdrop-2",
+        "type": "global"
+      },
+      {
+        "id": "default-a",
+        "name": "a",
+        "selector": "a",
+        "type": "tag"
+      },
+      {
+        "id": "default-body",
+        "name": "body",
+        "selector": "body",
+        "type": "tag"
+      }
+    ],
+    "assets": [
+      {
+        "id": "6b32f8dfe58b2c7e5a3db423",
+        "name": "Navbar Light — facebook icon.svg"
+      },
+      {
+        "id": "6b32f8dfe58b2c7e5a3db424",
+        "name": "Navbar Light — instagram icon.svg"
+      },
+      {
+        "id": "6b32f8dfe58b2c7e5a3db425",
+        "name": "Navbar Light — linkedin icon.svg"
+      },
+      {
+        "id": "6b32f8dfe58b2c7e5a3db426",
+        "name": "Navbar Light — tiktok icon.svg"
+      },
+      {
+        "id": "6b32f8dfe58b2c7e5a3db427",
+        "name": "Navbar Light — threads icon.svg"
+      },
+      {
+        "id": "6b32f8dfe58b2c7e5a3db428",
+        "name": "Navbar Light — x icon.svg"
+      },
+      {
+        "id": "6b32f8dfe58b2c7e5a3db429",
+        "name": "Navbar Light — whatsapp icon.svg"
+      },
+      {
+        "id": "6b32f8dfe58b2c7e5a3db42a",
+        "name": "Navbar Light — telephone icon.svg"
+      },
+      {
+        "id": "6b32f8dfe58b2c7e5a3db42b",
+        "name": "Navbar Light — email icon.svg"
+      }
+    ],
+    "variableCollections": [
+      {
+        "id": "collection-3fb45894-0c2f-bb87-4e50-9d6883c8d0f4",
+        "name": "Base collection-2",
+        "variables": 4
+      },
+      {
+        "id": "collection-8b5f56e8-08cb-3e8c-982f-bed451f907dc",
+        "name": "MWP Demo Theme",
+        "variables": 22
+      }
+    ]
+  },
+  "restored": {
+    "digest": "44396142e59da6828fcb27418cba3e66b6c2b6600c3f4bf408938cfb4d5702f8",
+    "matchesCheckpoint": true,
+    "pages": 4,
+    "elementSettings": 106,
+    "localStyles": 26,
+    "breakpointDeclarations": 182,
+    "localAssets": 0,
+    "components": 0,
+    "installedLibraries": 0,
+    "activeTagStyleGroups": 0,
+    "emptyBaseCollections": 1
+  }
+}

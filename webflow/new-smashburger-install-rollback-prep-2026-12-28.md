@@ -2,6 +2,8 @@
 
 28 December 2026 · Codex · R-115, R-121, R-126, R-137, R-155, R-268
 
+**Follow-up, 29 December 2026:** The [already-shared version 24 trial](new-smashburger-version24-trial-2026-12-29.md) used this checkpoint and restored it exactly. Its cleanup record covers the detached copies Webflow retained after uninstall.
+
 The [SmashBurger Library install and rollback trial](https://new-smashburger-test.design.webflow.com/?pageId=6b32f40b7f45d504526a65d8) is ready as an empty draft on New Smashburger Test. Webflow readback shows one Body, no component instances and no installed Library or Library tag styles. The three existing native pages matched their before state after the draft was added. The pending Library update remains unshared and the release unpublished.
 
 ## Ten work items

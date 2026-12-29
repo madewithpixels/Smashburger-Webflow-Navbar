@@ -51,6 +51,18 @@ test('rollback comparison detects residual site state and page-level drift', t =
     assert(differences.stderr.includes(label), differences.stderr);
   }
 
+  const detached = structuredClone(capture);
+  detached.inventory.components.push({ id: 'detached-component' });
+  detached.inventory.styles.push({ id: 'detached-style' });
+  detached.inventory.assets.push({ id: 'detached-icon' });
+  detached.inventory.variables.push({ collection: { id: 'detached-collection' }, values: ['copied-variable'] });
+  save(detached);
+  const leftovers = run(baselinePath, readback);
+  assert.equal(leftovers.status, 1, 'Uninstall alone does not restore copied resources');
+  for (const label of ['Site components', 'Site styles', 'Site assets', 'Site variables']) {
+    assert(leftovers.stderr.includes(label), leftovers.stderr);
+  }
+
   const incomplete = structuredClone(capture);
   incomplete.pages[0].settings = [];
   save(incomplete);

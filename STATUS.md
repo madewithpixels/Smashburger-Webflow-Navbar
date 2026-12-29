@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 29 December 2026 — Version 24 Library install and exact rollback — Codex
+
+**Changed (R-115, R-121, R-126, R-137, R-150, R-155, R-268, R-269, R-272)** Installed the already-shared Library version 24 on New Smashburger Test, placed both linked candidates on the trial draft and tested their rendered behaviour. Rolled back to the exact four-page checkpoint. Added a regression for the detached resources that uninstall can leave behind.
+
+**Outputs** The [thirty-part install and rollback record](webflow/new-smashburger-version24-trial-2026-12-29.md) records the keyboard and layout checks, exact cleanup IDs and restored fingerprint.
+
+**Checked how** Both linked menus worked in Preview, with all five layouts checked across the pair. Keyboard, focus return, nine icons per edition, and the original Home menu after rollback all passed. Uninstall cleared the Library and the active tag-style group, leaving two detached definitions, 38 styles, nine icons and two variable collections. Removed the trial-created copies. Recaptured all four pages, 106 settings records, 182 breakpoint declarations and the full checked inventory. The restored fingerprint matched byte for byte. The release gate recorded 706 passes, zero failures and 15 expected legacy TODOs.
+
+**Still open** The pending update's own linked consumer, publication and device checks. Version 24 still uses its earlier Canvas behaviour, and Preview with custom code off established native Details toggling with no linked CSS-only presentation check. The pending update remains unshared and the release unpublished.
+
+**Needs Michael** Nothing for the version 24 trial. Further sharing and release decisions remain paused.
+
+**Next useful action** Use the recorded uninstall cleanup and exact checkpoint for any later authorised consumer trial of the pending update.
+
+**Handoff** New Smashburger Test is clean again. The trial draft has an empty Body. The two source revisions remain pending under the same sharing review, and the six existing installations retain their original versions.
+
+**Reviewed at commit** `d28ecd3` · baseline before the version 24 trial.
+
 ## 28 December 2026 — New Smashburger Test ready for the Library trial — Codex
 
 **Changed (R-115, R-121, R-126, R-137, R-155, R-268)** Created the empty, unpublished Library install and rollback draft. Captured the four-page rollback checkpoint under the disposable-site rule in D-024. Added an offline saved-state comparison.
