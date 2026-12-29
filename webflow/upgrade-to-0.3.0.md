@@ -1,8 +1,6 @@
 # SmashBurger 0.3.0: release notes and upgrade guide
 
-**Draft, 28 December 2026 (Claude). 0.3.0 is not released.** There is no tag or
-CDN release, so do not install `0.3.0-rc.1` on a real site. Written from source
-and local records; nothing here was checked in a browser or on Webflow.
+Use the [v0.3.0 Embed](navbar-light-embed.html) or the [exact v0.3.0 CDN loader](navbar-light-cdn-loader.html) for the released native `sb-nav` menu. The [Disposable SB staging record](disposable-staging-release-candidate-2026-12-29.md) covers layout, keyboard and physical iPad verification. The pending Webflow Library update has a separate rollout.
 
 ## Release notes
 
@@ -21,7 +19,7 @@ and local records; nothing here was checked in a browser or on Webflow.
 ### Fixes
 
 - Dropdown, Full-width and Overlay links stay reachable on short screens.
-- The extra burger triangle in Safari is hidden (physical iPad not yet checked).
+- The burger shows three bars without the extra triangle in physical iPad Safari. Touch open and close passed with and without JavaScript.
 - Focus and state handling is more reliable when the screen crosses a breakpoint
   or the menu is opened and closed quickly.
 - If the component stylesheet fails to load, the script leaves the native menu
@@ -51,9 +49,4 @@ Restore the whole previous set: classes, component or Embed, asset URLs,
 integrity values, variant bindings and saved styles. Swapping only the script
 or stylesheet is not enough. Old pinned releases are left unchanged.
 
-## Before this can be published
-
-- [ ] Version number confirmed and released assets linked
-- [ ] Steps trialled on a cloned Webflow site (R-115)
-- [ ] Canvas, Preview and published behaviour compared (R-269)
-- [ ] Library component update steps added (R-126)
+The [offline migration and rollback rehearsal](offline-migration-rollback-2026-10-16.md) exercises the paired deliveries. The post-release semantic upgrade and rollback on a Webflow clone and the linked Library update trial have separate roadmap entries.

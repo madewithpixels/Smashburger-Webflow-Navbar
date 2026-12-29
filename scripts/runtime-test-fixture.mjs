@@ -1,9 +1,20 @@
 import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 
 export const deliveries = ['source', 'dist', 'minified', 'embed'];
 const candidate = Boolean(process.env.SMASHBURGER_CANDIDATE);
-const read = (path) => readFileSync(new URL(`../${candidate && !path.startsWith('src/') ? 'candidate/' : ''}${path}`, import.meta.url), 'utf8');
+const root = new URL('../', import.meta.url);
+const legacyFiles = new Map();
+function read(path) {
+  if (path.startsWith('src/')) return readFileSync(new URL(path, root), 'utf8');
+  if (candidate) return readFileSync(new URL(`candidate/${path}`, root), 'utf8');
+  if (!legacyFiles.has(path)) legacyFiles.set(path, execFileSync('git', ['show', `refs/tags/v0.2.9:${path}`], {
+    cwd: fileURLToPath(root), encoding: 'utf8', env: { ...process.env, GIT_NO_LAZY_FETCH: '1', GIT_NO_REPLACE_OBJECTS: '1' }
+  }));
+  return legacyFiles.get(path);
+}
 
 export function runtimeFixture(delivery, { width = 820, reducedMotion = false, javascript = true, includeCss = true } = {}) {
   const source = delivery === 'source'

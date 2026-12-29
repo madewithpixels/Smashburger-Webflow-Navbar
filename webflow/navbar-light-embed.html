@@ -1,12 +1,13 @@
 <style>
 /*
- * Navbar Light
+ * SmashBurger
  * Functional state plus low-specificity structural defaults.
  * Neutral layout presets use overridable colour and spacing tokens.
- * No pseudo-elements are used.
+ * Visible structure uses native elements.
  */
 
 :where([data-mwp-navbar]) {
+  --mwp-nav-css-ready: 1;
   --mwp-nav-duration-open: 280ms;
   --mwp-nav-duration-close: 220ms;
   --mwp-nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -23,7 +24,7 @@
   z-index: var(--mwp-nav-z-index, 100);
 }
 
-:where([data-mwp-navbar] .mwp-css-nav_inner) {
+:where([data-mwp-navbar] .sb-nav-inner) {
   position: relative;
   z-index: 2;
 }
@@ -47,6 +48,15 @@
   list-style: none;
   touch-action: manipulation;
   user-select: none;
+}
+
+/* Hide the browser's disclosure marker on the native burger trigger. */
+:where(summary[data-mwp-trigger])::-webkit-details-marker {
+  display: none;
+}
+
+:where(summary[data-mwp-trigger])::marker {
+  content: "";
 }
 
 :where([data-mwp-trigger] > *) {
@@ -97,11 +107,11 @@
   will-change: opacity, transform;
 }
 
-:where([data-mwp-submenu] .mwp-css-nav_submenu-list) {
+:where([data-mwp-submenu] .sb-nav-submenu-list) {
   display: grid;
 }
 
-[data-mwp-submenu]:not([open]) > .mwp-css-nav_submenu-list {
+[data-mwp-submenu]:not([open]) > .sb-nav-submenu-list {
   display: none;
 }
 
@@ -118,10 +128,13 @@
 }
 
 :where([data-mwp-backdrop]) {
-  background-color: rgb(0 0 0 / var(--mwp-nav-backdrop-opacity));
   inset: 0;
   position: fixed;
   z-index: 1;
+}
+
+:where([data-mwp-navbar]:not([data-presets="false" i]) [data-mwp-backdrop]) {
+  background-color: rgb(0 0 0 / var(--mwp-nav-backdrop-opacity));
 }
 
 [data-mwp-backdrop] {
@@ -153,16 +166,16 @@
   visibility: visible;
 }
 
-[data-mwp-navbar][data-mwp-collapsed="false"] [data-mwp-backdrop] {
+:where([data-mwp-navbar][data-mwp-collapsed="false"] [data-mwp-backdrop]) {
   display: none;
 }
 
 /* Collapsed state shared by runtime detection and the standalone no-JS demo. */
-:where(
+:where(:where(
   [data-mwp-navbar][data-mwp-collapsed="true"],
   [data-mwp-navbar][data-collapse="always"],
   [data-mwp-navbar]:not([data-collapse]):is([data-wf--navbar-light--variant="always"], [data-wf--smashburger--variant="always"], [data-wf--smashburger-cdn--variant="always"])
-) [data-mwp-trigger] {
+) [data-mwp-trigger]) {
   display: flex;
 }
 
@@ -217,10 +230,10 @@
 /* CSS-only collapse choices. The source and CDN components have different
  * Webflow variant attribute names; data-collapse remains portable markup. */
 @media screen and (max-width: 991px) {
-  :where(
+  :where(:where(
     [data-mwp-navbar][data-collapse="tablet"],
     [data-mwp-navbar]:not([data-collapse]):is([data-wf--navbar-light--variant="tablet"], [data-wf--smashburger--variant="tablet"], [data-wf--smashburger-cdn--variant="tablet"])
-  ) [data-mwp-trigger] { display: flex; }
+  ) [data-mwp-trigger]) { display: flex; }
   :where(
     [data-mwp-navbar][data-collapse="tablet"] [data-mwp-panel],
     [data-mwp-navbar]:not([data-collapse]):is([data-wf--navbar-light--variant="tablet"], [data-wf--smashburger--variant="tablet"], [data-wf--smashburger-cdn--variant="tablet"]) [data-mwp-panel]
@@ -243,10 +256,10 @@
 }
 
 @media screen and (max-width: 767px) {
-  :where(
+  :where(:where(
     [data-mwp-navbar][data-collapse="mobile-landscape"],
     [data-mwp-navbar]:not([data-collapse]):is([data-wf--navbar-light--variant="mobile-landscape"], [data-wf--smashburger--variant="mobile-landscape"], [data-wf--smashburger-cdn--variant="mobile-landscape"])
-  ) [data-mwp-trigger] { display: flex; }
+  ) [data-mwp-trigger]) { display: flex; }
   :where(
     [data-mwp-navbar][data-collapse="mobile-landscape"] [data-mwp-panel],
     [data-mwp-navbar]:not([data-collapse]):is([data-wf--navbar-light--variant="mobile-landscape"], [data-wf--smashburger--variant="mobile-landscape"], [data-wf--smashburger-cdn--variant="mobile-landscape"]) [data-mwp-panel]
@@ -269,10 +282,10 @@
 }
 
 @media screen and (max-width: 479px) {
-  :where(
+  :where(:where(
     [data-mwp-navbar][data-collapse="mobile-portrait"],
     [data-mwp-navbar]:not([data-collapse]):is([data-wf--navbar-light--variant="mobile-portrait"], [data-wf--smashburger--variant="mobile-portrait"], [data-wf--smashburger-cdn--variant="mobile-portrait"])
-  ) [data-mwp-trigger] { display: flex; }
+  ) [data-mwp-trigger]) { display: flex; }
   :where(
     [data-mwp-navbar][data-collapse="mobile-portrait"] [data-mwp-panel],
     [data-mwp-navbar]:not([data-collapse]):is([data-wf--navbar-light--variant="mobile-portrait"], [data-wf--smashburger--variant="mobile-portrait"], [data-wf--smashburger-cdn--variant="mobile-portrait"]) [data-mwp-panel]
@@ -334,16 +347,16 @@
  * shadow, ink, spacing, overlay typography and the drawer close button) can be
  * switched off with data-presets="false" on the root, so destination Webflow
  * classes own the whole look. Presets are on when the attribute is absent. */
-[data-mwp-navbar][data-mwp-collapsed="true"] [data-mwp-panel] {
+:where([data-mwp-navbar][data-mwp-collapsed="true"] [data-mwp-panel]) {
   box-sizing: border-box;
-  max-height: calc(100dvh - var(--mwp-nav-header-height, 4.5rem));
+  max-height: max(0px, calc(100dvh - max(var(--mwp-nav-header-height, 4.5rem), var(--sb-nav-panel-top, 0px))));
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
   z-index: 2;
 }
 
-[data-mwp-navbar][data-mwp-collapsed="true"]:not([data-presets="false" i]) [data-mwp-panel] {
+:where([data-mwp-navbar][data-mwp-collapsed="true"]:not([data-presets="false" i]) [data-mwp-panel]) {
   background: var(--mwp-nav-panel-surface, #fff);
   border: 1px solid var(--mwp-nav-panel-border, rgb(0 0 0 / 0.14));
   box-shadow: var(--mwp-nav-panel-shadow, 0 1rem 2.5rem rgb(0 0 0 / 0.12));
@@ -352,26 +365,26 @@
   padding: clamp(1rem, 2vw, 2rem);
 }
 
-[data-mwp-navbar][data-mwp-collapsed="true"] [data-mwp-primary],
-[data-mwp-navbar][data-mwp-collapsed="true"] [data-mwp-links] {
+:where([data-mwp-navbar][data-mwp-collapsed="true"] [data-mwp-primary],
+[data-mwp-navbar][data-mwp-collapsed="true"] [data-mwp-links]) {
   align-items: stretch;
   display: grid;
   min-width: 0;
 }
 
-[data-mwp-navbar][data-mwp-collapsed="true"]:not([data-presets="false" i]) [data-mwp-primary],
-[data-mwp-navbar][data-mwp-collapsed="true"]:not([data-presets="false" i]) [data-mwp-links] {
+:where([data-mwp-navbar][data-mwp-collapsed="true"]:not([data-presets="false" i]) [data-mwp-primary],
+[data-mwp-navbar][data-mwp-collapsed="true"]:not([data-presets="false" i]) [data-mwp-links]) {
   gap: 0.5rem;
 }
 
-[data-mwp-navbar][data-mwp-collapsed="true"] [data-mwp-primary] { order: 0; }
+:where([data-mwp-navbar][data-mwp-collapsed="true"] [data-mwp-primary]) { order: 0; }
 
-[data-mwp-navbar][data-mwp-collapsed="true"] [data-mwp-links] > * {
+:where([data-mwp-navbar][data-mwp-collapsed="true"] [data-mwp-links] > *) {
   min-width: 0;
 }
 
-[data-mwp-navbar][data-mwp-collapsed="true"]:not([data-presets="false" i]) [data-mwp-links] > a,
-[data-mwp-navbar][data-mwp-collapsed="true"]:not([data-presets="false" i]) [data-mwp-links] > [data-mwp-submenu] > summary {
+:where([data-mwp-navbar][data-mwp-collapsed="true"]:not([data-presets="false" i]) [data-mwp-links] > a,
+[data-mwp-navbar][data-mwp-collapsed="true"]:not([data-presets="false" i]) [data-mwp-links] > [data-mwp-submenu] > summary) {
   align-items: center;
   color: inherit;
   display: flex;
@@ -379,24 +392,24 @@
   padding: 0.5rem 0;
 }
 
-[data-mwp-navbar][data-mwp-collapsed="true"] [data-mwp-secondary] {
+:where([data-mwp-navbar][data-mwp-collapsed="true"] [data-mwp-secondary]) {
   display: grid;
   min-width: 0;
   order: 1;
 }
 
-[data-mwp-navbar][data-mwp-collapsed="true"]:not([data-presets="false" i]) [data-mwp-secondary] {
+:where([data-mwp-navbar][data-mwp-collapsed="true"]:not([data-presets="false" i]) [data-mwp-secondary]) {
   border-top: 1px solid var(--mwp-nav-panel-border, rgb(0 0 0 / 0.14));
   gap: 0.75rem;
   padding-top: 1rem;
 }
 
-[data-mwp-navbar][data-mwp-collapsed="true"] [data-mwp-secondary] > * {
+:where([data-mwp-navbar][data-mwp-collapsed="true"] [data-mwp-secondary] > *) {
   display: flex;
   flex-wrap: wrap;
 }
 
-[data-mwp-navbar][data-mwp-collapsed="true"]:not([data-presets="false" i]) [data-mwp-secondary] > * {
+:where([data-mwp-navbar][data-mwp-collapsed="true"]:not([data-presets="false" i]) [data-mwp-secondary] > *) {
   gap: 0.5rem;
 }
 
@@ -411,22 +424,21 @@
   width: 100vw;
 }
 
-[data-mwp-navbar][data-mwp-collapsed="true"][data-layout="full-width"] [data-mwp-panel] {
+:where([data-mwp-navbar][data-mwp-collapsed="true"][data-layout="full-width"] [data-mwp-panel]) {
   grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr);
-  max-height: calc(100dvh - var(--mwp-nav-header-height, 4.5rem));
 }
 
-[data-mwp-navbar][data-mwp-collapsed="true"][data-layout="full-width"]:not([data-presets="false" i]) [data-mwp-panel] {
+:where([data-mwp-navbar][data-mwp-collapsed="true"][data-layout="full-width"]:not([data-presets="false" i]) [data-mwp-panel]) {
   border-left: 0;
   border-right: 0;
   box-shadow: var(--mwp-nav-panel-shadow, 0 1rem 2.5rem rgb(0 0 0 / 0.12));
 }
 
-[data-mwp-navbar][data-mwp-collapsed="true"][data-layout="full-width"] [data-mwp-links] {
+:where([data-mwp-navbar][data-mwp-collapsed="true"][data-layout="full-width"] [data-mwp-links]) {
   grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
 }
 
-[data-mwp-navbar][data-mwp-collapsed="true"][data-layout="full-width"]:not([data-presets="false" i]) [data-mwp-secondary] {
+:where([data-mwp-navbar][data-mwp-collapsed="true"][data-layout="full-width"]:not([data-presets="false" i]) [data-mwp-secondary]) {
   border-left: 1px solid var(--mwp-nav-panel-border, rgb(0 0 0 / 0.14));
   border-top: 0;
   padding-left: clamp(1rem, 2vw, 2rem);
@@ -442,9 +454,11 @@
   max-width: 100%;
   position: fixed;
   top: 0;
+  /* Centring an anchored dropdown must not displace a viewport-fixed panel. */
+  translate: none;
 }
 
-[data-mwp-navbar][data-mwp-collapsed="true"]:is([data-layout="left"], [data-layout="right"]) [data-mwp-panel] {
+:where([data-mwp-navbar][data-mwp-collapsed="true"]:is([data-layout="left"], [data-layout="right"]) [data-mwp-panel]) {
   align-content: start;
   grid-template-rows: auto 1fr;
   height: 100dvh;
@@ -455,7 +469,7 @@
   width: min(var(--mwp-nav-panel-width), 100vw);
 }
 
-[data-mwp-navbar][data-mwp-collapsed="true"]:is([data-layout="left"], [data-layout="right"]) [data-mwp-secondary] {
+:where([data-mwp-navbar][data-mwp-collapsed="true"]:is([data-layout="left"], [data-layout="right"]) [data-mwp-secondary]) {
   align-self: end;
 }
 
@@ -486,23 +500,17 @@
   transform: translateY(100%);
 }
 
-/* Keep the primary links and secondary contacts in vertical grid rows even
- * when a destination reuses a flex-based desktop navigation class. */
-[data-mwp-navbar][data-mwp-collapsed="true"][data-layout="overlay"] [data-mwp-panel] {
-  display: grid;
-  /* Panel alignment belongs to anchored layouts. A centred alignment on a
-   * viewport overlay otherwise translates it left by half its width. */
-  translate: none;
-}
-
-[data-mwp-navbar][data-mwp-collapsed="true"][data-layout="overlay"] [data-mwp-panel] {
-  align-content: center;
+/* Overlay placement is structural; authored Flex and Grid layouts survive. */
+:where([data-mwp-navbar][data-mwp-collapsed="true"][data-layout="overlay"] [data-mwp-panel]) {
+  /* Centre content only while it fits, so scrolling can always reach the start. */
+  align-content: start;
+  align-content: safe center;
   height: 100dvh;
   justify-items: center;
   max-height: 100dvh;
 }
 
-[data-mwp-navbar][data-mwp-collapsed="true"][data-layout="overlay"]:not([data-presets="false" i]) [data-mwp-panel] {
+:where([data-mwp-navbar][data-mwp-collapsed="true"][data-layout="overlay"]:not([data-presets="false" i]) [data-mwp-panel]) {
   background: var(--mwp-nav-overlay-surface, #1d2022);
   border: 0;
   border-radius: 0;
@@ -512,17 +520,17 @@
   text-align: center;
 }
 
-[data-mwp-navbar][data-mwp-collapsed="true"][data-layout="overlay"]:not([data-presets="false" i]) [data-mwp-links] {
+:where([data-mwp-navbar][data-mwp-collapsed="true"][data-layout="overlay"]:not([data-presets="false" i]) [data-mwp-links]) {
   justify-items: center;
 }
 
-[data-mwp-navbar][data-mwp-collapsed="true"][data-layout="overlay"]:not([data-presets="false" i]) [data-mwp-links] > a,
-[data-mwp-navbar][data-mwp-collapsed="true"][data-layout="overlay"]:not([data-presets="false" i]) [data-mwp-links] > [data-mwp-submenu] > summary {
+:where([data-mwp-navbar][data-mwp-collapsed="true"][data-layout="overlay"]:not([data-presets="false" i]) [data-mwp-links] > a,
+[data-mwp-navbar][data-mwp-collapsed="true"][data-layout="overlay"]:not([data-presets="false" i]) [data-mwp-links] > [data-mwp-submenu] > summary) {
   font-size: clamp(1.5rem, 4vw, 3.5rem);
   line-height: 1.1;
 }
 
-[data-mwp-navbar][data-mwp-collapsed="true"][data-layout="overlay"]:not([data-presets="false" i]) [data-mwp-secondary] {
+:where([data-mwp-navbar][data-mwp-collapsed="true"][data-layout="overlay"]:not([data-presets="false" i]) [data-mwp-secondary]) {
   justify-items: center;
 }
 
@@ -534,7 +542,7 @@
   overflow: hidden;
 }
 
-[data-mwp-navbar]:not([data-presets="false" i]):not([data-icon-mode="original"]) [data-mwp-secondary] a[data-mwp-item] img {
+:where([data-mwp-navbar]:not([data-presets="false" i]):not([data-icon-mode="original"]) [data-mwp-secondary] a[data-mwp-item] img) {
   color: inherit;
   filter: drop-shadow(4rem 0 0 currentColor);
   transform: translateX(-4rem);
@@ -558,7 +566,7 @@
   right: auto;
 }
 
-[data-mwp-navbar][data-mwp-collapsed="true"]:not([data-presets="false" i]):is([data-layout="left"], [data-layout="right"], [data-layout="overlay"]):is([data-state="opening"], [data-state="open"], [data-state="closing"]) [data-mwp-trigger] {
+:where([data-mwp-navbar][data-mwp-collapsed="true"]:not([data-presets="false" i]):is([data-layout="left"], [data-layout="right"], [data-layout="overlay"]):is([data-state="opening"], [data-state="open"], [data-state="closing"]) [data-mwp-trigger]) {
   background: var(--mwp-nav-close-surface, #1d2022);
   border: 1px solid var(--mwp-nav-close-border, rgb(255 255 255 / 0.3));
   border-radius: 999px;
@@ -568,11 +576,11 @@
 }
 
 @media screen and (max-width: 767px) {
-  [data-mwp-navbar][data-mwp-collapsed="true"][data-layout="full-width"] [data-mwp-panel] {
+  :where([data-mwp-navbar][data-mwp-collapsed="true"][data-layout="full-width"] [data-mwp-panel]) {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  [data-mwp-navbar][data-mwp-collapsed="true"][data-layout="full-width"]:not([data-presets="false" i]) [data-mwp-secondary] {
+  :where([data-mwp-navbar][data-mwp-collapsed="true"][data-layout="full-width"]:not([data-presets="false" i]) [data-mwp-secondary]) {
     border-left: 0;
     border-top: 1px solid var(--mwp-nav-panel-border, rgb(0 0 0 / 0.14));
     padding-left: 0;
@@ -715,388 +723,6 @@ html[data-mwp-scroll-locked="true"] body {
 }
 </style>
 <script>
-const ROOT_SELECTOR = '[data-mwp-navbar]';
-
-const COLLAPSE_QUERIES = {
-  tablet: '(max-width: 991px)',
-  'mobile-landscape': '(max-width: 767px)',
-  'mobile-portrait': '(max-width: 479px)'
-};
-
-const TRUE_VALUES = new Set(['', '1', 'true', 'yes', 'on']);
-
-function booleanAttribute(element, name, fallback) {
-  if (!element.hasAttribute(name)) return fallback;
-  return TRUE_VALUES.has(String(element.getAttribute(name)).trim().toLowerCase());
-}
-
-function validCss(property, value) {
-  return Boolean(value && globalThis.CSS?.supports?.(property, value));
-}
-
-function milliseconds(value, fallback = 0) {
-  const input = String(value || '').trim();
-  if (!input) return fallback;
-  if (input.endsWith('ms')) return Number.parseFloat(input) || fallback;
-  if (input.endsWith('s')) return (Number.parseFloat(input) || 0) * 1000;
-  return Number.parseFloat(input) || fallback;
-}
-
-function ensureId(element, prefix) {
-  if (element.id) return element.id;
-  const random = globalThis.crypto?.randomUUID?.() || Math.random().toString(36).slice(2);
-  element.id = `${prefix}-${random}`;
-  return element.id;
-}
-
-class NavbarLight {
-  constructor(root) {
-    this.root = root;
-    this.menu = root.querySelector('[data-mwp-menu], [data-mwp-css-nav]');
-    this.trigger = this.menu?.querySelector('[data-mwp-trigger], summary');
-    this.icon = this.trigger?.querySelector('[data-mwp-icon]');
-    this.panel = root.querySelector('[data-mwp-panel], .mwp-css-nav_panel');
-    this.backdrop = root.querySelector('[data-mwp-backdrop]');
-    this.items = [...root.querySelectorAll('[data-mwp-item]')];
-    this.submenus = [...root.querySelectorAll('[data-mwp-submenu]')];
-    this.mediaQuery = null;
-    this.stateTimer = null;
-    this.lockSnapshot = null;
-    this.focusOnOpened = false;
-    this.destroyed = false;
-    this.onDocumentClick = this.onDocumentClick.bind(this);
-    this.onBackdropClick = this.onBackdropClick.bind(this);
-    this.onKeydown = this.onKeydown.bind(this);
-    this.onPanelClick = this.onPanelClick.bind(this);
-    this.onToggle = this.onToggle.bind(this);
-    this.onBreakpointChange = this.onBreakpointChange.bind(this);
-    this.syncIconGeometry = this.syncIconGeometry.bind(this);
-
-    if (!this.menu || !this.trigger || !this.panel) return;
-    this.configure();
-    this.bind();
-    this.onBreakpointChange(true);
-  }
-
-  configure() {
-    const config = new Map(
-      [...this.root.querySelectorAll('[data-mwp-config-value]')]
-        .map((element) => [element.dataset.mwpConfigValue, element.textContent.trim()])
-    );
-    const value = (key, fallback = '') => config.get(key) || fallback;
-    const cleanPreset = (input, prefix) => String(input || '').trim().replace(prefix, '');
-
-    this.root.dataset.layout = cleanPreset(this.menu.dataset.mwpLayout || this.root.dataset.layout || value('layout', 'dropdown'), 'mwp-layout-');
-    this.root.dataset.motion = cleanPreset(this.menu.dataset.mwpMotion || this.root.dataset.motion || value('motion', 'dropdown'), 'mwp-motion-');
-    this.root.dataset.align = this.menu.dataset.mwpAlign || this.root.dataset.align || value('alignment', 'right');
-    this.root.dataset.iconLines = this.menu.dataset.mwpIconLines || this.root.dataset.iconLines || value('iconLines', '3');
-    this.root.setAttribute('data-focus-first', this.menu.dataset.focusFirst || this.root.getAttribute('data-focus-first') || value('focusFirst', 'false'));
-    this.root.setAttribute('data-close-on-outside', this.menu.dataset.closeOnOutside || this.root.getAttribute('data-close-on-outside') || value('closeOutside', 'true'));
-    this.root.setAttribute('data-close-on-link', this.menu.dataset.closeOnLink || this.root.getAttribute('data-close-on-link') || value('closeLink', 'true'));
-    this.root.setAttribute('data-scroll-lock', this.menu.dataset.scrollLock || this.root.getAttribute('data-scroll-lock') || value('scrollLock', 'auto'));
-
-    const panelId = ensureId(this.panel, 'mwp-navbar-panel');
-    this.trigger.setAttribute('aria-controls', panelId);
-    this.trigger.setAttribute('aria-haspopup', 'true');
-
-    const rootStyle = this.root.style;
-    const duration = this.menu.dataset.mwpDuration || this.root.dataset.duration;
-    const openDuration = this.menu.dataset.mwpOpenDuration || this.root.dataset.openDuration || duration;
-    const closeDuration = this.menu.dataset.mwpCloseDuration || this.root.dataset.closeDuration || value('closeDuration') || duration;
-    const distance = this.menu.dataset.mwpDistance || this.root.dataset.distance;
-    const easing = this.menu.dataset.mwpEase || this.menu.dataset.mwpEasing || this.root.dataset.easing;
-    const panelWidth = this.menu.dataset.mwpPanelWidth || this.root.dataset.panelWidth || value('panelWidth');
-    const stagger = this.menu.dataset.mwpStagger || this.root.dataset.stagger || value('stagger');
-    const iconDuration = this.menu.dataset.mwpIconDuration || this.root.dataset.iconDuration || value('iconDuration');
-    const submenuIconDuration = this.root.dataset.submenuIconDuration || value('submenuIconDuration');
-    const submenuIconEasing = this.root.dataset.submenuIconEasing || value('submenuIconEasing');
-    const submenuIconRotation = this.root.dataset.submenuIconRotation || value('submenuIconRotation');
-
-    if (validCss('transition-duration', openDuration)) rootStyle.setProperty('--mwp-nav-duration-open', openDuration);
-    if (validCss('transition-duration', closeDuration)) rootStyle.setProperty('--mwp-nav-duration-close', closeDuration);
-    if (validCss('transform', `translateY(${distance})`)) rootStyle.setProperty('--mwp-nav-distance', distance);
-    if (validCss('transition-timing-function', easing)) rootStyle.setProperty('--mwp-nav-ease', easing);
-    if (validCss('width', panelWidth)) rootStyle.setProperty('--mwp-nav-panel-width', panelWidth);
-    if (validCss('transition-delay', stagger)) rootStyle.setProperty('--mwp-nav-stagger', stagger);
-    if (validCss('transition-duration', iconDuration)) rootStyle.setProperty('--mwp-nav-icon-duration', iconDuration);
-    if (validCss('transition-duration', submenuIconDuration)) rootStyle.setProperty('--mwp-nav-submenu-icon-duration', submenuIconDuration);
-    if (validCss('transition-timing-function', submenuIconEasing)) rootStyle.setProperty('--mwp-nav-submenu-icon-ease', submenuIconEasing);
-    if (validCss('transform', `rotate(${submenuIconRotation})`)) rootStyle.setProperty('--mwp-nav-submenu-icon-rotation', submenuIconRotation);
-
-    this.items.forEach((item, index) => item.style.setProperty('--mwp-item-index', index));
-    this.syncIconGeometry();
-
-    const collapse = this.collapsePreset();
-    this.root.dataset.mwpReady = 'true';
-    if (COLLAPSE_QUERIES[collapse]) {
-      this.mediaQuery = globalThis.matchMedia(COLLAPSE_QUERIES[collapse]);
-      this.mediaQuery.addEventListener?.('change', this.onBreakpointChange);
-    }
-
-    this.root.mwpNavbarLight = this.publicApi();
-    this.menu.mwpNav = this.root.mwpNavbarLight;
-  }
-
-  bind() {
-    this.menu.addEventListener('toggle', this.onToggle);
-    this.backdrop?.addEventListener('click', this.onBackdropClick);
-    document.addEventListener('click', this.onDocumentClick);
-    document.addEventListener('keydown', this.onKeydown);
-    this.panel.addEventListener('click', this.onPanelClick);
-
-    if (!this.mediaQuery) window.addEventListener('resize', this.onBreakpointChange, { passive: true });
-    if (this.icon && typeof ResizeObserver !== 'undefined') {
-      this.iconObserver = new ResizeObserver(this.syncIconGeometry);
-      this.iconObserver.observe(this.icon);
-    }
-  }
-
-  syncIconGeometry() {
-    const firstLine = this.icon?.querySelector('[data-mwp-line]');
-    if (!firstLine) return;
-    const lineHeight = Number.parseFloat(getComputedStyle(firstLine).height);
-    const gap = Number.parseFloat(getComputedStyle(this.icon).rowGap) || 0;
-    if (Number.isFinite(lineHeight) && lineHeight > 0) {
-      this.root.style.setProperty('--mwp-nav-icon-auto-shift', `${lineHeight + gap}px`);
-    }
-  }
-
-  collapsePreset() {
-    if (this.root.dataset.collapse) return this.root.dataset.collapse;
-    for (const attribute of this.root.attributes) {
-      if (/^data-wf--.+--variant$/.test(attribute.name) &&
-        (attribute.value === 'always' || attribute.value === 'never' || COLLAPSE_QUERIES[attribute.value])) {
-        return attribute.value;
-      }
-    }
-    return '';
-  }
-
-  publicApi() {
-    const navbar = this;
-    return Object.freeze({
-      open: (options) => this.open(options),
-      close: (options) => this.close(options),
-      toggle: (options) => this.toggle(options),
-      destroy: () => this.destroy(),
-      get state() { return navbar.root.dataset.state; }
-    });
-  }
-
-  isCollapsed() {
-    const collapse = this.collapsePreset();
-    if (collapse === 'always') return true;
-    if (collapse === 'never') return false;
-    if (this.mediaQuery) return this.mediaQuery.matches;
-    // Webflow collapse variants control the <details> wrapper. Its summary can
-    // still report `display: list-item` while the wrapper itself is hidden.
-    return getComputedStyle(this.menu).display !== 'none';
-  }
-
-  usesScrollLock() {
-    const requested = this.root.getAttribute('data-scroll-lock');
-    if (requested && requested !== 'auto') return TRUE_VALUES.has(requested.trim().toLowerCase());
-    return ['left', 'right', 'overlay'].includes(this.root.dataset.layout);
-  }
-
-  onBreakpointChange(eventOrInitial = false) {
-    const initial = eventOrInitial === true;
-    if (eventOrInitial?.type === 'resize' && eventOrInitial.isTrusted === false) return;
-
-    const collapsed = this.isCollapsed();
-    const previous = this.root.dataset.mwpCollapsed === 'true';
-
-    if (!initial && collapsed === previous) return;
-    this.root.dataset.mwpCollapsed = String(collapsed);
-
-    if (collapsed) {
-      if (initial || !previous) {
-        this.menu.open = false;
-        this.setState('closed', false);
-      }
-    } else {
-      this.unlockScroll();
-      this.menu.open = true;
-      this.setState('expanded', false);
-      this.submenus.forEach((submenu) => { submenu.open = false; });
-    }
-  }
-
-  onToggle() {
-    if (!this.isCollapsed()) {
-      if (!this.menu.open) this.menu.open = true;
-      this.setState('expanded', false);
-      return;
-    }
-    this.syncNative(true);
-  }
-
-  onDocumentClick(event) {
-    if (!this.menu.open || !booleanAttribute(this.root, 'data-close-on-outside', true)) return;
-    if (!this.root.contains(event.target)) this.close();
-  }
-
-  onBackdropClick() {
-    this.close({ focusTrigger: true });
-  }
-
-  onPanelClick(event) {
-    const link = event.target.closest('a');
-    if (link && booleanAttribute(this.root, 'data-close-on-link', true)) this.close();
-  }
-
-  onKeydown(event) {
-    if (event.key !== 'Escape') return;
-
-    const openSubmenu = this.submenus.find((submenu) => submenu.open && submenu.contains(document.activeElement));
-    if (openSubmenu) {
-      openSubmenu.open = false;
-      openSubmenu.querySelector('summary')?.focus();
-      event.preventDefault();
-      return;
-    }
-
-    if (this.menu.open && this.isCollapsed()) {
-      this.close({ focusTrigger: true });
-      event.preventDefault();
-    }
-  }
-
-  syncNative(notify) {
-    if (this.menu.open) this.transitionToOpen(notify);
-    else this.transitionToClosed(notify);
-  }
-
-  transitionToOpen(notify = true) {
-    this.syncIconGeometry();
-    this.clearStateTimer();
-    this.setState('opening', notify);
-    if (this.usesScrollLock()) this.lockScroll();
-
-    const duration = this.motionDuration('open');
-    this.stateTimer = window.setTimeout(() => {
-      this.setState('open', true);
-      if (this.focusOnOpened || booleanAttribute(this.root, 'data-focus-first', false)) {
-        this.panel.querySelector('a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])')?.focus();
-      }
-      this.focusOnOpened = false;
-    }, duration);
-  }
-
-  transitionToClosed(notify = true) {
-    this.clearStateTimer();
-    this.setState('closing', notify);
-    const duration = this.motionDuration('close');
-    this.stateTimer = window.setTimeout(() => {
-      this.setState('closed', true);
-      this.unlockScroll();
-      this.submenus.forEach((submenu) => { submenu.open = false; });
-    }, duration);
-  }
-
-  setState(state, notify) {
-    const open = ['opening', 'open'].includes(state);
-    this.root.dataset.state = state;
-    this.menu.dataset.state = state;
-    this.panel.dataset.state = state;
-    if (this.backdrop) this.backdrop.dataset.state = state;
-    this.trigger.setAttribute('aria-expanded', String(open));
-    this.panel.setAttribute('aria-hidden', String(!open && state !== 'expanded'));
-    this.panel.inert = !open && state !== 'expanded';
-    if (notify) this.emit(state);
-  }
-
-  emit(state) {
-    const eventNames = { opening: 'open', open: 'opened', closing: 'close', closed: 'closed' };
-    const eventName = eventNames[state];
-    if (!eventName) return;
-    const detail = { navbar: this, root: this.root, menu: this.menu, trigger: this.trigger, panel: this.panel, state };
-    const CustomEventConstructor = this.root.ownerDocument?.defaultView?.CustomEvent || globalThis.CustomEvent;
-    if (CustomEventConstructor) {
-      this.root.dispatchEvent(new CustomEventConstructor(`mwp-nav:${eventName}`, { bubbles: true, detail }));
-    }
-  }
-
-  motionDuration(direction) {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return 0;
-    if (this.root.dataset.motion === 'none') return 0;
-    const property = direction === 'open' ? '--mwp-nav-duration-open' : '--mwp-nav-duration-close';
-    return milliseconds(getComputedStyle(this.root).getPropertyValue(property), 0);
-  }
-
-  open({ focusFirst = false } = {}) {
-    if (!this.isCollapsed() || this.menu.open) return;
-    this.focusOnOpened = focusFirst;
-    this.menu.open = true;
-  }
-
-  close({ focusTrigger = false } = {}) {
-    if (!this.isCollapsed() || !this.menu.open) return;
-    this.menu.open = false;
-    if (focusTrigger) this.trigger.focus();
-  }
-
-  toggle(options) {
-    if (this.menu.open) this.close(options);
-    else this.open(options);
-  }
-
-  lockScroll() {
-    if (this.lockSnapshot) return;
-    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
-    this.lockSnapshot = {
-      overflow: document.documentElement.style.overflow,
-      paddingRight: document.documentElement.style.paddingRight
-    };
-    document.documentElement.dataset.mwpScrollLocked = 'true';
-    document.documentElement.style.overflow = 'hidden';
-    if (scrollbar > 0) document.documentElement.style.paddingRight = `${scrollbar}px`;
-  }
-
-  unlockScroll() {
-    if (!this.lockSnapshot) return;
-    document.documentElement.style.overflow = this.lockSnapshot.overflow;
-    document.documentElement.style.paddingRight = this.lockSnapshot.paddingRight;
-    delete document.documentElement.dataset.mwpScrollLocked;
-    this.lockSnapshot = null;
-  }
-
-  clearStateTimer() {
-    if (this.stateTimer) window.clearTimeout(this.stateTimer);
-    this.stateTimer = null;
-  }
-
-  destroy() {
-    if (this.destroyed) return;
-    this.destroyed = true;
-    this.clearStateTimer();
-    this.unlockScroll();
-    this.menu.removeEventListener('toggle', this.onToggle);
-    this.backdrop?.removeEventListener('click', this.onBackdropClick);
-    document.removeEventListener('click', this.onDocumentClick);
-    document.removeEventListener('keydown', this.onKeydown);
-    this.panel.removeEventListener('click', this.onPanelClick);
-    window.removeEventListener('resize', this.onBreakpointChange);
-    this.mediaQuery?.removeEventListener?.('change', this.onBreakpointChange);
-    this.iconObserver?.disconnect();
-    delete this.root.mwpNavbarLight;
-    delete this.menu.mwpNav;
-  }
-}
-
-function initNavbarLight(root = document) {
-  return [...root.querySelectorAll(ROOT_SELECTOR)]
-    .filter((element) => !element.mwpNavbarLight)
-    .map((element) => new NavbarLight(element));
-}
-
-if (typeof document !== 'undefined' && globalThis.MWP_NAVBAR_LIGHT_AUTO_INIT !== false) {
-  const start = () => initNavbarLight();
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
-  else start();
-}
-
-
-globalThis.NavbarLight = NavbarLight;
-globalThis.initNavbarLight = initNavbarLight;
+(() => {const ROOT_SELECTOR="[data-mwp-navbar]",COLLAPSE_QUERIES={tablet:"(max-width: 991px)","mobile-landscape":"(max-width: 767px)","mobile-portrait":"(max-width: 479px)"},TRUE_VALUES=new Set(["","1","true","yes","on"]),CSS_READY_PROPERTY="--mwp-nav-css-ready",PANEL_TOP_PROPERTY="--sb-nav-panel-top",scrollLocks=new WeakMap;function acquireScrollLock(i){let t=scrollLocks.get(i);if(!t){const e=i.documentElement,o=i.defaultView.innerWidth-e.clientWidth;t={count:0,overflow:e.style.overflow,paddingRight:e.style.paddingRight},scrollLocks.set(i,t),e.dataset.mwpScrollLocked="true",e.style.overflow="hidden",o>0&&(e.style.paddingRight=`${o}px`)}t.count+=1}function releaseScrollLock(i){const t=scrollLocks.get(i);if(!t||(t.count-=1,t.count>0))return;const e=i.documentElement;e.style.overflow=t.overflow,e.style.paddingRight=t.paddingRight,delete e.dataset.mwpScrollLocked,scrollLocks.delete(i)}function navbarStylesAvailable(i){const t=i?.ownerDocument?.defaultView;return t?.getComputedStyle?t.getComputedStyle(i).getPropertyValue(CSS_READY_PROPERTY).trim()==="1":!0}function booleanAttribute(i,t,e){return i.hasAttribute(t)?TRUE_VALUES.has(String(i.getAttribute(t)).trim().toLowerCase()):e}function validCss(i,t){return!!(t&&globalThis.CSS?.supports?.(i,t))}function milliseconds(i,t=0){const e=String(i||"").trim();return e?e.endsWith("ms")?Number.parseFloat(e)||t:e.endsWith("s")?(Number.parseFloat(e)||0)*1e3:Number.parseFloat(e)||t:t}function ensureId(i,t){if(i.id)return i.id;const e=globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2);return i.id=`${t}-${e}`,i.id}function snapshotEnhancement(i){const{root:t,menu:e,trigger:o,panel:l,backdrop:a,items:p,submenus:m}=i,f=[[t,["layout","motion","align","iconLines","mwpReady","mwpCollapsed","state"]],[e,["state"]],[l,["state"]],[a,["state"]]].flatMap(([s,r])=>s?r.map(n=>[s.dataset,n,s.dataset[n]]):[]),g=[[t,["data-focus-first","data-close-on-outside","data-close-on-link","data-scroll-lock"]],[e,["open"]],[o,["aria-controls","aria-haspopup","aria-expanded"]],[l,["id","aria-hidden","inert"]],...m.map(s=>[s,["open"]])].flatMap(([s,r])=>s?r.map(n=>[s,n,s.getAttribute(n)]):[]),w=[[t,["--mwp-nav-duration-open","--mwp-nav-duration-close","--mwp-nav-distance","--mwp-nav-ease","--mwp-nav-panel-width","--mwp-nav-stagger","--mwp-nav-icon-duration","--mwp-nav-submenu-icon-duration","--mwp-nav-submenu-icon-ease","--mwp-nav-submenu-icon-rotation","--mwp-nav-icon-auto-shift"]],[l,[PANEL_TOP_PROPERTY]],...p.map(s=>[s,["--mwp-item-index"]])].map(([s,r])=>[s,s.hasAttribute("style"),r.map(n=>[n,s.style.getPropertyValue(n),s.style.getPropertyPriority(n)])]),h=l.inert,y=Object.hasOwn(l,"inert"),b=[[t,"mwpNavbarLight"],[e,"mwpNav"]].map(([s,r])=>[s,r,Object.getOwnPropertyDescriptor(s,r)]);return()=>{y||h!==void 0?l.inert=h:delete l.inert;for(const[s,r,n]of f)n===void 0?delete s[r]:s[r]=n;for(const[s,r,n]of g)n===null?s.removeAttribute(r):s.setAttribute(r,n);for(const[s,r,n]of w){for(const[d,c,u]of n)c?s.style.setProperty(d,c,u):s.style.removeProperty(d);!r&&!s.style.cssText&&s.removeAttribute("style")}for(const[s,r,n]of b)n?Object.defineProperty(s,r,n):delete s[r]}}class NavbarLight{constructor(t){this.root=t,this.menu=t.querySelector("[data-mwp-menu], [data-mwp-css-nav]"),this.trigger=this.menu?.querySelector("[data-mwp-trigger], summary"),this.icon=this.trigger?.querySelector("[data-mwp-icon]"),this.panel=t.querySelector("[data-mwp-panel], .sb-nav-panel"),this.backdrop=t.querySelector("[data-mwp-backdrop]"),this.items=[...t.querySelectorAll("[data-mwp-item]")],this.submenus=[...t.querySelectorAll("[data-mwp-submenu]")],this.mediaQuery=null,this.stateTimer=null,this.lockSnapshot=null,this.focusOnOpened=!1,this.destroyed=!1,this.onDocumentClick=this.onDocumentClick.bind(this),this.onBackdropClick=this.onBackdropClick.bind(this),this.onKeydown=this.onKeydown.bind(this),this.onPanelClick=this.onPanelClick.bind(this),this.onToggle=this.onToggle.bind(this),this.onBreakpointChange=this.onBreakpointChange.bind(this),this.syncIconGeometry=this.syncIconGeometry.bind(this),this.syncPanelTop=this.syncPanelTop.bind(this),!(!this.menu||!this.trigger||!this.panel||!navbarStylesAvailable(this.root))&&(this.restoreEnhancement=snapshotEnhancement(this),this.configure(),this.bind(),this.onBreakpointChange(!0))}configure(){const t=new Map([...this.root.querySelectorAll("[data-mwp-config-value]")].map(c=>[c.dataset.mwpConfigValue,c.textContent.trim()])),e=(c,u="")=>t.get(c)||u,o=(c,u)=>String(c||"").trim().replace(u,"");this.root.dataset.layout=o(this.menu.dataset.mwpLayout||this.root.dataset.layout||e("layout","dropdown"),"mwp-layout-"),this.root.dataset.motion=o(this.menu.dataset.mwpMotion||this.root.dataset.motion||e("motion","dropdown"),"mwp-motion-"),this.root.dataset.align=this.menu.dataset.mwpAlign||this.root.dataset.align||e("alignment","right"),this.root.dataset.iconLines=this.menu.dataset.mwpIconLines||this.root.dataset.iconLines||e("iconLines","3"),this.root.setAttribute("data-focus-first",this.menu.dataset.focusFirst||this.root.getAttribute("data-focus-first")||e("focusFirst","false")),this.root.setAttribute("data-close-on-outside",this.menu.dataset.closeOnOutside||this.root.getAttribute("data-close-on-outside")||e("closeOutside","true")),this.root.setAttribute("data-close-on-link",this.menu.dataset.closeOnLink||this.root.getAttribute("data-close-on-link")||e("closeLink","true")),this.root.setAttribute("data-scroll-lock",this.menu.dataset.scrollLock||this.root.getAttribute("data-scroll-lock")||e("scrollLock","auto"));const l=ensureId(this.panel,"mwp-navbar-panel");this.trigger.setAttribute("aria-controls",l),this.trigger.setAttribute("aria-haspopup","true");const a=this.root.style,p=this.menu.dataset.mwpDuration||this.root.dataset.duration,m=this.menu.dataset.mwpOpenDuration||this.root.dataset.openDuration||p,f=this.menu.dataset.mwpCloseDuration||this.root.dataset.closeDuration||e("closeDuration")||p,g=this.menu.dataset.mwpDistance||this.root.dataset.distance,w=this.menu.dataset.mwpEase||this.menu.dataset.mwpEasing||this.root.dataset.easing,h=this.menu.dataset.mwpPanelWidth||this.root.dataset.panelWidth||e("panelWidth"),y=this.menu.dataset.mwpStagger||this.root.dataset.stagger||e("stagger"),b=this.menu.dataset.mwpIconDuration||this.root.dataset.iconDuration||e("iconDuration"),s=this.root.dataset.submenuIconDuration||e("submenuIconDuration"),r=this.root.dataset.submenuIconEasing||e("submenuIconEasing"),n=this.root.dataset.submenuIconRotation||e("submenuIconRotation");validCss("transition-duration",m)&&a.setProperty("--mwp-nav-duration-open",m),validCss("transition-duration",f)&&a.setProperty("--mwp-nav-duration-close",f),validCss("transform",`translateY(${g})`)&&a.setProperty("--mwp-nav-distance",g),validCss("transition-timing-function",w)&&a.setProperty("--mwp-nav-ease",w),validCss("width",h)&&a.setProperty("--mwp-nav-panel-width",h),validCss("transition-delay",y)&&a.setProperty("--mwp-nav-stagger",y),validCss("transition-duration",b)&&a.setProperty("--mwp-nav-icon-duration",b),validCss("transition-duration",s)&&a.setProperty("--mwp-nav-submenu-icon-duration",s),validCss("transition-timing-function",r)&&a.setProperty("--mwp-nav-submenu-icon-ease",r),validCss("transform",`rotate(${n})`)&&a.setProperty("--mwp-nav-submenu-icon-rotation",n),this.items.forEach((c,u)=>c.style.setProperty("--mwp-item-index",u)),this.syncIconGeometry();const d=this.collapsePreset();this.root.dataset.mwpReady="true",COLLAPSE_QUERIES[d]&&(this.mediaQuery=globalThis.matchMedia(COLLAPSE_QUERIES[d]),this.mediaQuery.addEventListener?.("change",this.onBreakpointChange)),this.root.mwpNavbarLight=this.publicApi(),this.menu.mwpNav=this.root.mwpNavbarLight}bind(){this.menu.addEventListener("toggle",this.onToggle),this.backdrop?.addEventListener("click",this.onBackdropClick),document.addEventListener("click",this.onDocumentClick),document.addEventListener("keydown",this.onKeydown),this.panel.addEventListener("click",this.onPanelClick),this.mediaQuery||window.addEventListener("resize",this.onBreakpointChange,{passive:!0}),this.icon&&typeof ResizeObserver<"u"&&(this.iconObserver=new ResizeObserver(this.syncIconGeometry),this.iconObserver.observe(this.icon));const t=this.root.ownerDocument.defaultView;t&&["dropdown","full-width"].includes(this.root.dataset.layout)&&(this.panelView=t,t.addEventListener("resize",this.syncPanelTop),t.addEventListener("scroll",this.syncPanelTop,!0),t.ResizeObserver&&(this.panelObserver=new t.ResizeObserver(()=>this.syncPanelTop()),this.panelObserver.observe(this.root)))}syncIconGeometry(){const t=this.icon?.querySelector("[data-mwp-line]");if(!t)return;const e=Number.parseFloat(getComputedStyle(t).height),o=Number.parseFloat(getComputedStyle(this.icon).rowGap)||0;Number.isFinite(e)&&e>0&&this.root.style.setProperty("--mwp-nav-icon-auto-shift",`${e+o}px`)}syncPanelTop(t){if(this.root.dataset.mwpCollapsed!=="true"||!this.menu.open||t?.type==="scroll"&&t.target.nodeType===1&&(t.target===this.panel||!t.target.contains(this.panel)))return;const e=this.panel.offsetParent;if(!e)return;const o=e.getBoundingClientRect().top+e.clientTop+this.panel.offsetTop-e.scrollTop;this.panel.style.setProperty(PANEL_TOP_PROPERTY,`${Math.max(0,Math.ceil(o))}px`)}collapsePreset(){if(this.root.dataset.collapse)return this.root.dataset.collapse;for(const t of this.root.attributes)if(/^data-wf--.+--variant$/.test(t.name)&&(t.value==="always"||t.value==="never"||COLLAPSE_QUERIES[t.value]))return t.value;return""}publicApi(){const t=this;return Object.freeze({open:e=>this.open(e),close:e=>this.close(e),toggle:e=>this.toggle(e),destroy:()=>this.destroy(),get state(){return t.root.dataset.state}})}isCollapsed(){const t=this.collapsePreset();return t==="always"?!0:t==="never"?!1:this.mediaQuery?this.mediaQuery.matches:getComputedStyle(this.menu).display!=="none"}usesScrollLock(){const t=this.root.getAttribute("data-scroll-lock");return t&&t!=="auto"?TRUE_VALUES.has(t.trim().toLowerCase()):["left","right","overlay"].includes(this.root.dataset.layout)}onBreakpointChange(t=!1){const e=t===!0;if(t?.type==="resize"&&t.isTrusted===!1)return;const o=this.isCollapsed(),l=this.root.dataset.mwpCollapsed==="true";!e&&o===l||(this.root.dataset.mwpCollapsed=String(o),o?(e||!l)&&(this.clearStateTimer(),this.focusOnOpened=!1,!e&&this.panel.contains(this.root.ownerDocument.activeElement)&&this.trigger.focus(),this.menu.open=!1,this.setState("closed",!1)):(this.clearStateTimer(),this.focusOnOpened=!1,this.unlockScroll(),this.menu.open=!0,this.setState("expanded",!1),this.submenus.forEach(a=>{a.open=!1})))}onToggle(){if(!this.isCollapsed()){this.menu.open||(this.menu.open=!0),this.setState("expanded",!1);return}this.syncNative(!0)}onDocumentClick(t){!this.menu.open||!booleanAttribute(this.root,"data-close-on-outside",!0)||this.root.contains(t.target)||this.close()}onBackdropClick(){this.close({focusTrigger:!0})}onPanelClick(t){t.target.closest("a")&&booleanAttribute(this.root,"data-close-on-link",!0)&&this.close()}onKeydown(t){if(t.key!=="Escape"||t.defaultPrevented)return;const e=this.root.ownerDocument.activeElement,o=e?.closest(ROOT_SELECTOR);if(o&&o!==this.root)return;const l=this.submenus.find(a=>a.open&&a.contains(e));if(l){t.preventDefault(),l.open=!1,l.querySelector("summary")?.focus();return}this.menu.open&&this.isCollapsed()&&(t.preventDefault(),this.close({focusTrigger:!0}))}syncNative(t){this.menu.open?this.transitionToOpen(t):this.transitionToClosed(t)}transitionToOpen(t=!0){this.syncIconGeometry(),this.panelView&&this.syncPanelTop(),this.clearStateTimer(),this.setState("opening",t),this.usesScrollLock()&&this.lockScroll();const e=this.motionDuration("open");this.stateTimer=window.setTimeout(()=>{this.menu.open&&(this.setState("open",!0),this.menu.open&&this.root.dataset.state==="open"&&(this.focusOnOpened||booleanAttribute(this.root,"data-focus-first",!1))&&this.panel.querySelector('a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])')?.focus(),this.focusOnOpened=!1)},e)}transitionToClosed(t=!0){this.clearStateTimer(),this.focusOnOpened=!1,this.restoreTriggerFocus(),this.setState("closing",t);const e=this.motionDuration("close");this.stateTimer=window.setTimeout(()=>{this.menu.open||(this.setState("closed",!0),this.unlockScroll(),this.submenus.forEach(o=>{o.open=!1}))},e)}setState(t,e){const o=["opening","open"].includes(t);this.root.dataset.state=t,this.menu.dataset.state=t,this.panel.dataset.state=t,this.backdrop&&(this.backdrop.dataset.state=t),this.trigger.setAttribute("aria-expanded",String(o)),this.panel.setAttribute("aria-hidden",String(!o&&t!=="expanded")),this.panel.inert=!o&&t!=="expanded",e&&this.emit(t)}emit(t){const o={opening:"open",open:"opened",closing:"close",closed:"closed"}[t];if(!o)return;const l={navbar:this,root:this.root,menu:this.menu,trigger:this.trigger,panel:this.panel,state:t},a=this.root.ownerDocument?.defaultView?.CustomEvent||globalThis.CustomEvent;a&&this.root.dispatchEvent(new a(`mwp-nav:${o}`,{bubbles:!0,detail:l}))}motionDuration(t){if(matchMedia("(prefers-reduced-motion: reduce)").matches||this.root.dataset.motion==="none")return 0;const e=t==="open"?"--mwp-nav-duration-open":"--mwp-nav-duration-close";return milliseconds(getComputedStyle(this.root).getPropertyValue(e),0)}open({focusFirst:t=!1}={}){!this.isCollapsed()||this.menu.open||(this.focusOnOpened=t,this.menu.open=!0)}restoreTriggerFocus(t=!1){(t||this.panel.contains(this.root.ownerDocument.activeElement))&&this.trigger.focus()}close({focusTrigger:t=!1}={}){!this.isCollapsed()||!this.menu.open||(this.focusOnOpened=!1,this.restoreTriggerFocus(t),this.menu.open=!1)}toggle(t){this.menu.open?this.close(t):this.open(t)}lockScroll(){this.lockSnapshot||(this.lockSnapshot=!0,acquireScrollLock(this.root.ownerDocument))}unlockScroll(){this.lockSnapshot&&(this.lockSnapshot=null,releaseScrollLock(this.root.ownerDocument))}clearStateTimer(){this.stateTimer&&window.clearTimeout(this.stateTimer),this.stateTimer=null}destroy(){this.destroyed||(this.destroyed=!0,this.clearStateTimer(),this.unlockScroll(),this.restoreEnhancement&&(this.menu.removeEventListener("toggle",this.onToggle),this.backdrop?.removeEventListener("click",this.onBackdropClick),document.removeEventListener("click",this.onDocumentClick),document.removeEventListener("keydown",this.onKeydown),this.panel.removeEventListener("click",this.onPanelClick),window.removeEventListener("resize",this.onBreakpointChange),this.mediaQuery?.removeEventListener?.("change",this.onBreakpointChange),this.iconObserver?.disconnect(),this.panelView?.removeEventListener("resize",this.syncPanelTop),this.panelView?.removeEventListener("scroll",this.syncPanelTop,!0),this.panelObserver?.disconnect(),this.focusOnOpened=!1,this.restoreEnhancement()))}}function initNavbarLight(i=document){return[...i.querySelectorAll(ROOT_SELECTOR)].filter(t=>!t.mwpNavbarLight&&navbarStylesAvailable(t)).map(t=>new NavbarLight(t))}if(typeof document<"u"&&globalThis.MWP_NAVBAR_LIGHT_AUTO_INIT!==!1){const i=()=>initNavbarLight();document.readyState==="loading"?document.addEventListener("DOMContentLoaded",i,{once:!0}):i()}globalThis.NavbarLight=NavbarLight,globalThis.initNavbarLight=initNavbarLight;
+})();
 </script>

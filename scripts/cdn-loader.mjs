@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 export const integrity = bytes => `sha384-${createHash('sha384').update(bytes).digest('base64')}`;
 
 export function renderCdnLoader({ version, baseUrl, css, javascript,
-  notice = 'UNRELEASED CANDIDATE: tag and CDN URLs are not published. Do not install in Webflow.' }) {
+  notice = 'CANDIDATE BUILD: verification output. Use the stable release loader for Webflow.' }) {
   const tag = `v${version}`;
   return `<!-- ${notice} -->
 <!-- SmashBurger CDN loader: exact version ${version} (${tag}) -->

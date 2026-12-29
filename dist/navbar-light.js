@@ -1,4 +1,4 @@
-/*! Navbar Light v0.2.9 */
+/*! SmashBurger v0.3.0 */
 (() => {
   // src/navbar-light.js
   var ROOT_SELECTOR = "[data-mwp-navbar]";
@@ -8,6 +8,42 @@
     "mobile-portrait": "(max-width: 479px)"
   };
   var TRUE_VALUES = /* @__PURE__ */ new Set(["", "1", "true", "yes", "on"]);
+  var CSS_READY_PROPERTY = "--mwp-nav-css-ready";
+  var PANEL_TOP_PROPERTY = "--sb-nav-panel-top";
+  var scrollLocks = /* @__PURE__ */ new WeakMap();
+  function acquireScrollLock(document2) {
+    let lock = scrollLocks.get(document2);
+    if (!lock) {
+      const root = document2.documentElement;
+      const scrollbar = document2.defaultView.innerWidth - root.clientWidth;
+      lock = {
+        count: 0,
+        overflow: root.style.overflow,
+        paddingRight: root.style.paddingRight
+      };
+      scrollLocks.set(document2, lock);
+      root.dataset.mwpScrollLocked = "true";
+      root.style.overflow = "hidden";
+      if (scrollbar > 0) root.style.paddingRight = `${scrollbar}px`;
+    }
+    lock.count += 1;
+  }
+  function releaseScrollLock(document2) {
+    const lock = scrollLocks.get(document2);
+    if (!lock) return;
+    lock.count -= 1;
+    if (lock.count > 0) return;
+    const root = document2.documentElement;
+    root.style.overflow = lock.overflow;
+    root.style.paddingRight = lock.paddingRight;
+    delete root.dataset.mwpScrollLocked;
+    scrollLocks.delete(document2);
+  }
+  function navbarStylesAvailable(root) {
+    const view = root?.ownerDocument?.defaultView;
+    if (!view?.getComputedStyle) return true;
+    return view.getComputedStyle(root).getPropertyValue(CSS_READY_PROPERTY).trim() === "1";
+  }
   function booleanAttribute(element, name, fallback) {
     if (!element.hasAttribute(name)) return fallback;
     return TRUE_VALUES.has(String(element.getAttribute(name)).trim().toLowerCase());
@@ -28,13 +64,72 @@
     element.id = `${prefix}-${random}`;
     return element.id;
   }
+  function snapshotEnhancement(navbar) {
+    const { root, menu, trigger, panel, backdrop, items, submenus } = navbar;
+    const data = [
+      [root, ["layout", "motion", "align", "iconLines", "mwpReady", "mwpCollapsed", "state"]],
+      [menu, ["state"]],
+      [panel, ["state"]],
+      [backdrop, ["state"]]
+    ].flatMap(([element, names]) => element ? names.map((name) => [element.dataset, name, element.dataset[name]]) : []);
+    const attributes = [
+      [root, ["data-focus-first", "data-close-on-outside", "data-close-on-link", "data-scroll-lock"]],
+      [menu, ["open"]],
+      [trigger, ["aria-controls", "aria-haspopup", "aria-expanded"]],
+      [panel, ["id", "aria-hidden", "inert"]],
+      ...submenus.map((submenu) => [submenu, ["open"]])
+    ].flatMap(([element, names]) => element ? names.map((name) => [element, name, element.getAttribute(name)]) : []);
+    const styles = [
+      [root, [
+        "--mwp-nav-duration-open",
+        "--mwp-nav-duration-close",
+        "--mwp-nav-distance",
+        "--mwp-nav-ease",
+        "--mwp-nav-panel-width",
+        "--mwp-nav-stagger",
+        "--mwp-nav-icon-duration",
+        "--mwp-nav-submenu-icon-duration",
+        "--mwp-nav-submenu-icon-ease",
+        "--mwp-nav-submenu-icon-rotation",
+        "--mwp-nav-icon-auto-shift"
+      ]],
+      [panel, [PANEL_TOP_PROPERTY]],
+      ...items.map((item) => [item, ["--mwp-item-index"]])
+    ].map(([element, names]) => [element, element.hasAttribute("style"), names.map((name) => [name, element.style.getPropertyValue(name), element.style.getPropertyPriority(name)])]);
+    const inert = panel.inert;
+    const ownInert = Object.hasOwn(panel, "inert");
+    const handles = [[root, "mwpNavbarLight"], [menu, "mwpNav"]].map(([element, name]) => [element, name, Object.getOwnPropertyDescriptor(element, name)]);
+    return () => {
+      if (ownInert || inert !== void 0) panel.inert = inert;
+      else delete panel.inert;
+      for (const [dataset, name, value] of data) {
+        if (value === void 0) delete dataset[name];
+        else dataset[name] = value;
+      }
+      for (const [element, name, value] of attributes) {
+        if (value === null) element.removeAttribute(name);
+        else element.setAttribute(name, value);
+      }
+      for (const [element, hadStyle, properties] of styles) {
+        for (const [name, value, priority] of properties) {
+          if (value) element.style.setProperty(name, value, priority);
+          else element.style.removeProperty(name);
+        }
+        if (!hadStyle && !element.style.cssText) element.removeAttribute("style");
+      }
+      for (const [element, name, descriptor] of handles) {
+        if (descriptor) Object.defineProperty(element, name, descriptor);
+        else delete element[name];
+      }
+    };
+  }
   var NavbarLight = class {
     constructor(root) {
       this.root = root;
       this.menu = root.querySelector("[data-mwp-menu], [data-mwp-css-nav]");
       this.trigger = this.menu?.querySelector("[data-mwp-trigger], summary");
       this.icon = this.trigger?.querySelector("[data-mwp-icon]");
-      this.panel = root.querySelector("[data-mwp-panel], .mwp-css-nav_panel");
+      this.panel = root.querySelector("[data-mwp-panel], .sb-nav-panel");
       this.backdrop = root.querySelector("[data-mwp-backdrop]");
       this.items = [...root.querySelectorAll("[data-mwp-item]")];
       this.submenus = [...root.querySelectorAll("[data-mwp-submenu]")];
@@ -50,7 +145,9 @@
       this.onToggle = this.onToggle.bind(this);
       this.onBreakpointChange = this.onBreakpointChange.bind(this);
       this.syncIconGeometry = this.syncIconGeometry.bind(this);
-      if (!this.menu || !this.trigger || !this.panel) return;
+      this.syncPanelTop = this.syncPanelTop.bind(this);
+      if (!this.menu || !this.trigger || !this.panel || !navbarStylesAvailable(this.root)) return;
+      this.restoreEnhancement = snapshotEnhancement(this);
       this.configure();
       this.bind();
       this.onBreakpointChange(true);
@@ -116,6 +213,16 @@
         this.iconObserver = new ResizeObserver(this.syncIconGeometry);
         this.iconObserver.observe(this.icon);
       }
+      const view = this.root.ownerDocument.defaultView;
+      if (view && ["dropdown", "full-width"].includes(this.root.dataset.layout)) {
+        this.panelView = view;
+        view.addEventListener("resize", this.syncPanelTop);
+        view.addEventListener("scroll", this.syncPanelTop, true);
+        if (view.ResizeObserver) {
+          this.panelObserver = new view.ResizeObserver(() => this.syncPanelTop());
+          this.panelObserver.observe(this.root);
+        }
+      }
     }
     syncIconGeometry() {
       const firstLine = this.icon?.querySelector("[data-mwp-line]");
@@ -125,6 +232,14 @@
       if (Number.isFinite(lineHeight) && lineHeight > 0) {
         this.root.style.setProperty("--mwp-nav-icon-auto-shift", `${lineHeight + gap}px`);
       }
+    }
+    syncPanelTop(event) {
+      if (this.root.dataset.mwpCollapsed !== "true" || !this.menu.open) return;
+      if (event?.type === "scroll" && event.target.nodeType === 1 && (event.target === this.panel || !event.target.contains(this.panel))) return;
+      const parent = this.panel.offsetParent;
+      if (!parent) return;
+      const top = parent.getBoundingClientRect().top + parent.clientTop + this.panel.offsetTop - parent.scrollTop;
+      this.panel.style.setProperty(PANEL_TOP_PROPERTY, `${Math.max(0, Math.ceil(top))}px`);
     }
     collapsePreset() {
       if (this.root.dataset.collapse) return this.root.dataset.collapse;
@@ -160,18 +275,25 @@
       return ["left", "right", "overlay"].includes(this.root.dataset.layout);
     }
     onBreakpointChange(eventOrInitial = false) {
-      const initial = eventOrInitial === true;
+      const isInitial = eventOrInitial === true;
       if (eventOrInitial?.type === "resize" && eventOrInitial.isTrusted === false) return;
       const collapsed = this.isCollapsed();
       const previous = this.root.dataset.mwpCollapsed === "true";
-      if (!initial && collapsed === previous) return;
+      if (!isInitial && collapsed === previous) return;
       this.root.dataset.mwpCollapsed = String(collapsed);
       if (collapsed) {
-        if (initial || !previous) {
+        if (isInitial || !previous) {
+          this.clearStateTimer();
+          this.focusOnOpened = false;
+          if (!isInitial && this.panel.contains(this.root.ownerDocument.activeElement)) {
+            this.trigger.focus();
+          }
           this.menu.open = false;
           this.setState("closed", false);
         }
       } else {
+        this.clearStateTimer();
+        this.focusOnOpened = false;
         this.unlockScroll();
         this.menu.open = true;
         this.setState("expanded", false);
@@ -200,17 +322,20 @@
       if (link && booleanAttribute(this.root, "data-close-on-link", true)) this.close();
     }
     onKeydown(event) {
-      if (event.key !== "Escape") return;
-      const openSubmenu = this.submenus.find((submenu) => submenu.open && submenu.contains(document.activeElement));
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      const activeElement = this.root.ownerDocument.activeElement;
+      const focusedNavbar = activeElement?.closest(ROOT_SELECTOR);
+      if (focusedNavbar && focusedNavbar !== this.root) return;
+      const openSubmenu = this.submenus.find((submenu) => submenu.open && submenu.contains(activeElement));
       if (openSubmenu) {
+        event.preventDefault();
         openSubmenu.open = false;
         openSubmenu.querySelector("summary")?.focus();
-        event.preventDefault();
         return;
       }
       if (this.menu.open && this.isCollapsed()) {
-        this.close({ focusTrigger: true });
         event.preventDefault();
+        this.close({ focusTrigger: true });
       }
     }
     syncNative(notify) {
@@ -219,13 +344,15 @@
     }
     transitionToOpen(notify = true) {
       this.syncIconGeometry();
+      if (this.panelView) this.syncPanelTop();
       this.clearStateTimer();
       this.setState("opening", notify);
       if (this.usesScrollLock()) this.lockScroll();
       const duration = this.motionDuration("open");
       this.stateTimer = window.setTimeout(() => {
+        if (!this.menu.open) return;
         this.setState("open", true);
-        if (this.focusOnOpened || booleanAttribute(this.root, "data-focus-first", false)) {
+        if (this.menu.open && this.root.dataset.state === "open" && (this.focusOnOpened || booleanAttribute(this.root, "data-focus-first", false))) {
           this.panel.querySelector('a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])')?.focus();
         }
         this.focusOnOpened = false;
@@ -233,9 +360,12 @@
     }
     transitionToClosed(notify = true) {
       this.clearStateTimer();
+      this.focusOnOpened = false;
+      this.restoreTriggerFocus();
       this.setState("closing", notify);
       const duration = this.motionDuration("close");
       this.stateTimer = window.setTimeout(() => {
+        if (this.menu.open) return;
         this.setState("closed", true);
         this.unlockScroll();
         this.submenus.forEach((submenu) => {
@@ -275,10 +405,14 @@
       this.focusOnOpened = focusFirst;
       this.menu.open = true;
     }
+    restoreTriggerFocus(force = false) {
+      if (force || this.panel.contains(this.root.ownerDocument.activeElement)) this.trigger.focus();
+    }
     close({ focusTrigger = false } = {}) {
       if (!this.isCollapsed() || !this.menu.open) return;
+      this.focusOnOpened = false;
+      this.restoreTriggerFocus(focusTrigger);
       this.menu.open = false;
-      if (focusTrigger) this.trigger.focus();
     }
     toggle(options) {
       if (this.menu.open) this.close(options);
@@ -286,21 +420,13 @@
     }
     lockScroll() {
       if (this.lockSnapshot) return;
-      const scrollbar = window.innerWidth - document.documentElement.clientWidth;
-      this.lockSnapshot = {
-        overflow: document.documentElement.style.overflow,
-        paddingRight: document.documentElement.style.paddingRight
-      };
-      document.documentElement.dataset.mwpScrollLocked = "true";
-      document.documentElement.style.overflow = "hidden";
-      if (scrollbar > 0) document.documentElement.style.paddingRight = `${scrollbar}px`;
+      this.lockSnapshot = true;
+      acquireScrollLock(this.root.ownerDocument);
     }
     unlockScroll() {
       if (!this.lockSnapshot) return;
-      document.documentElement.style.overflow = this.lockSnapshot.overflow;
-      document.documentElement.style.paddingRight = this.lockSnapshot.paddingRight;
-      delete document.documentElement.dataset.mwpScrollLocked;
       this.lockSnapshot = null;
+      releaseScrollLock(this.root.ownerDocument);
     }
     clearStateTimer() {
       if (this.stateTimer) window.clearTimeout(this.stateTimer);
@@ -311,6 +437,7 @@
       this.destroyed = true;
       this.clearStateTimer();
       this.unlockScroll();
+      if (!this.restoreEnhancement) return;
       this.menu.removeEventListener("toggle", this.onToggle);
       this.backdrop?.removeEventListener("click", this.onBackdropClick);
       document.removeEventListener("click", this.onDocumentClick);
@@ -319,12 +446,15 @@
       window.removeEventListener("resize", this.onBreakpointChange);
       this.mediaQuery?.removeEventListener?.("change", this.onBreakpointChange);
       this.iconObserver?.disconnect();
-      delete this.root.mwpNavbarLight;
-      delete this.menu.mwpNav;
+      this.panelView?.removeEventListener("resize", this.syncPanelTop);
+      this.panelView?.removeEventListener("scroll", this.syncPanelTop, true);
+      this.panelObserver?.disconnect();
+      this.focusOnOpened = false;
+      this.restoreEnhancement();
     }
   };
   function initNavbarLight(root = document) {
-    return [...root.querySelectorAll(ROOT_SELECTOR)].filter((element) => !element.mwpNavbarLight).map((element) => new NavbarLight(element));
+    return [...root.querySelectorAll(ROOT_SELECTOR)].filter((element) => !element.mwpNavbarLight && navbarStylesAvailable(element)).map((element) => new NavbarLight(element));
   }
   if (typeof document !== "undefined" && globalThis.MWP_NAVBAR_LIGHT_AUTO_INIT !== false) {
     const start = () => initNavbarLight();
@@ -333,5 +463,5 @@
   }
   globalThis.NavbarLight = NavbarLight;
   globalThis.initNavbarLight = initNavbarLight;
-  globalThis.MWP_NAVBAR_LIGHT_VERSION = "0.2.9";
+  globalThis.MWP_NAVBAR_LIGHT_VERSION = "0.3.0";
 })();

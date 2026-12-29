@@ -18,6 +18,7 @@ const aliases = [
 ];
 export const canvasAliases = aliases;
 export const embedAliases = aliases.filter(name => !name.includes('cdn-'));
+const libraryReviewVersion = '0.3.0-rc.1';
 
 export function addCandidateAliases(code, names = aliases) {
   // A single old selector in each list receives the aliases, without replacing
@@ -30,9 +31,8 @@ export function addCandidateAliases(code, names = aliases) {
       ...(value === 'mobile-landscape' ? [unmarkedBase] : [])].join(',')})`);
 }
 export async function buildLibraryCandidates() {
-  const { version } = JSON.parse(await readFile(new URL('package.json', root), 'utf8'));
   // Resolve both immutable blobs before writing any Library outputs.
-  const loader = createLibraryVerificationLoader(version);
+  const loader = createLibraryVerificationLoader(libraryReviewVersion);
   await mkdir(resolve(outputRoot, 'webflow/library'), { recursive: true });
   for (const name of ['navbar-light-embed.html', 'navbar-light-canvas-embed.html']) {
     const source = await readFile(resolve(outputRoot, `webflow/${name}`), 'utf8');

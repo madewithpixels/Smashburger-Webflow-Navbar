@@ -8,9 +8,10 @@ import { JSDOM } from 'jsdom';
 const candidate = Boolean(process.env.SMASHBURGER_CANDIDATE);
 const projectRoot = resolve(import.meta.dirname, '..');
 const root = candidate ? resolve(projectRoot, 'candidate') : projectRoot;
+const packageMetadata = JSON.parse(await readFile(resolve(projectRoot,
+  candidate ? 'package.json' : 'compatibility/stable-release.json'), 'utf8'));
 
 test('release artifacts are versioned, browser-ready and mapped to source', async () => {
-  const packageMetadata = candidate ? JSON.parse(await readFile(resolve(projectRoot, 'package.json'), 'utf8')) : { version: '0.2.9' };
   const paths = {
     css: 'dist/navbar-light.css',
     minCss: 'dist/navbar-light.min.css',
@@ -22,7 +23,7 @@ test('release artifacts are versioned, browser-ready and mapped to source', asyn
   );
 
   for (const source of Object.values(artifacts)) {
-    assert.match(source, new RegExp(`${candidate ? 'SmashBurger' : 'Navbar Light'} v${packageMetadata.version.replaceAll('.', '\\.')}`));
+    assert.ok(source.includes(`SmashBurger v${packageMetadata.version}`));
   }
   assert.ok(artifacts.minCss.length < artifacts.css.length);
   assert.ok(artifacts.minJs.length < artifacts.js.length);
@@ -43,7 +44,6 @@ test('release artifacts are versioned, browser-ready and mapped to source', asyn
 });
 
 test('CDN loader pins the release tag and authenticates the committed artifacts', async () => {
-  const packageMetadata = candidate ? JSON.parse(await readFile(resolve(projectRoot, 'package.json'), 'utf8')) : { version: '0.2.9' };
   const loader = await readFile(resolve(root, 'webflow/navbar-light-cdn-loader.html'), 'utf8');
   const tag = `v${packageMetadata.version}`;
   const expectedBase = `https://cdn.jsdelivr.net/gh/madewithpixels/Smashburger-Webflow-Navbar@${tag}/dist`;
@@ -60,7 +60,6 @@ test('CDN loader pins the release tag and authenticates the committed artifacts'
 });
 
 test('CDN loader reports failures without removing native navigation content', async () => {
-  const packageMetadata = candidate ? JSON.parse(await readFile(resolve(projectRoot, 'package.json'), 'utf8')) : { version: '0.2.9' };
   const loader = await readFile(resolve(root, 'webflow/navbar-light-cdn-loader.html'), 'utf8');
   const nativeMarkup = '<details data-mwp-menu><summary>Menu</summary><nav data-mwp-panel>Native fallback</nav></details>';
   const dom = new JSDOM(`<!doctype html><html><head>${loader}</head><body>${nativeMarkup}</body></html>`, {

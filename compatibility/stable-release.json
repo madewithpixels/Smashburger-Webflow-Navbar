@@ -1,0 +1,17 @@
+{
+  "version": "0.3.0",
+  "sha256": {
+    "demo/navbar-light.browser.js": "c7d298623644aeb1a30d4d77844f55d0375e46212be47c5499ab557ecf3d9475",
+    "dist/navbar-light.css": "951f54cf4b2f6af9c12a836e3b53eaaea2a02cb4ec078977fab0e06325e294f0",
+    "dist/navbar-light.css.map": "8b0838af34948cb3897b2debdbed7a36d76b1b3e7991057bdb1aad38d3b2df67",
+    "dist/navbar-light.js": "4e106d81f2466764e519f8b3658614e4b1025a7bf73d76f158efe53c4661641e",
+    "dist/navbar-light.js.map": "6029b1868c9c2787d22b1ee2a92c1183df0b1e6d8114ddce9408165694c608e3",
+    "dist/navbar-light.min.css": "3090c923a59ce0b0aa896b2d5f4f2de169002cc982244e8fbef7efed3fd1ca18",
+    "dist/navbar-light.min.css.map": "3a273ead0f9f3333cf2b782b7f8af1bcda4fdd3d4ba262a51841e4106235cb32",
+    "dist/navbar-light.min.js": "b60a43d3affd35061b158a819833e878f15f8e24bda8ac39e4d86628743d067e",
+    "dist/navbar-light.min.js.map": "046687830ce748ce79cb55413f1e1adc5fd9703e88e431bcb6be7beb6195a543",
+    "webflow/navbar-light-canvas-embed.html": "10de63dcba54004f1832acddc7f299837b5cc964206f40b7726cd0487ccb32a9",
+    "webflow/navbar-light-cdn-loader.html": "36231708b670c533753d0e030a9c92316220cec44d8912f760d1aade01c84153",
+    "webflow/navbar-light-embed.html": "7dcec0aebe9c96a11799e570104bda7b286eae57751cd517e327ef4ba3753087"
+  }
+}

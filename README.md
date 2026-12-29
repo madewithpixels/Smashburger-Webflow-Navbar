@@ -4,15 +4,15 @@ SmashBurger is a CSS-first, Webflow-native replacement for the native Navbar com
 
 The canonical repository is `madewithpixels/Smashburger-Webflow-Navbar`; the working checkout is `/Users/michaelauty/Work on MacStudio/Smashburger-Webflow-Navbar`. The package is `smashburger-webflow-navbar`.
 
-**Unreleased candidate:** maintained `src/`, `demo/index.html` and `candidate/` use the accepted `sb-nav` / `sb-nav-{role}` classes. Version `0.3.0-rc.1` identifies this class migration; it has no published tag or CDN release. `npm run build` writes only to `candidate/`. Do not install its illustrative CDN loader: its proposed tag URLs are not live, and release promotion to `/dist` is still gated.
+**Stable v0.3.0** uses `sb-nav` and `sb-nav-{role}` classes. For a new native integration, use the [self-contained Embed](webflow/navbar-light-embed.html) or [version-pinned CDN loader](webflow/navbar-light-cdn-loader.html). For an existing `mwp-css-nav` menu, migrate the [class names](webflow/class-namespace-migration-audit.md#chosen-class-mapping) and delivery files together on a test copy first. Keep the original class and delivery set for rollback.
 
-The current local candidate inventory, hashes and release-gate results are recorded in the [12 November 2026 evidence pack](webflow/candidate-release-evidence-pack-2026-11-12.md). It is a checked local snapshot, not release approval or Webflow, browser, hosted or human/device verification.
+The [staging verification](webflow/disposable-staging-release-candidate-2026-12-29.md) records the layout, keyboard and iPad checks for the build promoted to v0.3.0. `npm run build` writes verification output to `candidate/`. Use the published tag and top-level assets for installation.
 
 **Library verification candidates:** isolated copies of both real Library editions retain their native properties, assets and five variants. `candidate/webflow/library/` contains their candidate-name CSS aliases and an exact, already-pushed commit pin for CDN verification. This pin is separate from the illustrative tag loader and is for authorised test rollout only. See [checks, backup and sharing limits](webflow/library-sb-nav-candidates-2026-10-15.md); no Library update has been shared.
 
 The Library verification loader stays pinned to `ddb83c79934914ef0f03f3f012ee2743154153f7`. Its CSS and JavaScript integrity values are generated from that commit's raw local Git objects, with no network or current-source fallback. Missing objects stop the Library build with an explicit error. This older runtime **does not include the latest overlapping-overlay scroll-lock fix**; the current-source self-contained candidate does. The illustrative tag loader separately hashes current candidate output and remains uninstalled. `npm run test:candidate` checks both pinned assets and rejects deliberately mismatched hashes. See [the integrity repair and local checks](webflow/library-verification-integrity-2026-10-16.md).
 
-**Released baseline:** v0.2.9 is the current stable distribution; the MWP and Voice Focus staging embeds use its exact versioned CDN files. The shared Library component remains a separate v0.2.6 install. The v0.2.6 tag and its already-published bytes remain immutable. Do not mix the stable release classes with the unreleased 0.3 candidate CSS. Runtime attributes, CSS variables, APIs/events, diagnostics and variant markers remain compatible; their `mwp-*` or `NavbarLight` names are intentional.
+The MWP and Voice Focus staging embeds were last recorded using the exact v0.2.9 CDN files. The existing Library editions follow their own update path. Earlier tagged releases remain available for pinned installations and rollback. Runtime attributes, CSS variables, APIs, events, diagnostics and variant markers keep their existing names.
 
 Run `npm run test:candidate` for the fresh candidate deliveries, `npm test` for source and legacy regression coverage, `npm run check:namespace` for class/hook and immutable-file checks, and `npm run check:dist` for candidate build reproducibility. See [the migration and repository record](webflow/canonical-rename-2026-10-15.md) for evidence, remaining gates and the class map.
 
@@ -211,11 +211,11 @@ Both test commands now discover the complete test set, including `tests/navbar-l
 
 ## Optional CDN distribution
 
-The CDN route uses exact semantic-version GitHub tags through jsDelivr. The `v0.2.9` production files are:
+The CDN route uses exact GitHub version tags through jsDelivr. Use the [v0.3.0 loader with integrity attributes](webflow/navbar-light-cdn-loader.html) for these assets.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/madewithpixels/Smashburger-Webflow-Navbar@v0.2.9/dist/navbar-light.min.css">
-<script defer src="https://cdn.jsdelivr.net/gh/madewithpixels/Smashburger-Webflow-Navbar@v0.2.9/dist/navbar-light.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/madewithpixels/Smashburger-Webflow-Navbar@v0.3.0/dist/navbar-light.min.css">
+<script defer src="https://cdn.jsdelivr.net/gh/madewithpixels/Smashburger-Webflow-Navbar@v0.3.0/dist/navbar-light.js"></script>
 ```
 
 Never use `latest`, a branch name or a version range in a production Webflow project. Exact jsDelivr versions are permanently cached, so a correction must receive a new version and tag. The generated [webflow/navbar-light-cdn-loader.html](webflow/navbar-light-cdn-loader.html) includes the exact URLs, SHA-384 integrity values, a readable runtime version and load/error state on the native link/script elements. A failed asset dispatches `mwp-navbar-light:cdn-error` and logs a diagnostic without hiding the native navigation content.
@@ -226,13 +226,14 @@ Sites with a Content Security Policy must allow `https://cdn.jsdelivr.net` in `s
 
 ### Switching delivery without rebuilding the navigation
 
-Choose the Embed that matches the component already installed. The shared Library component is still the **v0.2.6 legacy-class version**; v0.2.9 is the **current stable distribution** used by the MWP and Voice Focus staging embeds. These releases have different delivery files. Keep each version's classes and Embed together. The `src/` and `candidate/` outputs are unreleased sb-nav work; their illustrative tag loader is not an upgrade to install. The separate exact-commit Library verification loader is a test candidate, not either released version, and remains subject to [the candidate sharing and rollout gates](webflow/library-sb-nav-candidates-2026-10-15.md#sharing-gate-and-next-action).
+Choose the Embed that matches the installed menu classes and version. The public v0.3.0 release uses `sb-nav` classes. The pending Webflow Library update follows [its separate sharing and rollout process](webflow/library-sb-nav-candidates-2026-10-15.md#sharing-gate-and-next-action).
 
 The native Webflow structure and component properties are independent of the delivery choice. Change only the Canvas-visible delivery Embed; do not recreate the Brand, trigger, panel, links, wrappers, settings or backdrop.
 
-- **For an existing v0.2.6 Library install:** copy the [self-contained Embed from the v0.2.6 tag](https://github.com/madewithpixels/Smashburger-Webflow-Navbar/blob/v0.2.6/webflow/navbar-light-embed.html), or the [v0.2.6 CDN loader](https://github.com/madewithpixels/Smashburger-Webflow-Navbar/blob/v0.2.6/webflow/navbar-light-cdn-loader.html). Those tagged files identify version 0.2.6 and use its exact tagged delivery files. Do not use the unversioned files below for this install; they are now v0.2.9.
-- **For the current stable v0.2.9 distribution:** use [webflow/navbar-light-embed.html](webflow/navbar-light-embed.html) for self-contained delivery, or [webflow/navbar-light-cdn-loader.html](webflow/navbar-light-cdn-loader.html) for the pinned CDN. The CDN loader uses `dist/navbar-light.min.css` and the exact `dist/navbar-light.js` URL whose bytes its JavaScript Subresource Integrity value covers.
-- **Self-hosted:** upload or serve the matching `dist/navbar-light.min.css` and `dist/navbar-light.min.js`, then change only the two URLs in the CDN-shaped Embed. Keep the version markers, load/error state and diagnostic handlers; generate new integrity values whenever the bytes or origin change.
+- **Existing v0.2.6 Library install:** use the [tagged v0.2.6 Embed](https://github.com/madewithpixels/Smashburger-Webflow-Navbar/blob/v0.2.6/webflow/navbar-light-embed.html) or [tagged v0.2.6 CDN loader](https://github.com/madewithpixels/Smashburger-Webflow-Navbar/blob/v0.2.6/webflow/navbar-light-cdn-loader.html).
+- **Existing v0.2.9 integration:** use the [tagged v0.2.9 deliveries](https://github.com/madewithpixels/Smashburger-Webflow-Navbar/tree/v0.2.9/webflow).
+- **v0.3.0 native integration:** use the [self-contained Embed](webflow/navbar-light-embed.html) or [version-pinned loader](webflow/navbar-light-cdn-loader.html).
+- **Self-hosted:** serve matching versions of `navbar-light.min.css` and `navbar-light.js`, then update the URLs and verify the integrity values against the files served.
 
 Never leave two delivery Embeds active. After switching, publish and verify `data-mwp-ready="true"`, the hidden runtime settings block, the expected asset requests and native open/close fallback. In a shared Library installation, make the Embed change in a versioned source component and apply the Library update; the future Designer Extension will automate this safely.
 
@@ -252,9 +253,9 @@ The historical published Tablet variant passed a macOS VoiceOver keyboard-and-sp
 .
 ├── README.md
 ├── todo.md
-├── candidate/  # unreleased generated output; never install its CDN loader
+├── candidate/  # generated verification output
 ├── compatibility/  # immutable-file hashes and retained runtime contracts
-├── dist  # current stable v0.2.9 distribution; v0.2.6 stays in its immutable tag
+├── dist  # current stable v0.3.0 distribution
 │   ├── navbar-light.css
 │   ├── navbar-light.js
 │   └── minified files and source maps
@@ -274,11 +275,11 @@ The historical published Tablet variant passed a macOS VoiceOver keyboard-and-sp
     ├── component-map.md
     ├── copy-paste-test.md
     ├── migration-guide.md
-    ├── navbar-light-cdn-loader.html  # current stable v0.2.9
-    └── navbar-light-embed.html  # current stable v0.2.9
+    ├── navbar-light-cdn-loader.html  # current stable v0.3.0
+    └── navbar-light-embed.html  # current stable v0.3.0
 ```
 
-The shared Library remains on v0.2.6. Its matching [tagged self-contained Embed](https://github.com/madewithpixels/Smashburger-Webflow-Navbar/blob/v0.2.6/webflow/navbar-light-embed.html) and [tagged CDN loader](https://github.com/madewithpixels/Smashburger-Webflow-Navbar/blob/v0.2.6/webflow/navbar-light-cdn-loader.html) are preserved with that release; the top-level files and `dist/` are v0.2.9. `candidate/` is unreleased and is not an installation choice.
+The top-level Embed and `dist/` files deliver v0.3.0. The shared Library editions follow their own versioned update process. Match existing installations to their tagged delivery files.
 
 ## Webflow testing safety
 

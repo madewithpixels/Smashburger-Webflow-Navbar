@@ -1176,6 +1176,8 @@ Keep the current Canvas-visible, self-contained Embed as the dependable default.
 
 **29 December 2026 — simulated iPad Safari:** On the exact staging candidate, the fourth-generation iPad Air simulator showed three bars without an extra triangle and opened and closed by simulated tap. A local script-free copy passed in macOS WebKit at 820 px. Physical iPad Safari remains open. See the [staging record and physical check](webflow/disposable-staging-release-candidate-2026-12-29.md#physical-ipad-and-release-handoff).
 
+**29 December 2026 — physical iPad Safari:** Michael confirmed three centred bars, no extra triangle and touch open and close with JavaScript on and off on the staging candidate. The report covers touch and appearance. Keyboard and focus return were checked in the browser matrix. See the [physical iPad readback](webflow/disposable-staging-release-candidate-2026-12-29.md#physical-ipad-and-release-handoff).
+
 #### R-125 · Build, test and publish a new semantic release from `SmashBurger-Webflow-Navbar`; generate exact new jsDelivr URLs and SHA-384 integrity values.
 **State:** built · **Evidence:** verified (live) · **Acceptance:** n/a (step — covered by R-271)
 **Task:** 43612101 in your boss list

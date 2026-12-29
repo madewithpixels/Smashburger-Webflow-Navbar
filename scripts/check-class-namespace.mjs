@@ -23,16 +23,21 @@ export function assertContracts(text, tokens, label) {
 export async function checkNamespace() {
   const contracts = JSON.parse(await read('compatibility/runtime-contracts.json'));
   const baseline = JSON.parse(await read('compatibility/v0.2.6-baseline.json'));
+  const stable = JSON.parse(await read('compatibility/stable-release.json'));
+  const { version } = JSON.parse(await read('package.json'));
+  const archived = path => path.startsWith('smashed-navbar-html-demo');
+  assert.deepEqual(Object.keys(stable.sha256).sort(), Object.keys(baseline.sha256).filter(path => !archived(path)).sort(),
+    'Stable release manifest must cover the complete delivery');
+  const gitBytes = (revision, path) => execFileSync('git', ['show', `${revision}:${path}`], {
+    cwd: root, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024,
+    env: { ...process.env, GIT_NO_LAZY_FETCH: '1', GIT_NO_REPLACE_OBJECTS: '1' }
+  });
   for (const [path, expected] of Object.entries(baseline.sha256)) {
-    // The historical release stays immutable in Git; D-020 advances the
-    // working stable distribution to v0.2.9, separate from candidate/.
-    const gitBytes = revision => execFileSync('git', ['show', `${revision}:${path}`], {
-      cwd: root, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 * 1024 * 1024,
-      env: { ...process.env, GIT_NO_LAZY_FETCH: '1', GIT_NO_REPLACE_OBJECTS: '1' }
-    });
-    const historical = gitBytes(baseline.baseline);
+    const historical = gitBytes(baseline.baseline, path);
     assert.equal(createHash('sha256').update(historical).digest('hex'), expected, `${path}: historical baseline changed`);
-    assert.deepEqual(await readFile(resolve(root, path)), gitBytes('refs/tags/v0.2.9'), `${path}: stable v0.2.9 artifact changed`);
+    const current = await readFile(resolve(root, path));
+    if (archived(path)) assert.deepEqual(current, gitBytes('refs/tags/v0.2.9', path), `${path}: archived demo changed`);
+    else assert.equal(createHash('sha256').update(current).digest('hex'), stable.sha256[path], `${path}: stable v${stable.version} artifact changed`);
   }
   for (const [path, expected] of Object.entries(contracts.sourceTokens)) {
     const text = await read(path);
@@ -47,7 +52,7 @@ export async function checkNamespace() {
     assertNoLegacyClasses(text, path);
     assertContracts(text, name.endsWith('.css') ? cssHooks : jsHooks, path);
     if (name.endsWith('.css')) assert.match(text, /\.sb-nav-submenu-list/);
-    assert.match(text, /SmashBurger v0\.3\.0-rc\.1/);
+    assert.ok(text.includes(`SmashBurger v${version}`));
   }
   const embed = await read('candidate/webflow/navbar-light-embed.html');
   assertNoLegacyClasses(embed, 'self-contained Embed');
@@ -88,8 +93,8 @@ export async function checkNamespace() {
   const loader = await read('candidate/webflow/navbar-light-cdn-loader.html');
   assertNoLegacyClasses(loader, 'candidate loader');
   assertContracts(loader, ['data-mwp-navbar-light-cdn', 'data-mwp-navbar-light-version', 'mwp-navbar-light:cdn-error', 'mwpStatus'], 'candidate loader');
-  assert.match(loader, /UNRELEASED CANDIDATE/);
-  assert.match(loader, /Smashburger-Webflow-Navbar@v0\.3\.0-rc\.1\/dist/);
-  console.log(`Namespace and compatibility checks passed; ${Object.keys(baseline.sha256).length} historical files verified in Git and stable working files match v0.2.9.`);
+  assert.match(loader, /CANDIDATE BUILD/);
+  assert.ok(loader.includes(`Smashburger-Webflow-Navbar@v${version}/dist/`));
+  console.log(`Namespace and compatibility checks passed; ${Object.keys(baseline.sha256).length} historical files verified in Git and stable working files match the v${stable.version} manifest.`);
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await checkNamespace();

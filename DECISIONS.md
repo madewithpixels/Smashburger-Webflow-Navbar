@@ -237,3 +237,12 @@ For Disposable SB test site, b545 Smashburger Test, New Smashburger Test, SB Unl
 The native burger summary may use `::-webkit-details-marker` and `::marker` to suppress the browser's own triangle. The three bars and all visible structure stay native Webflow elements.
 **Source:** R-273 and the madewithpixels Safari workaround (MWP R-140).
 **Consequence:** Native Details disclosure continues to work with CSS alone. The rule applies only to the burger summary, leaving nested menus and other summaries to their existing styling.
+
+## D-026 - Promote the tested sb-nav build as v0.3.0
+
+**Status:** Accepted
+**Date:** 29 December 2026
+**Supersedes:** D-020 for the stable distribution. The earlier releases and their installed URLs retain their original bytes.
+**Source:** Michael reported the physical iPad test passed and wrote, “Go ahead with the public release and verify the CDN. Keep the Library update unshared.”
+Promote the tested `0.3.0-rc.1` build to stable `v0.3.0` in the canonical public GitHub repository. Retain the staged self-contained and Canvas bytes. Give the CDN files their stable version metadata and generate the loader from the promoted bytes. The pending Webflow Library update stays unshared.
+**Consequence:** v0.3.0 becomes the public `sb-nav` delivery. Earlier exact-version pins and linked Library installations keep their own version. The release requires a byte and integrity check on the two jsDelivr URLs.

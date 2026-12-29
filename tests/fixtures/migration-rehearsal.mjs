@@ -6,7 +6,9 @@ import { JSDOM } from 'jsdom';
 import { event } from '../../scripts/runtime-test-fixture.mjs';
 
 const read = path => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
-const readTagged = (tag, path) => execFileSync('git', ['show', `${tag}:${path}`], { encoding: 'utf8' });
+const readTagged = (tag, path) => execFileSync('git', ['show', `refs/tags/${tag}:${path}`], {
+  encoding: 'utf8', env: { ...process.env, GIT_NO_LAZY_FETCH: '1', GIT_NO_REPLACE_OBJECTS: '1' }
+});
 const audit = read('webflow/class-namespace-migration-audit.md');
 // Only the explicit table entries are eligible. Lookalikes and combos stay intact.
 export const classMapping = new Map([...audit.matchAll(/^\| `(mwp-css-nav[^`]*)` \| `(sb-nav[^`]*)` \|$/gm)]
@@ -20,7 +22,7 @@ export function deliveryPair(form, candidate = false, legacyVersion = 'v0.2.9') 
     return { embed: 'v0.2.6:webflow/navbar-light-embed.html' };
   }
   assert.ok(candidate || legacyVersion === 'v0.2.9', `Unsupported legacy baseline: ${legacyVersion}`);
-  const prefix = candidate ? 'candidate/' : '';
+  const prefix = candidate ? 'candidate/' : `${legacyVersion}:`;
   if (form === 'embed') return { embed: `${prefix}webflow/navbar-light-embed.html` };
   assert.ok(['dist', 'minified'].includes(form));
   const suffix = form === 'minified' ? '.min' : '';
@@ -128,7 +130,10 @@ export function rollback(f) {
 export async function checkContract(f, candidate) {
   const pair = JSON.parse(f.delivery.textContent);
   assert.deepEqual(pair, deliveryPair(f.form, candidate, f.legacyVersion), 'CSS and JavaScript must use the same delivery');
-  const source = path => path.startsWith('v0.2.6:') ? readTagged('v0.2.6', path.slice('v0.2.6:'.length)) : read(path);
+  const source = path => {
+    const [tag, taggedPath] = path.split(':');
+    return taggedPath ? readTagged(tag, taggedPath) : read(path);
+  };
   const embed = pair.embed ? source(pair.embed) : null;
   const css = embed ? embed.match(/<style>\s*([\s\S]*?)<\/style>/)[1] : source(pair.css);
   const js = embed ? embed.match(/<script>\s*([\s\S]*?)<\/script>/)[1] : source(pair.js);

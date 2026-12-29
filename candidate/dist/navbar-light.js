@@ -1,4 +1,4 @@
-/*! SmashBurger v0.3.0-rc.1 */
+/*! SmashBurger v0.3.0 */
 (() => {
   // src/navbar-light.js
   var ROOT_SELECTOR = "[data-mwp-navbar]";
@@ -463,5 +463,5 @@
   }
   globalThis.NavbarLight = NavbarLight;
   globalThis.initNavbarLight = initNavbarLight;
-  globalThis.MWP_NAVBAR_LIGHT_VERSION = "0.3.0-rc.1";
+  globalThis.MWP_NAVBAR_LIGHT_VERSION = "0.3.0";
 })();

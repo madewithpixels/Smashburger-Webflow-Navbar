@@ -51,15 +51,16 @@ for (const kind of ['css', 'javascript']) {
 }
 
 test('illustrative loader remains tied to current candidate bytes and proposed tag URLs', async () => {
+  const { version } = JSON.parse(await read('package.json'));
   const proposal = await read('candidate/webflow/navbar-light-cdn-loader.html');
   const dom = new JSDOM(proposal);
   try {
     for (const [kind, extension, attribute] of [['css', 'css', 'href'], ['javascript', 'js', 'src']]) {
       const node = dom.window.document.querySelector(`[data-mwp-navbar-light-cdn="${kind}"]`);
       assert.equal(node.getAttribute('integrity'), hash(await readFile(resolve(root, `candidate/dist/navbar-light${kind === 'css' ? '.min' : ''}.${extension}`))));
-      assert.ok(node.getAttribute(attribute).endsWith(`@v0.3.0-rc.1/dist/navbar-light${kind === 'css' ? '.min' : ''}.${extension}`));
+      assert.ok(node.getAttribute(attribute).endsWith(`@v${version}/dist/navbar-light${kind === 'css' ? '.min' : ''}.${extension}`));
     }
-    assert.match(proposal, /Do not install in Webflow/);
+    assert.match(proposal, /Use the stable release loader for Webflow/);
     assert.ok(!proposal.includes(verificationCommit));
     // Reproduce the original bug by putting today's JS hash on the older pin.
     const pinned = new JSDOM(await read(loaderPath));

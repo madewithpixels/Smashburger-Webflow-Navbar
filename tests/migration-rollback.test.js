@@ -96,7 +96,7 @@ test('mixed historical/candidate delivery is rejected before execution', async (
   try {
     migrate(f);
     const pair = JSON.parse(f.delivery.textContent);
-    pair.js = 'dist/navbar-light.js';
+    pair.js = 'v0.2.9:dist/navbar-light.js';
     f.delivery.textContent = JSON.stringify(pair);
     await assert.rejects(checkContract(f, true), /same delivery/);
     rollback(f);
