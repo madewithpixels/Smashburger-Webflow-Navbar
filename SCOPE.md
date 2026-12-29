@@ -55,7 +55,7 @@ CDN distribution; todo §§1–10, 13.
 The accepted Lite boundary is a native local component with plain and styled
 examples, a workbench, a safe-editing guide and one pinned CDN loader. No Library
 install, app dependency, CMS or mega-menu. Source: Michael, Q-01, 14 October 2026;
-D-011; R-177–R-186. The native Webflow clonable is not built or published. Local plain/styled HTML examples and workbench references now exist and have simulated runtime checks; they do not complete the native component or clone flow. Source: [Lite runtime evidence](webflow/lite-examples-runtime-2026-10-16.md), R-181/R-182.
+D-011; R-177–R-186. The native source has four pages staged for a future publish and a private duplicate has passed the saved-edit trial. The public listing and Clone flow await authorised publication. Source: [Lite release preparation](webflow/smashburger-lite-release-preparation-2026-12-29.md) and [private clone trial](webflow/smashburger-lite-clone-trial-2026-12-29.md).
 
 The Designer Extension / Make local commitment is deferred until Lite works.
 Mega-menu stays separate from the basic navbar; premium pricing, licensing and

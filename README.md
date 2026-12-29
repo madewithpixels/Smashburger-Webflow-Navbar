@@ -20,7 +20,7 @@ Run `npm run check:release` for the complete local release-candidate gate. It re
 
 For a step-by-step map from release-workflow failures to local checks, including the limits of each result, see [release workflow troubleshooting](webflow/release-workflow-troubleshooting-2026-11-10.md).
 
-The following installation instructions use the released v0.2.6 Library component and legacy `mwp-css-nav` / `mwp-css-nav_*` classes. Isolated sb-nav source-Library candidates are prepared, but no migrated Library update has been shared and linked consumers remain unverified. The future Lite clonable is not built or published. The links below are historical acceptance locations, not a fresh live check; see [the version-specific migration guide](webflow/migration-guide.md) and [current sharing gates](webflow/library-sb-nav-candidates-2026-10-15.md#sharing-gate-and-next-action).
+The following installation instructions use the released v0.2.6 Library component and legacy `mwp-css-nav` / `mwp-css-nav_*` classes. The migrated Library update is pending sharing. The separate SmashBurger Lite project uses the released v0.3.0 files and is staged for a future publication. See the [Lite release preparation](webflow/smashburger-lite-release-preparation-2026-12-29.md), [version-specific migration guide](webflow/migration-guide.md) and [Library sharing review](webflow/library-sharing-review-2026-12-28.md). The installation links below record the historical v0.2.6 rollout.
 
 Published acceptance builds:
 

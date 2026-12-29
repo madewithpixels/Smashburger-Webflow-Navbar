@@ -34,7 +34,7 @@ The name and canonical destination are settled. The original item wording and da
 **Release blocker added 24 October 2026:** Fix runtime CSS overriding Designer layout and appearance, and prove Canvas/Preview/published parity before promoting the combined candidate (R-269). This is separate from ambiguous class targeting (R-268).
 
 3. **Release the renamed version first.** Select/promote the verified bytes, generate exact loader/integrity values and verify the real CDN and fallback before release approval. v0.2.6 and old pins remain protected (R-120–R-127). Michael selected this as Lite's runtime prerequisite on 11 November 2026 (D-021).
-4. **Finish Lite after that release.** The unpublished Lite draft uses the released `sb-nav` runtime. A private Webflow duplicate retained its edited link and style after reopening. The Preview warnings and public Clone path remain open before launch (R-164, R-178–R-186). [Private clone trial](webflow/smashburger-lite-clone-trial-2026-12-29.md).
+4. **Finish Lite after that release.** A private duplicate retained its edited link and style after reopening. The unpublished source now has four staged pages, verified navigation and the released `sb-nav` runtime. The Preview warnings, published console and public Clone path remain open (R-164, R-178–R-186). [Release preparation](webflow/smashburger-lite-release-preparation-2026-12-29.md).
 
 Designer Extension / Make local remains deferred until Lite works. Mega-menu and commercial/backend choices remain separate (D-014/D-015). Built work and passing simulated tests do not constitute Michael's acceptance or a released product.
 
@@ -1841,6 +1841,7 @@ Follow-up: the isolated `Unlink Fallback Isolation` route also contains a native
 **State:** in progress · **Evidence:** verified (live) · **Acceptance:** pending
 **Source:** [todo.md](todo.md), original line 258 (now 259); baseline `c808ca4`.
 **Exit criteria:**
+**Release source recheck — 29 December 2026:** Both native examples passed four Preview widths, keyboard and pointer checks, and a stylesheet-only trial at both phone widths. The full native navigation loop reached all four pages, and the exact release loader was restored. The Preview compiler and class warnings still appear. [Source evidence and limits](webflow/smashburger-lite-release-preparation-2026-12-29.md).
 **URL repair and Preview trace — 29 December 2026:** Removed the copied link's redundant custom `href`. Designer's regular URL field then persisted in both reopened examples, and the repaired link rendered at 393 px with the released assets. The code-free Read Me isolated the compiler error to Webflow's Code Components path. The public Clone path and clean-console criterion remain open. [Repair and compiler record](webflow/smashburger-lite-url-and-preview-2026-12-29.md).
 **Private duplicate — 29 December 2026:** A newly provisioned Dashboard copy preserved two instances of the local Base. The edited label, native Read Me page link and wrapper colour persisted on reopening. Chrome Preview passed four widths, keyboard and overflow checks, pinned asset loading and phone-width stylesheet fallback. The console logged Webflow warnings and a compiler error. A typed URL did not persist and the public Clone path remains untested. [Clone evidence and limits](webflow/smashburger-lite-clone-trial-2026-12-29.md).
 **Source draft — 29 December 2026:** The [native draft](webflow/smashburger-lite-native-draft-2026-12-29.md) passed the browser matrix in Chrome Preview, where Webflow's generic compiler error still appeared. The real clone path, saved edits after cloning and the clone's console are outstanding. The source draft is unpublished.
@@ -1853,10 +1854,11 @@ Follow-up: the isolated `Unlink Fallback Isolation` route also contains a native
 **Scheduling — 31 October 2026:** Deferred dependency work, not an immediate request for Michael. The runtime/test-site prerequisites remain unmet; resume at the gate recorded in the Boss attention cleanup. Evidence and Acceptance are unchanged.
 
 #### R-186 · Prepare the clonable as an early-exposure route for the SmashBurger site launch, with a clear route from the free baseline to the Library component and future app.
-**State:** planned · **Evidence:** none · **Acceptance:** pending
+**State:** in progress · **Evidence:** verified (live) · **Acceptance:** pending
 **Task:** 43612103 in your boss list
 **Source:** [todo.md](todo.md), original line 259 (now 260); baseline `c808ca4`.
 **Exit criteria:**
+**Release preparation — 29 December 2026:** Four pages have staged metadata and tested links. The native Read Me links to the released files and explains the existing Library route. The [draft listing and release sequence](webflow/smashburger-lite-release-preparation-2026-12-29.md) identify the cover, creator profile, approved publication and actual public Clone checks still needed. App work remains separate under D-014.
 
 
 ## 11. Webflow app product track

@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 29 December 2026 — Lite source prepared for a future release — Codex
+
+**Changed (R-178–R-186, R-272)** Cleaned redundant link and class attributes from the original Lite source. Added the release notes and safe URL guidance to the native Read Me, saved four sets of page metadata and staged all four pages for a future publish.
+
+**Outputs** The [Lite release preparation record](webflow/smashburger-lite-release-preparation-2026-12-29.md) lists the completed checks and contains draft Made in Webflow copy and the launch sequence.
+
+**Checked how** Compared all five saved native trees before and after the cleanup. Followed the complete page navigation loop in Preview. Both examples passed four viewport checks and keyboard focus, and both passed the stylesheet-only check at two phone widths. The exact v0.3.0 loader was restored and both examples loaded it. The local release gate passed 709 checks with no failures and 15 expected legacy cases.
+
+**Still open** The public route, Clone button, thumbnail and creator profile choice. Webflow still reports its Preview compiler and class warnings. The source and private copy remain unpublished. The shared MWP Component Library is still on version 24.
+
+**Needs Michael** Approval before any Lite publication or public listing. The pending Library update has its separate sharing decision.
+
+**Next useful action** Use the prepared launch record to review the four pages and listing before an authorised publication. Recheck the published console and exercise the public Clone button after the listing is approved.
+
+**Handoff** The b545 source includes all four pages in its next-publish settings. The private edit trial remains separate. The exact released loader is in place on the source.
+
+**Reviewed at commit** `0213393` · the clean local baseline with the URL repair and Preview compiler trace.
+
 ## 29 December 2026 — Lite copy URL fixed and Preview compiler traced — Codex
 
 **Changed (R-185, R-272)** Removed the copied link's old custom `href` and saved **Editing guide** through Designer in URL mode. Traced the generic Preview error into Webflow's Code Components loader.
