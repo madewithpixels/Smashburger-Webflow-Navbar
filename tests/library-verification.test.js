@@ -126,3 +126,42 @@ test('Library build fails before writing outputs when pinned Git objects are una
     await rm(emptyObjects, { recursive: true, force: true });
   }
 });
+
+test('CSS-only matrix keeps each delivery in its own script-free fixture', async t => {
+  const output = await mkdtemp(resolve(tmpdir(), 'smashburger-fallback-matrix-'));
+  t.after(() => rm(output, { recursive: true, force: true }));
+  execFileSync(process.execPath, ['scripts/build-library-fallback-matrix.mjs', output], { cwd: root });
+  const fixture = path => readFile(resolve(output, path), 'utf8');
+  for (const name of ['v24-embed', 'v24-cdn', 'candidate-embed', 'candidate-cdn']) {
+    const group = new JSDOM(await fixture(`${name}.html`));
+    try {
+      const frames = [...group.window.document.querySelectorAll('iframe')];
+      assert.equal(frames.length, 14);
+      assert.equal(new Set(frames.map(frame => frame.src)).size, 14);
+      assert.equal(frames.filter(frame => frame.dataset.collapsed === 'true').length, 8);
+      for (const frame of frames) {
+        assert.equal(frame.getAttribute('sandbox'), 'allow-same-origin');
+        const markup = await fixture(frame.src);
+        assert.doesNotMatch(markup, /<script\b|<img\b[^>]+\bsrc(?:set)?=/i);
+        assert.match(markup, new RegExp(`<link rel="stylesheet" href="${name}\\.css">`));
+      }
+      const representative = new JSDOM(await fixture(`${name}-mobile-landscape-393.html`));
+      try {
+        const document = representative.window.document;
+        const navbar = document.querySelector('[data-mwp-navbar]');
+        assert.equal(navbar.dataset.layout, name.startsWith('candidate') ? 'dropdown' : undefined);
+        assert.equal(navbar.dataset.align, name.startsWith('candidate') ? 'right' : undefined);
+        assert.equal(navbar.querySelector('[data-mwp-menu]').nextElementSibling, navbar.querySelector('[data-mwp-panel]'));
+        assert.equal(document.querySelectorAll('link').length, 1);
+      } finally {
+        representative.window.close();
+      }
+      if (name.endsWith('-cdn')) {
+        const css = await fixture(`${name}.css`);
+        assert.ok(css.endsWith(readPinnedArtifact('candidate/dist/navbar-light.min.css').toString('utf8')));
+      }
+    } finally {
+      group.window.close();
+    }
+  }
+});

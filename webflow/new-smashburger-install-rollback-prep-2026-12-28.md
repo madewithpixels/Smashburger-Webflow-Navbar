@@ -50,4 +50,6 @@ Run `node scripts/check-webflow-rollback.mjs webflow/evidence/new-smashburger-ro
 
 `--capture READBACK.json` writes a fingerprint to standard output. The comparison ignores page save timestamps and retains page IDs, the site's publication timestamp, draft flags, tree order and exact settings. The [cloned-site evidence checklist](r115-cloned-site-upgrade-rollback-checklist.md) covers the separate rendered and approval checks.
 
+Use `--explain BEFORE_READBACK.json AFTER_READBACK.json` with two raw captures to see the IDs added, removed or changed after uninstall. The [rollback comparison record](library-fallback-matrix-and-rollback-2026-12-29.md#repeat-the-checks) describes the output and how it works alongside the final fingerprint.
+
 The existing shared MWP Component Library stays at `24.0.0-rc.0`. New Smashburger Test last published `2026-10-15T18:45:54.995Z`; the source site last published `2026-12-28T00:09:25.817Z`. The two pending component changes remain unshared, and Acceptance remains pending.

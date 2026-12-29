@@ -1022,6 +1022,8 @@ Keep the current Canvas-visible, self-contained Embed as the dependable default.
 
 **29 December 2026 — exact Library rollback:** Installed and rolled back the existing shared Library version 24 on New Smashburger Test. Uninstall left local copies that had to be removed. The restored four-page and inventory fingerprint matched the before state, and native Home worked in Preview. The canonical semantic-version upgrade remains planned. See the [trial and rollback evidence](webflow/new-smashburger-version24-trial-2026-12-29.md).
 
+**29 December 2026 — saved rollback comparison:** Added a read-only mode that reports added, removed and changed resource IDs. It matched the two saved raw captures of the restored site and found the expected resources in a replay using the uninstall receipt. The canonical semantic-version upgrade remains planned. See the [comparison and evidence](webflow/library-fallback-matrix-and-rollback-2026-12-29.md).
+
 
 #### R-116 · Document switching safely between self-contained Embed, pinned CDN and self-hosted delivery without rebuilding the component.
 **State:** built · **Evidence:** verified (local) · **Acceptance:** accepted (historical)
@@ -1430,6 +1432,8 @@ Follow-up: the isolated `Unlink Fallback Isolation` route also contains a native
 **Evidence boundary:** Historical recorded check only; not rerun during this docs retrofit.
 
 **29 December 2026 — linked version 24 fallback:** Verified adjacent native Details with the original CSS on each linked edition in New Smashburger Test Preview at 667 px. Both closed panels were hidden at opacity 0, opened from their summaries, and became hidden again after native close. The Embed also passed at 393 px. The CDN 393 px check was interrupted by a browser approval limit. See the [exact style and keyboard checks](webflow/new-smashburger-version24-css-only-2026-12-29.md).
+
+**29 December 2026 — local fallback matrix:** All 56 browser cases passed across both Library editions and the shared and pending deliveries. All 32 collapsed menus opened and closed from the keyboard. All widths fit, including the locally reconstructed CDN case at 393 px. The linked CDN case at that width and the pending consumer trial remain open. See the [matrix and its source limits](webflow/library-fallback-matrix-and-rollback-2026-12-29.md).
 
 
 #### R-151 · Add a native-like `--mwp-nav-z-index` custom property with a documented default and confirm it can be overridden by destination projects. v0.2.3 ships the root token with a `100` default; the source candidate moves `100` into the `z-index` fallback. A published SB Test Four fixture inherited `240` from its destination wrapper and put the backdrop above ordinary sticky content at z-index `10`.

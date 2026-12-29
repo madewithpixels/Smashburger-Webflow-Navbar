@@ -91,19 +91,71 @@ function differences(baseline, current) {
   return changes;
 }
 
-const [baselinePath, readbackPath, ...extra] = process.argv.slice(2);
+function recordsFor(inventory, field) {
+  const value = inventory[field];
+  const styles = field === 'styles' && !Array.isArray(value);
+  const declarations = styles ? Object.entries(value.responsive ?? {}).map(([breakpoint, rows]) => {
+    const byId = new Map(rows.map(row => [row.id, row.properties]));
+    assert.equal(byId.size, rows.length, `Duplicate responsive style ID at ${breakpoint}`);
+    return [breakpoint, byId];
+  }) : [];
+  const rows = styles ? value.definitions : value;
+  assert(Array.isArray(rows), `Invalid inventory for ${field}`);
+  const records = new Map();
+  for (const row of rows) {
+    const identity = field === 'variables' ? row.collection : row;
+    assert(typeof identity?.id === 'string' && identity.id && !records.has(identity.id),
+      `Missing or duplicate resource ID in ${field}`);
+    const detail = { id: identity.id };
+    const name = identity.name ?? identity.displayName;
+    if (typeof name === 'string') detail.name = name;
+    if (typeof identity.selector === 'string') detail.selector = identity.selector;
+    const payload = styles ? { row, declarations: Object.fromEntries(declarations.map(([bp, byId]) =>
+      [bp, byId.get(identity.id)])) } : row;
+    records.set(identity.id, { detail, hash: digest(payload) });
+  }
+  return records;
+}
+
+function explain(before, after) {
+  const changes = differences(fingerprint(before), fingerprint(after));
+  const resources = {};
+  for (const field of inventoryFields.filter(name => name !== 'siteCode')) {
+    const original = recordsFor(before.inventory, field);
+    const current = recordsFor(after.inventory, field);
+    const added = [], removed = [], changed = [];
+    for (const id of [...new Set([...original.keys(), ...current.keys()])].sort()) {
+      const a = original.get(id), b = current.get(id);
+      if (!a) added.push(b.detail);
+      else if (!b) removed.push(a.detail);
+      else if (a.hash !== b.hash) changed.push(b.detail);
+    }
+    if (added.length || removed.length || changed.length) resources[field] = { added, removed, changed };
+  }
+  return { siteId: before.site.id, changes, resources };
+}
+
+const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
+const [mode, firstPath, secondPath, ...extra] = process.argv.slice(2);
 try {
-  assert(baselinePath && readbackPath && extra.length === 0,
-    'Usage: node scripts/check-webflow-rollback.mjs --capture READBACK | BASELINE READBACK');
-  const captured = fingerprint(JSON.parse(await readFile(readbackPath, 'utf8')));
-  if (baselinePath === '--capture') console.log(JSON.stringify(canonical(captured), null, 2));
-  else {
-    const baseline = JSON.parse(await readFile(baselinePath, 'utf8'));
-    const changes = differences(baseline, captured);
-    if (changes.length) {
-      console.error(`Saved Webflow state differs in ${changes.length} place(s):\n${changes.join('\n')}`);
-      process.exitCode = 1;
-    } else console.log(`Saved rollback state matches all ${Object.keys(captured.pages).length} pages and the site inventory.`);
+  const explaining = mode === '--explain';
+  assert(mode && firstPath && Boolean(secondPath) === explaining && extra.length === 0,
+    'Usage: node scripts/check-webflow-rollback.mjs --capture READBACK | --explain BEFORE_READBACK AFTER_READBACK | BASELINE READBACK');
+  if (explaining) {
+    const [before, after] = await Promise.all([readJson(firstPath), readJson(secondPath)]);
+    const report = explain(before, after);
+    console.log(JSON.stringify(report, null, 2));
+    if (report.changes.length) process.exitCode = 1;
+  } else {
+    const captured = fingerprint(await readJson(firstPath));
+    if (mode === '--capture') console.log(JSON.stringify(canonical(captured), null, 2));
+    else {
+      const changes = differences(await readJson(mode), captured);
+      if (changes.length) {
+        console.error(`Saved Webflow state differs in ${changes.length} place(s):\n${changes.join('\n')}`);
+        process.exitCode = 1;
+      } else console.log(`Saved rollback state matches all ${Object.keys(captured.pages).length} pages and the site inventory.`);
+    }
   }
 } catch (error) {
   console.error(error.message);

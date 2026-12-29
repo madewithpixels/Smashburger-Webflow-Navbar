@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -75,4 +75,84 @@ test('rollback comparison detects residual site state and page-level drift', t =
 
   save(capture);
   assert.equal(run(baselinePath, readback).status, 0, 'Removing the simulated changes restores the baseline');
+});
+
+test('rollback report attributes recorded uninstall residue to resource IDs', t => {
+  const receipt = JSON.parse(readFileSync(new URL(
+    '../webflow/evidence/new-smashburger-version24-rollback-2026-12-29.json', import.meta.url
+  )));
+  const { components, styles, assets, variableCollections } = receipt.uninstallResidue;
+  const dir = mkdtempSync(join(tmpdir(), 'smash-rollback-explain-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const beforePath = join(dir, 'before.json');
+  const afterPath = join(dir, 'after.json');
+  const compare = (before, after) => {
+    writeFileSync(beforePath, JSON.stringify(before));
+    writeFileSync(afterPath, JSON.stringify(after));
+    return spawnSync(process.execPath, [script, '--explain', beforePath, afterPath], { encoding: 'utf8' });
+  };
+  const protectedStyle = { id: 'protected-style', name: styles[0].name, selector: styles[0].selector };
+  const removedAsset = { id: 'original-asset', name: 'Original icon' };
+  const before = {
+    site: { id: receipt.siteId, lastPublished: null },
+    inventory: {
+      libraries: [], tagStyles: [], components: [], assets: [removedAsset],
+      styles: {
+        definitions: [protectedStyle],
+        responsive: { medium: [{ id: protectedStyle.id, properties: { display: 'grid' } }] }
+      },
+      variables: [{ collection: { id: 'original-variables' }, values: ['original'] }],
+      interactions: [], siteCode: {}
+    },
+    pages: [{
+      metadata: { id: 'trial', siteId: receipt.siteId, title: 'Trial', draft: true },
+      tree: { id: { component: 'trial', element: 'body' }, type: 'Body' },
+      settings: [{ id: 'body', values: [] }], code: {}
+    }]
+  };
+  const after = structuredClone(before);
+  after.inventory.components.push(...components);
+  after.inventory.styles.definitions.push(...styles);
+  after.inventory.styles.responsive.medium[0].properties.display = 'flex';
+  after.inventory.assets = assets;
+  after.inventory.variables[0].values.push('new-value-in-original-collection');
+  after.inventory.variables.push(...variableCollections.map(collection => ({ collection, values: [] })));
+  after.site.lastPublished = 'unexpected-publication';
+  after.inventory.siteCode = { body: 'private code that should not appear in the report' };
+  const compared = compare(before, after);
+  assert.equal(compared.status, 1, compared.stderr);
+  assert.equal(compared.stderr, '');
+  const report = JSON.parse(compared.stdout);
+  assert.equal(report.siteId, receipt.siteId);
+  assert.deepEqual(report.changes, [
+    'Site publication timestamp', 'Site components', 'Site styles', 'Site assets', 'Site variables', 'Site siteCode'
+  ]);
+  assert.doesNotMatch(compared.stdout, /private code/);
+  const ids = entries => entries.map(entry => entry.id).sort();
+  for (const [field, expected] of Object.entries({ components, styles, assets, variables: variableCollections })) {
+    assert.deepEqual(ids(report.resources[field].added), ids(expected));
+  }
+  assert.deepEqual(report.resources.styles.changed, [protectedStyle]);
+  assert.deepEqual(report.resources.assets.removed, [removedAsset]);
+  assert.deepEqual(report.resources.variables.changed, [{ id: 'original-variables' }]);
+
+  const exact = compare(before, before);
+  assert.equal(exact.status, 0, exact.stderr);
+  assert.deepEqual(JSON.parse(exact.stdout), { siteId: receipt.siteId, changes: [], resources: {} });
+
+  const wrongSite = structuredClone(before);
+  wrongSite.site.id = wrongSite.pages[0].metadata.siteId = 'other-site';
+  assert.match(compare(before, wrongSite).stderr, /different Webflow site/);
+  const incomplete = structuredClone(before);
+  incomplete.pages[0].settings = [];
+  assert.match(compare(before, incomplete).stderr, /settings readback is incomplete/);
+  const duplicate = structuredClone(before);
+  duplicate.inventory.styles.definitions.push({ ...protectedStyle });
+  const rejected = compare(before, duplicate);
+  assert.equal(rejected.status, 1);
+  assert.equal(rejected.stdout, '');
+  assert.match(rejected.stderr, /duplicate resource ID in styles/);
+  const duplicateResponsive = structuredClone(before);
+  duplicateResponsive.inventory.styles.responsive.medium.push({ id: protectedStyle.id, properties: {} });
+  assert.match(compare(before, duplicateResponsive).stderr, /Duplicate responsive style ID at medium/);
 });
