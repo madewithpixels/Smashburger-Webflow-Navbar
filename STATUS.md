@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 29 December 2026 — v0.3.0 public release and CDN verification — Codex
+
+**Changed (R-125, R-269, R-272, R-273)** Promoted the tested native menu to v0.3.0 after Michael confirmed the physical iPad pass and authorised the public release. Published the annotated tag and release notes on canonical GitHub. The pending Webflow Library update remains unshared.
+
+**Outputs** The [v0.3.0 release record](webflow/v0.3.0-release-verification.md) links the release, exact CDN URLs, checksums and browser evidence. The [upgrade guide](webflow/upgrade-to-0.3.0.md) covers the paired class and delivery change.
+
+**Checked how** Both jsDelivr responses returned HTTP 200 and matched the tagged files and loader integrity values. WebKit loaded both CDN assets and passed open, link focus and Escape at 820 px. The local gate passed 709 checks with zero failures and 15 expected legacy TODOs. GitHub Actions passed for the tag and its matching main commit. Michael confirmed three centred bars, no triangle and working touch toggles with JavaScript on and off.
+
+**Still open** The pending Library update and its linked trial. The post-release semantic Webflow upgrade and rollback remain under R-115.
+
+**Needs Michael** Nothing for this release. Library sharing remains a separate decision.
+
+**Next useful action** Rehearse the released v0.3.0 upgrade and rollback on the named Webflow test site before wider installation.
+
+**Handoff** Use the exact v0.3.0 loader for the new `sb-nav` markup. Keep each older installation on its matching class and delivery set. v0.2.9 remains the recorded rollback delivery.
+
+**Reviewed at commit** `6641700` · exact tagged release commit verified against the CDN responses.
+
 ## 29 December 2026 — Exact candidate verified on disposable staging — Codex
 
 **Changed (R-125, R-269, R-272, R-273)** Published the exact self-contained candidate to the Disposable SB Webflow staging subdomain with Michael's approval. Added a separate candidate page and scoped its Tablet menu styles so the copied Mobile landscape class could not hide the test trigger.

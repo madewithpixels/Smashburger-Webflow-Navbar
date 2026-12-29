@@ -1199,6 +1199,8 @@ Keep the current Canvas-visible, self-contained Embed as the dependable default.
 **10 November 2026 — brief #450:** The published Home opened at the named Webflow subdomain and exposed three navigation containers, but the authorised Chrome controls did not provide a readable Console. No fresh Console reload, menu interaction, CSS viewport measurement, script/asset identity or error/request inventory was obtained. This does not establish whether a duplicate-script error occurs. See [brief 450 access record](webflow/evidence/brief-450-published-console-access-2026-11-10.md). The actual repeated-Embed test, current staging bytes and saved Designer Preview remain distinct checks.
 
 
+**29 December 2026 — v0.3.0 released:** Michael authorised promotion after the physical iPad touch check. The annotated tag points to `6641700`. Both public jsDelivr responses matched the tagged files and loader integrity values. WebKit loaded both assets and passed opening, link focus and Escape. The pending Library update remains unshared. See the [release and CDN evidence](webflow/v0.3.0-release-verification.md).
+
 #### R-126 · Update both MWP Component Library editions and the `Smashburger` clean-install instance through the Library workflow; verify properties, variants, assets, CDN loading, rollback and update linkage.
 **State:** in progress · **Evidence:** verified (live) · **Acceptance:** pending
 **Source:** [todo.md](todo.md), original line 174 (now 175); baseline `c808ca4`.
