@@ -84,6 +84,28 @@ test('missing pinned artifact reports the local Git path without a fallback', ()
   });
 });
 
+test('version 24 fallback controls retain the observed CSS with no script or external loader', () => {
+  const expected = {
+    embed: ['bed255b11379cd23f6689472fdc0967368c29ffcb3772d78f9fba7fc81cf22ef'],
+    cdn: ['e3d34820a8698790b5230bcd15073d0671fe5e49fd46f19c7314103ea3745818',
+      createHash('sha256').update(readPinnedArtifact('candidate/dist/navbar-light.min.css')).digest('hex')]
+  };
+
+  for (const [edition, hashes] of Object.entries(expected)) {
+    const html = execFileSync(process.execPath, ['scripts/build-library-css-fallback-trial.mjs', edition],
+      { cwd: root, encoding: 'utf8' });
+    const dom = new JSDOM(html);
+    try {
+      const document = dom.window.document;
+      assert.equal(document.querySelectorAll('script, link').length, 0);
+      const styles = [...document.querySelectorAll('style[data-sb-css-only-trial]')];
+      assert.deepEqual(styles.map(style => createHash('sha256').update(style.textContent).digest('hex')), hashes);
+    } finally {
+      dom.window.close();
+    }
+  }
+});
+
 test('Library build fails before writing outputs when pinned Git objects are unavailable', async () => {
   const emptyObjects = await mkdtemp(resolve(tmpdir(), 'smashburger-empty-objects-'));
   const paths = [loaderPath, 'candidate/webflow/library/navbar-light-embed.html',

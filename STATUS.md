@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 29 December 2026 — Linked version 24 CSS-only fallback — Codex
+
+**Changed (R-115, R-126, R-137, R-150, R-155, R-269, R-272)** Reinstalled the existing shared version 24 on New Smashburger Test. Tested each linked edition alone with exact CSS and SmashBurger enhancement off, then removed the trial install and restored the exact before state. Added a reproducible style-only Embed generator with a test for the archived CSS bytes.
+
+**Outputs** The [20-part linked fallback record](webflow/new-smashburger-version24-css-only-2026-12-29.md) records the live controls, keyboard and width checks, delivery hashes and rollback result.
+
+**Checked how** At 667 px both editions hid the closed panel, opened natively and returned it to its hidden state. Tab reached links only with the panel open. The Embed also passed pointer open and close with no overflow at 393 px. The CDN phone breakpoint was interrupted by Chrome's automatic approval usage limit. Designer access later returned for the cleanup. The final four-page and inventory fingerprint matched byte for byte, and the original Home menu passed its regular Preview check. The local gate recorded 707 passes, zero failures and 15 expected legacy TODOs.
+
+**Still open** The CDN phone-width CSS-only check and the equivalent consumer check for the pending Library revisions. Both version 24 settings inspectors stayed in the fallback Tab order. The pending update remains unshared and the release unpublished.
+
+**Needs Michael** Nothing for the completed 667 px checks and rollback. Sharing and publication remain paused.
+
+**Next useful action** Reuse the style-only setup when the matching Library version is available for an authorised consumer trial.
+
+**Handoff** The trial draft is empty, its head and footer are empty, and the site matches the prepared checkpoint. The offline generator uses the observed version 24 CSS. The current candidate's generated files remain as saved.
+
+**Reviewed at commit** `06f3018` · baseline before the second version 24 trial.
+
 ## 29 December 2026 — Version 24 Library install and exact rollback — Codex
 
 **Changed (R-115, R-121, R-126, R-137, R-150, R-155, R-268, R-269, R-272)** Installed the already-shared Library version 24 on New Smashburger Test, placed both linked candidates on the trial draft and tested their rendered behaviour. Rolled back to the exact four-page checkpoint. Added a regression for the detached resources that uninstall can leave behind.

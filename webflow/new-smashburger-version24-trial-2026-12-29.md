@@ -2,6 +2,8 @@
 
 29 December 2026 · Codex · R-115, R-121, R-126, R-137, R-150, R-155, R-268, R-269, R-272
 
+**Follow-up:** The [linked CSS-only repeat trial](new-smashburger-version24-css-only-2026-12-29.md) verified both styles at 667 px and restored the same checkpoint.
+
 Installed the already-shared MWP Component Library `24.0.0-rc.0` on New Smashburger Test, exercised both linked SmashBurger editions and restored the prepared site checkpoint exactly. Webflow's uninstall removed the Library and its active tag-style group. It also detached several imported resources into local copies. Removing those trial-created copies was necessary to complete the rollback.
 
 The [trial page](https://new-smashburger-test.design.webflow.com/?pageId=6b32f40b7f45d504526a65d8) is back to its empty draft Body. The pending two-component update remains unshared and the release unpublished. The source Library is still on version 24 with its original six installations. The source and target site publication timestamps match their before values.

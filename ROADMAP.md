@@ -22,7 +22,7 @@ item and its continuation notes retain any explicit required outcomes.
 
 **Michael now:** Nothing for the authorised local styling brief #164. Agent work comes first; do not re-raise historical access requests without a fresh failure. Local Chrome test permission is recorded, with no publishing.
 
-**Next:** New Smashburger Test passed the clean install and exact rollback of the already-shared Library version 24. The pending update lists the two SmashBurger candidate revisions and remains unshared. Its matching consumer, published and physical-device checks stay open. See the [version 24 trial](webflow/new-smashburger-version24-trial-2026-12-29.md), the [sharing review](webflow/library-sharing-review-2026-12-28.md) and the [linked source comparison](webflow/library-layout-binding-2026-12-28.md).
+**Next:** New Smashburger Test passed the already-shared Library version 24 clean install, both linked CSS-only checks at 667 px, and exact rollback. The two pending SmashBurger revisions remain unshared. Their matching consumer, published and physical-device checks stay open. See the [CSS-only repeat trial](webflow/new-smashburger-version24-css-only-2026-12-29.md), the [sharing review](webflow/library-sharing-review-2026-12-28.md) and the [linked source comparison](webflow/library-layout-binding-2026-12-28.md).
 
 ## Current route to launch — 16 October 2026
 
@@ -1210,6 +1210,8 @@ Keep the current Canvas-visible, self-contained Embed as the dependable default.
 
 **29 December 2026 — linked version 24 consumer:** Installed the already-shared version on New Smashburger Test, verified both editions' links, 60 properties, five variants, assets and Preview behaviour, then restored the exact baseline. Uninstall left detached resources, and removing the recorded trial copies completed rollback. The matching consumer test for the pending revision remains open. See the [thirty-part record](webflow/new-smashburger-version24-trial-2026-12-29.md).
 
+**29 December 2026 — linked fallback repeat:** Reinstalled version 24 and tested one linked edition at a time in Webflow Preview with its verified CSS and the runtime omitted. Both passed at 667 px. Removed the trial resources and matched the four-page and inventory checkpoint again. The pending revisions remain unshared. See the [20-part fallback record](webflow/new-smashburger-version24-css-only-2026-12-29.md).
+
 
 #### R-127 · Archive the old compatibility repository only after the new release and old pinned URLs have both been independently verified.
 **State:** planned · **Evidence:** none · **Acceptance:** pending
@@ -1426,6 +1428,8 @@ Follow-up: the isolated `Unlink Fallback Isolation` route also contains a native
 **Exit criteria:**
 **Evidence links:** [webflow/native-details-regression.md](webflow/native-details-regression.md)
 **Evidence boundary:** Historical recorded check only; not rerun during this docs retrofit.
+
+**29 December 2026 — linked version 24 fallback:** Verified adjacent native Details with the original CSS on each linked edition in New Smashburger Test Preview at 667 px. Both closed panels were hidden at opacity 0, opened from their summaries, and became hidden again after native close. The Embed also passed at 393 px. The CDN 393 px check was interrupted by a browser approval limit. See the [exact style and keyboard checks](webflow/new-smashburger-version24-css-only-2026-12-29.md).
 
 
 #### R-151 · Add a native-like `--mwp-nav-z-index` custom property with a documented default and confirm it can be overridden by destination projects. v0.2.3 ships the root token with a `100` default; the source candidate moves `100` into the `z-index` fallback. A published SB Test Four fixture inherited `240` from its destination wrapper and put the backdrop above ordinary sticky content at z-index `10`.
