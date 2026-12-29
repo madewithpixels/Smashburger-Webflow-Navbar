@@ -1009,7 +1009,7 @@ Keep the current Canvas-visible, self-contained Embed as the dependable default.
 
 
 #### R-115 · Test an explicit rollback and semantic-version upgrade on cloned Webflow sites after the first release from the renamed canonical repository.
-**State:** planned · **Evidence:** none · **Acceptance:** pending
+**State:** built · **Evidence:** verified (live) · **Acceptance:** pending
 **Source:** [todo.md](todo.md), original line 160 (now 161); baseline `c808ca4`.
 **Exit criteria:**
 **Local preparation — 16 October 2026, brief #69:** Added an [executable offline migration/rollback rehearsal](webflow/offline-migration-rollback-2026-10-16.md) using the archived legacy header, the explicit class table and paired v0.2.6/candidate deliveries. It checks authored content preservation, focused interaction and exact restoration of the saved parsed fixture. This is local preparation only; this item remains planned with cloned-Webflow semantic-version upgrade/rollback outstanding. Its State, Evidence and Acceptance fields are unchanged.
@@ -1024,6 +1024,8 @@ Keep the current Canvas-visible, self-contained Embed as the dependable default.
 
 **29 December 2026 — saved rollback comparison:** Added a read-only mode that reports added, removed and changed resource IDs. It matched the two saved raw captures of the restored site and found the expected resources in a replay using the uninstall receipt. The canonical semantic-version upgrade remains planned. See the [comparison and evidence](webflow/library-fallback-matrix-and-rollback-2026-12-29.md).
 
+
+**29 December 2026 — released CDN upgrade and rollback:** In New Smashburger Test Preview, upgraded the isolated native menu from tagged v0.2.9 to tagged v0.3.0. Both exact CDN assets loaded, the five layouts and CSS-only fallback passed, and restoring v0.2.9 reproduced the original menu and focus. Removed the temporary fixture and matched all four saved pages to their starting state. See the [trial and evidence limits](webflow/new-smashburger-v030-upgrade-rollback-2026-12-29.md).
 
 #### R-116 · Document switching safely between self-contained Embed, pinned CDN and self-hosted delivery without rebuilding the component.
 **State:** built · **Evidence:** verified (local) · **Acceptance:** accepted (historical)

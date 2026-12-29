@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 29 December 2026 — Released CDN upgrade and rollback on New Smashburger Test — Codex
+
+**Changed (R-115, R-121, R-125, R-150, R-269)** Rehearsed the v0.2.9 to v0.3.0 upgrade on the isolated New Smashburger Test draft using the exact released CDN files. Restored v0.2.9 and then cleared the temporary footer fixture.
+
+**Outputs** The [release trial record](webflow/new-smashburger-v030-upgrade-rollback-2026-12-29.md) identifies the draft, paired release files, saved footer hashes and results.
+
+**Checked how** Both pinned versions loaded CSS and JavaScript in Preview. All five v0.3.0 layouts passed keyboard and nested Escape checks at 667 px. The released CSS alone passed the native disclosure check. v0.2.9 rollback matched the original footer and reproduced the exact baseline geometry and focus. The restored site's four page trees, 106 settings, page metadata and code matched the starting capture. The original Home still opened and closed in Preview.
+
+**Still open** The pending Webflow Library update remains unshared. The trial used native HTML in the isolated draft footer and did not publish the site. The known generic Preview compiler log still appeared while both versions worked.
+
+**Needs Michael** Nothing for the completed test. Any Library sharing remains a separate decision.
+
+**Next useful action** Use the verified release pairing and restored baseline for a later authorised consumer trial.
+
+**Handoff** The test draft again contains only its original empty Body and no trial code. Its publication timestamp and the existing three comparison pages matched their starting state.
+
+**Reviewed at commit** `e3297aa` · public release and CDN verification baseline.
+
 ## 29 December 2026 — v0.3.0 public release and CDN verification — Codex
 
 **Changed (R-125, R-269, R-272, R-273)** Promoted the tested native menu to v0.3.0 after Michael confirmed the physical iPad pass and authorised the public release. Published the annotated tag and release notes on canonical GitHub. The pending Webflow Library update remains unshared.
