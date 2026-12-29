@@ -34,7 +34,7 @@ The name and canonical destination are settled. The original item wording and da
 **Release blocker added 24 October 2026:** Fix runtime CSS overriding Designer layout and appearance, and prove Canvas/Preview/published parity before promoting the combined candidate (R-269). This is separate from ambiguous class targeting (R-268).
 
 3. **Release the renamed version first.** Select/promote the verified bytes, generate exact loader/integrity values and verify the real CDN and fallback before release approval. v0.2.6 and old pins remain protected (R-120–R-127). Michael selected this as Lite's runtime prerequisite on 11 November 2026 (D-021).
-4. **Finish Lite after that release.** A private duplicate retained its edited link and style after reopening. The unpublished source now has four staged pages, verified navigation and the released `sb-nav` runtime. The Preview warnings, published console and public Clone path remain open (R-164, R-178–R-186). [Release preparation](webflow/smashburger-lite-release-preparation-2026-12-29.md).
+4. **Finish Lite after that release.** The Webflow subdomain and Made in Webflow listing are live. Chrome's published console was clear across all four pages. Webflow blocked the fresh public clone during project creation (R-164, R-178–R-186). [Public release and Support draft](webflow/smashburger-lite-public-release-2026-12-29.md).
 
 Designer Extension / Make local remains deferred until Lite works. Mega-menu and commercial/backend choices remain separate (D-014/D-015). Built work and passing simulated tests do not constitute Michael's acceptance or a released product.
 
@@ -1838,9 +1838,10 @@ Follow-up: the isolated `Unlink Fallback Isolation` route also contains a native
 
 
 #### R-185 · Verify the clone flow into a blank test project, including Canvas editability, all four core breakpoints, keyboard behavior, asset loading, zero overflow and a clean console.
-**State:** in progress · **Evidence:** verified (live) · **Acceptance:** pending
+**State:** blocked · **Evidence:** verified (live) · **Acceptance:** pending
 **Source:** [todo.md](todo.md), original line 258 (now 259); baseline `c808ca4`.
 **Exit criteria:**
+**Public Clone blocked — 29 December 2026:** Both published examples were checked at four widths, the full four-page navigation loop worked and Chrome logged zero warnings or errors. The public Clone button reached the new-project dialog. Webflow blocked creation after retry, Michael reproduced it manually, and no fresh project appeared. [Public release and Support draft](webflow/smashburger-lite-public-release-2026-12-29.md).
 **Release source recheck — 29 December 2026:** Both native examples passed four Preview widths, keyboard and pointer checks, and a stylesheet-only trial at both phone widths. The full native navigation loop reached all four pages, and the exact release loader was restored. The Preview compiler and class warnings still appear. [Source evidence and limits](webflow/smashburger-lite-release-preparation-2026-12-29.md).
 **URL repair and Preview trace — 29 December 2026:** Removed the copied link's redundant custom `href`. Designer's regular URL field then persisted in both reopened examples, and the repaired link rendered at 393 px with the released assets. The code-free Read Me isolated the compiler error to Webflow's Code Components path. The public Clone path and clean-console criterion remain open. [Repair and compiler record](webflow/smashburger-lite-url-and-preview-2026-12-29.md).
 **Private duplicate — 29 December 2026:** A newly provisioned Dashboard copy preserved two instances of the local Base. The edited label, native Read Me page link and wrapper colour persisted on reopening. Chrome Preview passed four widths, keyboard and overflow checks, pinned asset loading and phone-width stylesheet fallback. The console logged Webflow warnings and a compiler error. A typed URL did not persist and the public Clone path remains untested. [Clone evidence and limits](webflow/smashburger-lite-clone-trial-2026-12-29.md).
@@ -1858,6 +1859,7 @@ Follow-up: the isolated `Unlink Fallback Isolation` route also contains a native
 **Task:** 43612103 in your boss list
 **Source:** [todo.md](todo.md), original line 259 (now 260); baseline `c808ca4`.
 **Exit criteria:**
+**Live listing — 29 December 2026:** The public listing is live under `@madewithpixels` with cloning enabled. The source is published only to the Webflow subdomain. Project creation from the public Clone route is blocked under R-185. [Release evidence](webflow/smashburger-lite-public-release-2026-12-29.md).
 **Release preparation — 29 December 2026:** Four pages have staged metadata and tested links. The native Read Me links to the released files and explains the existing Library route. The [draft listing and release sequence](webflow/smashburger-lite-release-preparation-2026-12-29.md) identify the cover, creator profile, approved publication and actual public Clone checks still needed. App work remains separate under D-014.
 
 

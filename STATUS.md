@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 29 December 2026 — Lite is live and Webflow blocked the public clone — Codex
+
+**Changed (R-185, R-186)** Michael authorised publication. I published the original Lite source only to its Webflow subdomain and enabled cloning on its Made in Webflow listing under `@madewithpixels`.
+
+**Outputs** The [public release record and Support draft](webflow/smashburger-lite-public-release-2026-12-29.md) link all four live pages and the public listing.
+
+**Checked how** Followed the full live navigation loop and tested both menus at 992, 820, 667 and 393 px. Both loaded the released CSS and JavaScript with integrity metadata and passed keyboard and overflow checks. Chrome logged zero warnings or errors during the live run. The public Clone button reached the creation dialog, but Webflow blocked submission. Michael saw the same error on a manual attempt, and a fresh site list showed no new project.
+
+**Still open** Webflow has not identified the reason for the Clone block. The unrelated-site comparison and fresh-project Lite checks are pending. The private copy remains unpublished and the pending Library update remains unshared.
+
+**Needs Michael** The Support request is ready to paste into the Webflow Support portal. Include the outcome of the same-workspace comparison if available.
+
+**Next useful action** Retry from the existing public listing after Webflow clears the block, then verify the created project's component, assets, link and style edits.
+
+**Handoff** Keep the published source and the private trial separate. The same-workspace control would distinguish a wider cloning problem from one specific to the Lite listing. A comparison clone does not satisfy the Lite clone test.
+
+**Reviewed at commit** `f5d3485` · clean local baseline with the release preparation and listing draft.
+
 ## 29 December 2026 — Lite source prepared for a future release — Codex
 
 **Changed (R-178–R-186, R-272)** Cleaned redundant link and class attributes from the original Lite source. Added the release notes and safe URL guidance to the native Read Me, saved four sets of page metadata and staged all four pages for a future publish.
