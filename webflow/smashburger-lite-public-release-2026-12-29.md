@@ -50,6 +50,11 @@ Marketplace as operational when checked. The earlier private Dashboard copy
 remains unpublished and separate. The shared Library still reports
 `24.0.0-rc.0` with its 25 December timestamp.
 
+Michael also tried the unrelated public
+[Simple Style Guide](https://webflow.com/made-in-webflow/website/simple-style-guide)
+and reported that its clone failed. This shows the problem affects more than
+the Lite listing in his current session. The underlying cause is still unknown.
+
 ## Copy-ready Webflow Support request
 
 **Subject** — Public Clone request is blocked for SmashBurger Lite
@@ -60,11 +65,10 @@ remains unpublished and separate. The shared Library still reports
 >
 > Webflow returns “We couldn't create your site because the request was blocked. Refresh the page and try again, or contact support.” Refreshing and retrying produces the same problem, and the new project does not appear in the workspace. The failure occurred on 29 December 2026, shortly after the 22:15 GMT publish. The source project ID is `6af469beeaa0cfa01b750ace`.
 >
-> Can you identify what is blocking the public Clone request and tell me what needs to change so a fresh project can be created?
+> I also tried cloning the unrelated Simple Style Guide at https://webflow.com/made-in-webflow/website/simple-style-guide and it failed. Can you identify what is blocking these public Clone requests and tell me what needs to change so a fresh project can be created?
 
 Use the [Webflow Support portal](https://help.webflow.com/hc/en-us/p/contact).
-If a second, unrelated public clone is tried in the same workspace with the same
-access setting, add its listing URL and result to the ticket. The comparison
-is still pending. Repeat the actual public Lite Clone after the block is cleared,
-then reopen the fresh project's link and style edits using the
+As of this report, Michael plans to sign out and restart the browser. A result
+after restart has not yet been recorded. Repeat the actual public Lite Clone
+after the block clears, then reopen the fresh project's link and style edits using the
 [trial capture sheet](lite-clone-flow-capture-sheet.md).

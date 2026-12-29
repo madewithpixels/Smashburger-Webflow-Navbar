@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 29 December 2026 — The unrelated public clone also failed — Codex
+
+**Changed (R-185)** Added Michael's reported failure cloning Simple Style Guide to the [Webflow Support draft](webflow/smashburger-lite-public-release-2026-12-29.md#copy-ready-webflow-support-request).
+
+**Outputs** The draft now includes both public listing URLs and their outcomes. No ticket was submitted.
+
+**Checked how** Michael directly reported that the comparison clone failed. I left the browser to him while he signs out and restarts.
+
+**Still open** The outcome after restart and the successful public Lite clone. The cause of the block remains unknown.
+
+**Needs Michael** The restart is in his hands. The support draft is ready if the block persists.
+
+**Next useful action** Once creation works, test the Lite clone and verify the editable link and style changes in its fresh project.
+
+**Handoff** Lite and its listing are live. The comparison clone result is user-reported. The private Lite copy remains a separate test.
+
+**Reviewed at commit** `f2040c6` · public release and Clone blocker record.
+
 ## 29 December 2026 — Lite is live and Webflow blocked the public clone — Codex
 
 **Changed (R-185, R-186)** Michael authorised publication. I published the original Lite source only to its Webflow subdomain and enabled cloning on its Made in Webflow listing under `@madewithpixels`.
