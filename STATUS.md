@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 29 December 2026 — Lite copy URL fixed and Preview compiler traced — Codex
+
+**Changed (R-185, R-272)** Removed the copied link's old custom `href` and saved **Editing guide** through Designer in URL mode. Traced the generic Preview error into Webflow's Code Components loader.
+
+**Outputs** The [repair and compiler record](webflow/smashburger-lite-url-and-preview-2026-12-29.md) links to the copy and the native Read Me control.
+
+**Checked how** Webflow Data read back `/lite-read-me` in URL mode with no custom `href`. Both copied examples reopened with the saved URL. At 393 px the menu opened, showed the repaired link and returned focus on Escape. On the native Read Me, toggling custom code reproduced the error without any Embed or Lite assets. DevTools showed the handler raises it before importing generated JavaScript when the result contains neither code nor a diagnostic.
+
+**Still open** The upstream cause of the empty Code Components result and the public Clone flow remain unverified. The copy and source remain unpublished, and the pending Library update remains unshared.
+
+**Needs Michael** Nothing for the completed copy repair and investigation.
+
+**Next useful action** Carry the verified single-destination authoring pattern into the release draft when preparing it and repeat the console check on the authorised release surface.
+
+**Handoff** The private test copy keeps its plum style and corrected plain URL. The source and release loader were left intact.
+
+**Reviewed at commit** `8c15188` · the clean local baseline with the private clone trial.
+
 ## 29 December 2026 — SmashBurger Lite private clone trial — Codex
 
 **Changed (R-185)** Duplicated the unpublished Lite source into a new Webflow project. In the copy I renamed the Workbench link to **Editing guide**, chose the copied Read Me as its destination and changed the Styled example's background to plum.
