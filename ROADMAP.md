@@ -18,9 +18,9 @@ future products or superseded designs; see DECISIONS for supersession.
 Exit criteria are left blank where the source has no separate criteria; the verbatim
 item and its continuation notes retain any explicit required outcomes.
 
-## Immediate attention — 31 October 2026
+## Immediate attention — 30 December 2026
 
-**Michael now:** Nothing for the authorised local styling brief #164. Agent work comes first; do not re-raise historical access requests without a fresh failure. Local Chrome test permission is recorded, with no publishing.
+**Michael now:** No access step is needed for the next SmashBurger test. Acceptance remains Michael's decision. The six existing Library consumers have not been updated; any rollout to unrelated sites needs separate direction.
 
 **Next:** The two reviewed SmashBurger revisions are shared in MWP Component Library version 25, with auto-install off. New Smashburger Test passed a targeted linked Designer/Preview layout trial and structural rollback; no existing consumer was pushed or updated. Published linked-version, stylesheet-only linked-version, Preview warning and physical-device checks stay open. See the [version 25 linked trial](webflow/library-version25-linked-trial-2026-12-30.md) and the [earlier CSS-only repeat trial](webflow/new-smashburger-version24-css-only-2026-12-29.md).
 

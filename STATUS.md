@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 30 December 2026 — Roadmap immediate attention refreshed — Codex
+
+**Changed (R-126, R-269)** Replaced the roadmap's stale October access and no-publishing line with the current Library test boundary.
+
+**Outputs** Immediate attention now states that no access step is needed for the next SmashBurger test, Acceptance remains Michael's, and existing Library consumers have not been updated.
+
+**Checked how** Compared the roadmap opening with the current version 25 linked-trial record and STATUS handoff; ran `git diff --check`. This was a local documentation correction only.
+
+**Still open** Published linked-version, stylesheet-only, Preview warning and human checks remain open. No consumer update or Webflow change occurred in this correction.
+
+**Needs Michael** Nothing for the next authorised SmashBurger test. A later rollout to unrelated Library consumers needs separate direction.
+
+**Next useful action** Check version 25 on a dedicated published SmashBurger test page.
+
+**Handoff** Read the refreshed immediate-attention line with the linked-trial record; older dated roadmap notes remain historical evidence.
+
+**Reviewed at commit** `7a79400` · clean baseline before this correction.
+
 ## 30 December 2026 — Upgrade guide Library status corrected — Codex
 
 **Changed (R-126)** Corrected the v0.3.0 upgrade guide's opening, which still called the Library update pending after version 25 was shared.
