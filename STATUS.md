@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 30 December 2026 — Public Lite clone saved edits — Codex
+
+**Changed (R-164, R-185, R-186)** Michael's incognito public Clone created a separate Lite project. After a pre-edit backup, I removed the copied third link's redundant custom `href`, changed its native URL and label in Designer, and changed the Styled wrapper colour. The [public clone trial](webflow/smashburger-lite-public-clone-2026-12-30.md) records this alongside the historical blocked-request attempts.
+
+**Outputs** The clone remains unpublished with Home and three draft subpages, one local component, two instances and no installed Library. Its Menu now labels the third link **Editing guide**, points it to the copied Read Me, and the Styled wrapper uses a plum background. The public Lite source and listing are unchanged.
+
+**Checked how** Webflow site and component readback established the new project's identity and exact v0.3.0 loader. Designer reload kept the link label and wrapper colour; both component instances showed the edited link. Preview with custom code enabled rendered Desktop at 1,988 px and the collapsible Menu at 820, 667 and 393 px. The panel opened and closed by pointer at each narrow width; Return opened and Escape closed it at 393 px. The edited link reached Read Me, then the workbench and Home links worked. Chrome Preview captured Webflow compiler and class warnings.
+
+**Still open** R-185's clean Preview console, clone-specific measured overflow, full keyboard focus order and no-JavaScript fallback. The Designer Canvas showed a white wrapper despite the saved plum class colour that Preview rendered. R-164's deepest clone Navigator labels were confirmed by Webflow Data but not all expanded visually. The pending Library update remains unshared.
+
+**Needs Michael** No access step is needed for this clone. Michael alone decides acceptance of the public Lite route and any future Library sharing. A Webflow Support ticket was not sent; the earlier draft is now historical because the incognito Clone worked.
+
+**Next useful action** Investigate Canvas/Preview parity and the clone's compiler warnings, then finish the measured overflow, keyboard and fallback checks without publishing the clone.
+
+**Handoff** Use the [public clone trial](webflow/smashburger-lite-public-clone-2026-12-30.md) before further testing. The original b545 source is the published clonable; this new clone and the earlier private duplicate are separate. Its pre-edit backup is `6b3524bc2ae551d918aed7a8`. Keep the pending Library update unshared.
+
+**Reviewed at commit** `efdd764` · clean baseline before the public clone edit trial.
+
 ## 30 December 2026 — Public Clone still blocked; blank creation works — Codex
 
 **Changed (R-164, R-185, R-186)** Retried Lite and an unrelated public Clone from fresh Chrome tabs. Created an unpublished blank-site control through Webflow's ordinary new-site route and added the result to the [Support draft](webflow/smashburger-lite-public-release-2026-12-29.md#30-december-creation-controls). Updated the scope, decisions, Lite scope sheet and README to reflect the authorised live release and remaining clone gate. Checked the public source component's class labels in Designer.

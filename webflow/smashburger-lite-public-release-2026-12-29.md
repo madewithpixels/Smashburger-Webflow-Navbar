@@ -80,7 +80,18 @@ generic metadata audit flags missing JSON-LD schema on each demo page; no
 schema was added just to satisfy that recommendation. These are saved-data
 checks, separate from the earlier published browser checks.
 
-## Copy-ready Webflow Support request
+## 30 December public Clone succeeded
+
+Michael retried in an incognito window and reported successful creation of
+[Cloned b545 Smashburger Test](https://cloned-b545-smashburger-test.design.webflow.com/).
+Webflow's site list confirmed the new, unpublished project. The earlier blocked
+submissions remain historical evidence of the normal-session problem, but the
+public Clone route is now usable through that incognito session. The
+[public Clone trial](smashburger-lite-public-clone-2026-12-30.md) records its
+saved edits and Preview checks. The Support text below is retained as an
+incident draft; it was not sent and does not describe the current workaround.
+
+## Historical Webflow Support draft
 
 **Subject** — Public Clone request is blocked for SmashBurger Lite
 
@@ -92,7 +103,5 @@ checks, separate from the earlier published browser checks.
 >
 > I also tried cloning the unrelated Simple Style Guide at https://webflow.com/made-in-webflow/website/simple-style-guide and received the same error. Both public Clone failures reproduced in a fresh Chrome tab on 30 December. By contrast, the ordinary Blank site flow in the same workspace created a private, unpublished site named SmashBurger Lite Blank Creation Control (ID `6b350a9a2563982ef7150f2c`) at 13:43 GMT. The workspace now lists that site but neither attempted clone. Can you identify what blocks public Clone requests in this workspace and tell me what needs to change so a fresh clone can be created?
 
-Use the [Webflow Support portal](https://help.webflow.com/hc/en-us/p/contact).
-The 30 December fresh-tab result is recorded above. Repeat the actual public
-Lite Clone after the block clears, then reopen the fresh project's link and style edits using the
-[trial capture sheet](lite-clone-flow-capture-sheet.md).
+This draft was prepared before the successful incognito clone. No Support
+request was submitted.

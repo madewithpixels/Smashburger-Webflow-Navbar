@@ -10,10 +10,11 @@ The canonical public release is v0.3.0 and the four-page SmashBurger Lite
 source and Made in Webflow listing are live under Michael's publication approval
 (D-026; [release record](webflow/v0.3.0-release-verification.md);
 [Lite record](webflow/smashburger-lite-public-release-2026-12-29.md)). The pending
-MWP Component Library update remains unshared. The public Clone route is blocked
-even for an unrelated listing, while ordinary blank-site creation in the same
-workspace succeeds. This is an outstanding verification gate, not a change to
-Lite's agreed component boundary or to D-014's app deferral.
+MWP Component Library update remains unshared. The earlier normal-session Clone
+block affected an unrelated listing too, but Michael's incognito Clone of Lite
+succeeded on 30 December. Saved edits worked in that clone; Preview still logs
+Webflow compiler warnings. This is an outstanding verification gate, not a
+change to Lite's agreed component boundary or to D-014's app deferral.
 
 ## Current reading — 4 November 2026
 The stable distribution is v0.2.9 and the `0.3.0-rc.1` class-migration candidate remains unreleased. Michael directed that v0.2.9 be brought into `main` and installed on Voice Focus; the shared Library update remains separate. D-017's v0.2.6 baseline is superseded by D-020; the old v0.2.6 tag and its bytes remain immutable.
