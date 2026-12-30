@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 30 December 2026 — Clone Navigator and measured layout pass — Codex
+
+**Changed (R-164, R-185)** Completed the clone-side Navigator class check and extended the [public clone trial](webflow/smashburger-lite-public-clone-2026-12-30.md) with measured overflow, focus order and pinned loader evidence. R-164 is built with live Designer evidence; R-185 remains in progress.
+
+**Outputs** The cloned Base visibly exposes all expected `sb-nav-*` structural labels. Home and Styled keep the saved edits and exact v0.3.0 loader. The clone remains unpublished and the pending Library update unshared.
+
+**Checked how** Expanded Summary, icon and panel in the cloned Designer Navigator. In Preview, Home and Styled each measured `scrollWidth` equal to viewport width at 1,988, 820, 667 and 393 px, including open panels at narrow widths. At 820 px Return and Space opened Menu, Tab visited all three links in order with a visible focus outline, and Escape returned focus to Menu. The Preview DOM exposed the pinned CSS/JS URLs and expected integrity values; the root reported ready.
+
+**Still open** Clone-specific CSS-only no-script fallback, Canvas/Preview style parity and Webflow's Preview compiler/class warnings. A published clone-console check is unavailable while the trial project stays unpublished. R-185 acceptance remains pending.
+
+**Needs Michael** No access step. Michael decides acceptance and any future publication of the clone or sharing of the Library update.
+
+**Next useful action** Investigate the clone's Preview compiler warnings and style discrepancy, then run the remaining fallback check without changing the public source.
+
+**Handoff** Continue from the [public clone trial](webflow/smashburger-lite-public-clone-2026-12-30.md). The clone's pre-edit backup is `6b3524bc2ae551d918aed7a8`; it is separate from the published b545 source and the earlier private copy.
+
+**Reviewed at commit** `111aab6` · public clone saved-edit trial baseline.
+
 ## 30 December 2026 — Public Lite clone saved edits — Codex
 
 **Changed (R-164, R-185, R-186)** Michael's incognito public Clone created a separate Lite project. After a pre-edit backup, I removed the copied third link's redundant custom `href`, changed its native URL and label in Designer, and changed the Styled wrapper colour. The [public clone trial](webflow/smashburger-lite-public-clone-2026-12-30.md) records this alongside the historical blocked-request attempts.

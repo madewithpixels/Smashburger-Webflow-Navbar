@@ -22,6 +22,11 @@ the header, inner, brand, native Details/Summary, panel and three links with the
 `data-mwp-navbar=true`, `data-collapse=tablet`, `data-layout=dropdown`,
 `data-presets=false` and `data-backdrop=false`. The copied Embed exactly matched
 the 1,361-byte local v0.3.0 CDN loader, including both integrity values.
+I then expanded the cloned component's Navigator through Summary, icon and
+panel. It visibly showed `sb-nav`, `sb-nav-inner`, `sb-nav-brand`, `sb-nav-menu`,
+`sb-nav-summary`, `sb-nav-label`, `sb-nav-icon`, three `sb-nav-line` items,
+`sb-nav-panel`, three `sb-nav-link` items and `sb-nav-backdrop`, with the
+descriptive Code Embed label. This completes the clone-side class-label check.
 
 ## Saved edit trial
 
@@ -49,17 +54,26 @@ With custom code enabled, the clone showed expanded links at Desktop (1,988 px).
 At Tablet (820 px), Mobile landscape (667 px) and Mobile portrait (393 px), the
 three-bar Menu appeared and pointer activation opened and closed the panel. All
 three component links, including the edited third link, were visible in each
-open panel. At 393 px, Return opened
-the Menu, Escape closed it and focus remained on the trigger. Clicking **Editing
+open panel. At 820 px, Return and Space opened the Menu. Tab moved through
+Plain example, Styled example and Editing guide in order; a visible blue focus
+outline surrounded the focused link. Escape from the third link closed the
+panel and returned focus to the Menu trigger. At 393 px, Return opened the
+Menu and Escape closed it with focus on the trigger. Clicking **Editing
 guide** navigated to Read Me; its **Open the workbench** link reached the draft
 workbench, and the workbench's **Plain example** link returned Home. The three
-visible pages fitted the Preview canvas at those widths. This was a visual
-check, not a measured document-width audit. Space, full tab order, visible focus
-on every link, and a no-JavaScript CSS-only fallback were not checked in this
-clone. These have separate released-source/private-copy evidence, not a clone
-pass. No external images or fonts were required by the observed native pages;
-the exact CDN loader was saved, but request-level delivery in this unpublished
-clone was not separately captured.
+visible pages fitted the Preview canvas at those widths. I also measured
+`documentElement.scrollWidth`, `body.scrollWidth` and the Preview frame viewport:
+all three values matched at 1,988, 820, 667 and 393 px for Home and Styled,
+including the open panels at the three collapsed widths. No horizontal overflow
+was measured. A no-JavaScript CSS-only fallback was not checked in this clone;
+it has separate released-source/private-copy evidence, not a clone pass.
+
+The clone Preview DOM contained one stylesheet and one script URL pinned to
+`v0.3.0` on jsDelivr, with the expected `sha384` integrity attributes and
+`crossorigin=anonymous`. The menu root reported `data-mwp-ready=true`, and
+interactive behaviour was observed. This is evidence that the released loader
+ran in Preview; request-level response status was not separately captured. No
+Lite-specific image or font asset was observed on these pages.
 
 The Chrome console in Designer/Preview logged `CompilationError: Invalid source
 code` from Webflow's `/js/site/webflow.js`, `Invalid DOM property class` for
@@ -68,7 +82,8 @@ Menu behaviour still worked. These are **messages observed**, so the clean
 Preview-console criterion is not met. The published Lite source previously had
 a clean console; the clone remains unpublished and has no live console to test.
 The clone gate is therefore **in progress**, with Preview warnings, Canvas style
-parity, measured overflow and clone-specific fallback/focus checks still open.
+parity and a clone-specific no-script fallback still open. The unpublished clone
+cannot supply a published-console result without a separately authorised publish.
 
 Do not publish the clone or share the pending Component Library update as part
 of this trial. The original b545 source and Made in Webflow listing remain the
