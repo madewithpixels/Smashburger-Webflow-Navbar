@@ -88,3 +88,48 @@ cannot supply a published-console result without a separately authorised publish
 Do not publish the clone or share the pending Component Library update as part
 of this trial. The original b545 source and Made in Webflow listing remain the
 public route.
+
+## Published continuation · 30 December 2026
+
+Michael subsequently authorised publication of SmashBurger sites and allowed a
+Library share if needed. Before the next trial I made a fresh clone backup,
+`6b3530ad01c3f7c336d88296`. I temporarily replaced only the local component's
+Embed with the pinned v0.3.0 stylesheet link. Webflow Preview at 393 px and
+667 px on Home and Styled had no SmashBurger runtime script and no
+`data-mwp-ready` marker. Native Details opened and closed with the three links,
+including the edited `/lite-read-me` URL, and the document fitted the viewport.
+This establishes the **stylesheet-only enhancement fallback** in Preview; it
+does not assert that Webflow Preview itself ran with JavaScript disabled. I then
+restored the exact 1,361-byte released CSS/JavaScript Embed and read it back.
+
+The public clone had copied Styled, Workbench and Read Me as drafts with empty
+SEO settings. I made all three publishable and copied the four page titles and
+descriptions from the Lite source. A page-list readback showed four non-draft,
+publishable pages. I published the clone to its Webflow subdomain only. Webflow
+reported a site compilation at 21:48:09 UTC and no custom domains.
+
+Live Chrome opened [the clone Home](https://cloned-b545-smashburger-test.webflow.io/)
+and visited [Styled](https://cloned-b545-smashburger-test.webflow.io/lite-styled),
+[Read Me](https://cloned-b545-smashburger-test.webflow.io/lite-read-me) and
+[Workbench](https://cloned-b545-smashburger-test.webflow.io/lite-workbench).
+The Home menu's edited link navigated to Read Me. Home and Styled both reported
+`data-mwp-ready=true`; the pinned CSS and JavaScript elements had the expected
+v0.3.0 URLs, `sha384` integrity values, `crossorigin=anonymous` and
+`data-mwp-status=loaded`. The edited Styled background computed to
+`rgb(80, 50, 79)` on the header and open panel. At 393, 667 and 820 px the
+Home Menu opened, Escape closed it and `aria-expanded` tracked its state. At
+1,200 px the Menu trigger was hidden and the three links were available. At
+each tested width the document scroll width equalled the viewport width.
+Chrome captured no console warnings or errors on the four live pages and the
+responsive return visits.
+
+The clean **published** console criterion is met for this observed run. The
+Designer/Preview compiler and class warnings remain a separate Webflow issue,
+and Designer Canvas still rendered the Styled wrapper white in the earlier
+check even though Preview and the published page render its saved plum colour.
+The clone is a test copy; the original Lite source remains the public clonable
+listing. Michael has not accepted R-185. The Library update was not needed for
+Lite's local component, so it was left unshared. A fresh Webflow share review
+again returned exactly the two changed SmashBurger candidate components, no
+other changes or invalid items. Candidate Canvas/Preview parity and a linked
+consumer trial remain separate gates before sharing those editions.

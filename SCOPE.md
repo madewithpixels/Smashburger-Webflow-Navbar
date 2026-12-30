@@ -55,7 +55,7 @@ CDN distribution; todo §§1–10, 13.
 The accepted Lite boundary is a native local component with plain and styled
 examples, a workbench, a safe-editing guide and one pinned CDN loader. No Library
 install, app dependency, CMS or mega-menu. Source: Michael, Q-01, 14 October 2026;
-D-011; R-177–R-186. The four-page native source is live on its Webflow subdomain and its public listing has cloning enabled. Michael's incognito public Clone created a separate project where link and style edits survived reopening. Clone Preview still logs Webflow compiler warnings. Source: [Lite public release](webflow/smashburger-lite-public-release-2026-12-29.md) and [public clone trial](webflow/smashburger-lite-public-clone-2026-12-30.md).
+D-011; R-177–R-186. The four-page native source is live on its Webflow subdomain and its public listing has cloning enabled. Michael's incognito public Clone created a separate project where link and style edits survived reopening. That test clone is now live on its own Webflow subdomain and passed the observed live console, responsive and stylesheet-only fallback checks. Clone Preview still logs Webflow compiler warnings, and Canvas/Preview colour parity remains open. Source: [Lite public release](webflow/smashburger-lite-public-release-2026-12-29.md) and [public clone trial](webflow/smashburger-lite-public-clone-2026-12-30.md).
 
 The Designer Extension / Make local commitment is deferred until Lite works.
 Mega-menu stays separate from the basic navbar; premium pricing, licensing and
@@ -74,7 +74,7 @@ R-187–R-224. The manual settings snapshot stays a prototype, with a muted
   Michael later expressly authorised publication of the released v0.3.0 Lite
   source and its public listing before that test. The source is live and the
   incognito public Clone succeeded. Keep the clone-flow acceptance gate open for
-  its remaining Preview and fallback checks.
+  its remaining Preview warnings and Canvas/Preview parity check.
   Sources: [clonable draft §§Explicit exclusions, Build and acceptance gates](webflow/smashburger-lite-clonable-scope.md),
   Michael's publication instruction in this chat, and the [public clone trial](webflow/smashburger-lite-public-clone-2026-12-30.md).
 - SB Test Four/Five were explicitly excluded from the 8 October v0.2.6 rollout.

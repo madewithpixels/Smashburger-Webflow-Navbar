@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 30 December 2026 — Published Lite clone and fallback pass — Codex
+
+**Changed (R-185, R-186)** Backed up the public Lite clone, tested its stylesheet-only fallback on Home and Styled, restored the exact v0.3.0 loader, made all four pages publishable with source-matching metadata, and published the test clone to its Webflow subdomain. The [public clone trial](webflow/smashburger-lite-public-clone-2026-12-30.md#published-continuation--30-december-2026) records the measurements and limits.
+
+**Outputs** The separate [public clone test site](https://cloned-b545-smashburger-test.webflow.io/) is live with Home, Styled, Read Me and Workbench. The original Lite source and listing remain the public clonable route. The pending MWP Component Library update remains unshared.
+
+**Checked how** Webflow confirmed a fresh pre-test backup and a 21:48:09 UTC site compilation. Preview at 393 and 667 px showed native Menu operation with only the pinned stylesheet; the exact full Embed was read back after restoration. Webflow readback showed four non-draft, publishable pages. Chrome visited all four live pages and observed the edited link, plum Styled header, loaded v0.3.0 CSS/JS with integrity values, a ready menu, Escape closure at 393/667/820 px, no horizontal overflow at those widths or 1,200 px, and no console warnings or errors in the observed live run. A fresh Library share review listed only the two changed SmashBurger candidates and no invalid items.
+
+**Still open** Clone Designer/Preview logs Webflow compiler and class warnings, and Designer Canvas previously showed white where Preview and live render the saved plum style. The stylesheet-only Preview check is not a browser-wide JavaScript-disabled test. R-185 Acceptance remains pending. Candidate Library Canvas parity and a linked consumer trial remain separate release gates.
+
+**Needs Michael** No access step. Michael alone decides R-185 Acceptance. His permission to share the Library remains available if the pending candidate later needs it; this Lite clone did not.
+
+**Next useful action** Isolate the clone's Designer/Preview warnings and Canvas colour discrepancy, then perform a linked candidate consumer comparison before considering a Library share.
+
+**Handoff** Continue from the [public clone trial](webflow/smashburger-lite-public-clone-2026-12-30.md) and the [Library sharing review](webflow/library-sharing-review-2026-12-28.md). The fresh clone backup is `6b3530ad01c3f7c336d88296`; use the separate test clone for further checks. No unrelated site was changed.
+
+**Reviewed at commit** `89955bd` · clean baseline before this published clone continuation.
+
 ## 30 December 2026 — Clone Navigator and measured layout pass — Codex
 
 **Changed (R-164, R-185)** Completed the clone-side Navigator class check and extended the [public clone trial](webflow/smashburger-lite-public-clone-2026-12-30.md) with measured overflow, focus order and pinned loader evidence. R-164 is built with live Designer evidence; R-185 remains in progress.
