@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 30 December 2026 — Lite editing guide points to the public site — Codex
+
+**Changed (R-185)** Replaced the safe-editing guide's unpublished-draft introduction with the public Read Me and release record.
+
+**Outputs** The guide's functional editing instructions are unchanged; its opening now identifies the released Lite site.
+
+**Checked how** Matched the Read Me URL to the public release record, verified the release record exists and ran `git diff --check`. This was a local document correction; the live site was not rechecked.
+
+**Still open** Clone Designer/Preview warnings and Canvas colour parity remain separate checks. This edit does not change R-185 Acceptance.
+
+**Needs Michael** Nothing for this correction.
+
+**Next useful action** Continue the clone rendering investigation using the public release and clone records.
+
+**Handoff** Use the public release record for the current Lite source; the older native-draft record remains historical.
+
+**Reviewed at commit** `cae5a71` · clean baseline before this correction.
+
 ## 30 December 2026 — README Library status corrected — Codex
 
 **Changed (R-126)** Corrected the README opening, which still said no Library update had been shared.

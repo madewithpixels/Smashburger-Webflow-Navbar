@@ -1,6 +1,6 @@
 # SmashBurger Lite: safe editing
 
-Read Me guidance for the [unpublished Lite draft](smashburger-lite-native-draft-2026-12-29.md).
+Editing guidance for the [published Lite Read Me](https://b545-smashburger-test.webflow.io/lite-read-me); the [public release record](smashburger-lite-public-release-2026-12-29.md) identifies the source site and checked routes.
 Lite uses one native Base and the released v0.3.0 files. Its authored classes
 follow the `sb-nav` and `sb-nav-{role}` mapping Michael accepted under D-012 on
 15 October 2026. Existing projects on v0.2.6 retain their own classes and loader.
