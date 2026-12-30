@@ -1,6 +1,6 @@
 # Replacing an existing Webflow Navbar with SmashBurger
 
-**Version boundary — reviewed 16 October 2026:** The installation and adaptation steps below apply to the released **v0.2.6 legacy Library component**, not the unreleased class migration. Project-specific navigation content, destinations and visual design remain outside this guide.
+**Current position — 30 December 2026:** v0.3.0 and SmashBurger Lite are public. The two migrated Library editions are shared in version 25 with auto-install off, but existing consumers have not been updated. For that route, use the [v0.3.0 upgrade guide](upgrade-to-0.3.0.md) and [version 25 linked trial](library-version25-linked-trial-2026-12-30.md). The installation steps below remain specific to the **v0.2.6 legacy Library component**; the October candidate and rollout notes are historical. Project-specific navigation content, destinations and visual design remain outside this guide.
 
 | Contract | Applicable files and instructions |
 | --- | --- |

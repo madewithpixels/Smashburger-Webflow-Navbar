@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 30 December 2026 — Legacy migration guide boundary refreshed — Codex
+
+**Changed (R-126, R-185)** Added a current-version note to the legacy migration guide so its October candidate text is not read as the present Library or Lite status.
+
+**Outputs** The guide now points to the v0.3.0 upgrade guide and version 25 linked trial while keeping its v0.2.6 installation steps scoped to that legacy component.
+
+**Checked how** Compared the guide opening with the current release, Lite and linked Library records; verified both linked record paths exist and `git diff --check` passes. No Webflow or browser check was made.
+
+**Still open** The version 25 published linked check, stylesheet-only fallback and Preview warning investigation remain separate work. The legacy guide's older dated evidence is retained as history.
+
+**Needs Michael** Nothing for this documentation correction.
+
+**Next useful action** Use the version-specific records for the next published linked test rather than following the legacy installation steps.
+
+**Handoff** Start with the guide's current-position paragraph; the dated candidate material below it describes the October state.
+
+**Reviewed at commit** `f05398e` · clean baseline before this correction.
+
 ## 30 December 2026 — Shared Library version 25 and linked trial — Codex
 
 **Changed (R-126, R-155, R-269)** Shared the exact two-component MWP Component Library revision as version 25, then installed it only on New Smashburger Test for a linked comparison. Reset and removed the trial instances, uninstalled the Library, and cleared its detached trial resources. The [ten-part trial record](webflow/library-version25-linked-trial-2026-12-30.md) gives the scope and limits.
