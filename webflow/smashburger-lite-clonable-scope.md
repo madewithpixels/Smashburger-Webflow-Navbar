@@ -1,7 +1,11 @@
 # SmashBurger Lite clonable scope
 
-Status: scope draft, prepared 2026-10-14. No Webflow project has been created
-or published for this clonable.
+Status: scope agreed 2026-10-14. The local component and four-page source were
+later built and published on the Webflow subdomain with Michael's explicit
+approval. The Made in Webflow listing is public, but Webflow blocks new project
+creation from its Clone button. The original gates below are preserved as the
+build plan; see the [release and Clone evidence](smashburger-lite-public-release-2026-12-29.md)
+for the 30 December 2026 position.
 
 ## Purpose
 
@@ -63,6 +67,9 @@ guide.
   runtime and clone-flow acceptance are complete.
 
 ## Build and acceptance gates
+
+Michael authorised publication before gate 4 could pass. This changes the
+publication sequence, not the outstanding clone-flow check or his Acceptance.
 
 1. Complete the planned versioned `mwp-*` to `sb-*` class migration and verify
    generated distribution output before using `sb-*` in the Webflow project.

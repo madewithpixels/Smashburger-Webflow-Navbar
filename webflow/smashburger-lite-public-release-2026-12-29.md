@@ -55,6 +55,31 @@ Michael also tried the unrelated public
 and reported that its clone failed. This shows the problem affects more than
 the Lite listing in his current session. The underlying cause is still unknown.
 
+### 30 December creation controls
+
+I retried **Clone in Webflow** from the Lite listing in a fresh Chrome tab.
+It reached the same workspace and private-access naming dialog, but submitting
+**SmashBurger Lite Public Clone Test** returned the same blocked-request message.
+I then independently tried **Clone in Webflow** from Simple Style Guide in that
+workspace, naming the copy **Simple Style Guide Clone Control**. It returned the
+same message. Neither public Clone submission reached a new site.
+
+For comparison, I used Webflow's ordinary **Blank site** route in the same
+workspace, with **Only admins and people added can view**. It successfully created
+the unpublished [SmashBurger Lite Blank Creation Control](https://smashburger-lite-blank-creation-control.design.webflow.com/)
+(`6b350a9a2563982ef7150f2c`) at 13:43:54 GMT. Webflow's site list then held
+27 sites, including this control and no site by either clone-trial name. The
+control has one Home page, no custom domains and no publication. This distinguishes
+ordinary project creation from the failing public Clone route; it does not
+identify Webflow's underlying rejection reason or satisfy the Lite clone gate.
+
+Saved-site audits on the Lite source found zero invalid styles, zero missing
+asset alt text and zero findings in Webflow's four selected accessibility checks
+on each of the four pages. All four pages have titles and descriptions. The
+generic metadata audit flags missing JSON-LD schema on each demo page; no
+schema was added just to satisfy that recommendation. These are saved-data
+checks, separate from the earlier published browser checks.
+
 ## Copy-ready Webflow Support request
 
 **Subject** — Public Clone request is blocked for SmashBurger Lite
@@ -65,10 +90,9 @@ the Lite listing in his current session. The underlying cause is still unknown.
 >
 > Webflow returns “We couldn't create your site because the request was blocked. Refresh the page and try again, or contact support.” Refreshing and retrying produces the same problem, and the new project does not appear in the workspace. The failure occurred on 29 December 2026, shortly after the 22:15 GMT publish. The source project ID is `6af469beeaa0cfa01b750ace`.
 >
-> I also tried cloning the unrelated Simple Style Guide at https://webflow.com/made-in-webflow/website/simple-style-guide and it failed. Can you identify what is blocking these public Clone requests and tell me what needs to change so a fresh project can be created?
+> I also tried cloning the unrelated Simple Style Guide at https://webflow.com/made-in-webflow/website/simple-style-guide and received the same error. Both public Clone failures reproduced in a fresh Chrome tab on 30 December. By contrast, the ordinary Blank site flow in the same workspace created a private, unpublished site named SmashBurger Lite Blank Creation Control (ID `6b350a9a2563982ef7150f2c`) at 13:43 GMT. The workspace now lists that site but neither attempted clone. Can you identify what blocks public Clone requests in this workspace and tell me what needs to change so a fresh clone can be created?
 
 Use the [Webflow Support portal](https://help.webflow.com/hc/en-us/p/contact).
-As of this report, Michael plans to sign out and restart the browser. A result
-after restart has not yet been recorded. Repeat the actual public Lite Clone
-after the block clears, then reopen the fresh project's link and style edits using the
+The 30 December fresh-tab result is recorded above. Repeat the actual public
+Lite Clone after the block clears, then reopen the fresh project's link and style edits using the
 [trial capture sheet](lite-clone-flow-capture-sheet.md).

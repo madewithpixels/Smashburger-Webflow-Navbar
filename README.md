@@ -88,7 +88,7 @@ Released **v0.2.6 already supports enhanced wrapped-trigger opening**: the scrip
 
 Released v0.2.6 also supports optional Dropdown and Full-width backdrops with root `data-backdrop="true"` or `"True"` and a retained, visible native Backdrop. This option does not itself lock scrolling; scroll locking is configured separately. See [the version-specific backdrop instructions and evidence](webflow/migration-guide.md#backdrop-behavior).
 
-Existing fixed or sticky page content can also paint over an otherwise open panel. Give the SmashBurger root a deliberate stacking level above normal page content before changing overflow or containment. See [the Webflow migration guide](webflow/migration-guide.md) for the complete v0.2.6 checklist, Webflow-native element restrictions and accessibility checks. Use the existing [safe-editing guide](webflow/smashburger-lite-safe-editing.md) for native content and accessibility edits; its one-Base structure is specific to the future Lite draft, not the released five-variant Library component.
+Existing fixed or sticky page content can also paint over an otherwise open panel. Give the SmashBurger root a deliberate stacking level above normal page content before changing overflow or containment. See [the Webflow migration guide](webflow/migration-guide.md) for the complete v0.2.6 checklist, Webflow-native element restrictions and accessibility checks. Use the existing [safe-editing guide](webflow/smashburger-lite-safe-editing.md) for native content and accessibility edits; its one-Base structure is specific to the published Lite source, not the released five-variant Library component.
 
 ### MWP Component Library demo shell
 

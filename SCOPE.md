@@ -70,9 +70,12 @@ R-187–R-224. The manual settings snapshot stays a prototype, with a muted
   Sources: README introduction; todo §11, R-207.
 - Mega-menu complexity stays separate from the default instance. Source: todo §12;
   D-015 records Michael’s accepted separation; commercial choices are deferred.
-- No public clonable publication before versioned class migration, verified released
-  runtime, clone-flow checks and approval. Source:
-  [clonable draft §§Explicit exclusions, Build and acceptance gates](webflow/smashburger-lite-clonable-scope.md).
+- The original Lite plan placed public publication after the clone-flow check.
+  Michael later expressly authorised publication of the released v0.3.0 Lite
+  source and its public listing before that test. The source is live; Webflow's
+  public Clone route is still blocked. Keep the clone-flow acceptance gate open.
+  Sources: [clonable draft §§Explicit exclusions, Build and acceptance gates](webflow/smashburger-lite-clonable-scope.md),
+  Michael's publication instruction in this chat, and [public release and control](webflow/smashburger-lite-public-release-2026-12-29.md).
 - SB Test Four/Five were explicitly excluded from the 8 October v0.2.6 rollout.
   Verify fresh installs in current test projects. Keep R-160 as a historical
   defect and leave the SB Test Four page alone (Michael, Q-06, 14 October 2026; D-010).
