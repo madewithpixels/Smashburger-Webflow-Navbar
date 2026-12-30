@@ -2,11 +2,11 @@
 
 ## 30 December 2026 — Public Clone still blocked; blank creation works — Codex
 
-**Changed (R-185, R-186)** Retried Lite and an unrelated public Clone from fresh Chrome tabs. Created an unpublished blank-site control through Webflow's ordinary new-site route and added the result to the [Support draft](webflow/smashburger-lite-public-release-2026-12-29.md#30-december-creation-controls). Updated the scope, decisions, Lite scope sheet and README to reflect the authorised live release and remaining clone gate.
+**Changed (R-164, R-185, R-186)** Retried Lite and an unrelated public Clone from fresh Chrome tabs. Created an unpublished blank-site control through Webflow's ordinary new-site route and added the result to the [Support draft](webflow/smashburger-lite-public-release-2026-12-29.md#30-december-creation-controls). Updated the scope, decisions, Lite scope sheet and README to reflect the authorised live release and remaining clone gate. Checked the public source component's class labels in Designer.
 
 **Outputs** The draft now distinguishes the failed Clone route from successful blank-site creation. The blank control is a separate one-page project; neither attempted clone was created.
 
-**Checked how** Both Clone submissions showed Webflow's blocked-request message. Webflow's site list returned 27 sites including the new blank control, while neither clone-trial name appeared. Saved Lite source audits found no invalid styles, missing asset alt text or findings in the selected accessibility checks on any of its four pages. The Library still reports shared version 24 with its 25 December publication time; Lite and the blank control have no installed Library.
+**Checked how** Both Clone submissions showed Webflow's blocked-request message. Webflow's site list returned 27 sites including the new blank control, while neither clone-trial name appeared. The expanded Lite Base Navigator showed each expected `sb-nav-*` structural label directly. Saved Lite source audits found no invalid styles, missing asset alt text or findings in the selected accessibility checks on any of its four pages. The Library still reports shared version 24 with its 25 December publication time; Lite and the blank control have no installed Library.
 
 **Still open** The reason Webflow rejects public Clone requests and the actual fresh-project Lite editability trial. Generic schema suggestions for the demo pages are not treated as a release blocker. The pending Library update remains unshared.
 
@@ -16,7 +16,7 @@
 
 **Handoff** The unpublished blank control is evidence that ordinary creation works, not a substitute for a public Clone. Keep it separate from the published Lite source and private Dashboard copy. Read the 30 December section of the public release record first.
 
-**Reviewed at commit** `a1d0456` · clean local baseline with Michael's comparison result.
+**Reviewed at commit** `5e42496` · creation control, Support draft and current release handoff.
 
 ## 29 December 2026 — The unrelated public clone also failed — Codex
 

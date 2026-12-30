@@ -1635,10 +1635,11 @@ Follow-up: the isolated `Unlink Fallback Isolation` route also contains a native
 
   - Done (2026-10-14): Data MCP confirms the candidate's expected `styleNames` and no custom names on the root, inner wrapper, menu or panel. The expanded MWP candidate Navigator visually shows native class labels throughout; the clean Home Navigator shows linked components by name and unlinked copies by class. The unlinked root/inner use automatic class labels. Embed labels remain intentionally descriptive; linked internal selectors stay source-only. See `webflow/unlink-hardening-candidate.md`.
 
-#### R-164 · Verify the future public clonable exposes its expected `sb-*` classes directly in its Navigator. A public clonable does not exist yet; keep this separate from the completed unlink release gate.
-**State:** planned · **Evidence:** none · **Acceptance:** pending
+#### R-164 · Verify the public Lite source and a fresh public clone expose their expected `sb-*` classes directly in the Navigator. Keep this separate from the completed unlink release gate.
+**State:** in progress · **Evidence:** verified (live) · **Acceptance:** pending
 **Source:** [todo.md](todo.md), original line 232 (now 233); baseline `c808ca4`.
 **Exit criteria:**
+**Source Designer check — 30 December 2026:** The public source's Base component Navigator visibly labels its root `sb-nav`, inner, brand, menu, summary, label, icon, three lines, panel, three links and backdrop with their `sb-nav-*` classes. Code Embed retains its ordinary label. The component has two instances in the source. No structural custom display name masks the classes. The fresh public clone's Navigator remains unchecked because Webflow blocks project creation at the Clone button; see [Lite public Clone evidence](webflow/smashburger-lite-public-release-2026-12-29.md#30-december-creation-controls). This check is separate from the older Library unlink evidence.
 
 
 #### R-165 · Prototype moving the Canvas-visible Code Embed inside one compact `SmashBurger infrastructure` Details element, collapsed by default, and verify the CSS/JS output and a readable settings snapshot in Preview and published output. *(accepted by Michael in boss, 15 Oct 2026)*
