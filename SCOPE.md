@@ -57,6 +57,12 @@ examples, a workbench, a safe-editing guide and one pinned CDN loader. No Librar
 install, app dependency, CMS or mega-menu. Source: Michael, Q-01, 14 October 2026;
 D-011; R-177–R-186. The four-page native source is live on its Webflow subdomain and its public listing has cloning enabled. Michael's incognito public Clone created a separate project where link and style edits survived reopening. That test clone is now live on its own Webflow subdomain and passed the observed live console, responsive and stylesheet-only fallback checks. Clone Preview still logs Webflow compiler warnings, and Canvas/Preview colour parity remains open. Source: [Lite public release](webflow/smashburger-lite-public-release-2026-12-29.md) and [public clone trial](webflow/smashburger-lite-public-clone-2026-12-30.md).
 
+The two migrated Library candidates were shared as version 25 on 30 December
+after the exact two-component review. New Smashburger Test passed their linked
+Designer/Preview placement check and returned to its clean inventory. Existing
+consumer sites were not pushed or updated. Preview warnings and published
+linked-version checks remain open. Source: [version 25 linked trial](webflow/library-version25-linked-trial-2026-12-30.md).
+
 The Designer Extension / Make local commitment is deferred until Lite works.
 Mega-menu stays separate from the basic navbar; premium pricing, licensing and
 backend are deferred. Source: Michael, Q-04/Q-05, 14 October 2026; D-014/D-015;

@@ -9,8 +9,10 @@ remaining Proposed choices are recorded here without another boss question.
 The canonical public release is v0.3.0 and the four-page SmashBurger Lite
 source and Made in Webflow listing are live under Michael's publication approval
 (D-026; [release record](webflow/v0.3.0-release-verification.md);
-[Lite record](webflow/smashburger-lite-public-release-2026-12-29.md)). The pending
-MWP Component Library update remains unshared. The earlier normal-session Clone
+[Lite record](webflow/smashburger-lite-public-release-2026-12-29.md)). Michael
+also authorised a Library share if needed; the reviewed two-component revision
+is now shared as version 25. Auto-install is off and existing consumers remain
+on their earlier versions ([linked trial](webflow/library-version25-linked-trial-2026-12-30.md)). The earlier normal-session Clone
 block affected an unrelated listing too, but Michael's incognito Clone of Lite
 succeeded on 30 December. Saved edits worked in that clone. Its four-page test
 site is now published to its Webflow subdomain and passed observed live console,

@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 30 December 2026 — Shared Library version 25 and linked trial — Codex
+
+**Changed (R-126, R-155, R-269)** Shared the exact two-component MWP Component Library revision as version 25, then installed it only on New Smashburger Test for a linked comparison. Reset and removed the trial instances, uninstalled the Library, and cleared its detached trial resources. The [ten-part trial record](webflow/library-version25-linked-trial-2026-12-30.md) gives the scope and limits.
+
+**Outputs** Library version `25.0.0-rc.0` is available, with auto-install off. The six existing consumer sites retain their prior installed versions; no Library push occurred. New Smashburger Test is back to its original structural inventory: no installed Library, component definitions, copied assets or active tag-style group; 26 original styles, one empty Base variable collection, four pages and an empty trial Body.
+
+**Checked how** A fresh sharing review listed only the self-contained and CDN candidates as Changed, with no invalid items. Source and test-site backups completed before sharing/installing. Webflow confirmed the share, install and uninstall tasks. On linked instances at 667 px, Layout and alignment resolved onto the roots and Right, Left, Full-width, Overlay and aligned Dropdown placement matched Designer and Preview. At 393 px the linked Dropdown opened with 16 links, document width fitted, no image reported failure and the exact pinned CDN CSS/JS reported loaded. Preview logged Webflow compiler and Canvas warnings. Final Webflow reads showed the target inventory above and its site publication timestamp unchanged. `npm run check:release` passed locally.
+
+**Still open** A published linked-version comparison, version-25 linked stylesheet-only fallback, Preview warning isolation and human accessibility check. A separate read-only check at 393 px reconfirmed that the Lite test clone's Designer Canvas renders its Styled header white while Preview renders the saved plum. Version 25 has empty release notes and the catalogue retains older “Unshared” candidate descriptions. The target rollback is verified by structure and inventory, not a byte-for-byte site-backup comparison. R-126 Acceptance is pending; this new evidence does not change Michael's recorded R-269 acceptance.
+
+**Needs Michael** No access step. Michael decides Acceptance and whether to update any of the six existing Library consumers later; none were touched in this trial.
+
+**Next useful action** Check version 25 on a dedicated published SmashBurger test page without changing an existing consumer, then isolate the Webflow Preview warnings and repeat the linked fallback for this version.
+
+**Handoff** Read the [version 25 linked trial](webflow/library-version25-linked-trial-2026-12-30.md) before another Library operation. Backups: source `6b357de044cbd8cfd54d6cec`, test site `6b357ddfed818e09e2976bbd`. Automatic approval review rejected a whole-site restore as too broad; targeted cleanup completed instead. Keep auto-install off and do not push to unrelated Library consumers without Michael's specific direction.
+
+**Reviewed at commit** `4e5c3e3` · clean baseline before the version 25 sharing and linked trial.
+
 ## 30 December 2026 — Published Lite clone and fallback pass — Codex
 
 **Changed (R-185, R-186)** Backed up the public Lite clone, tested its stylesheet-only fallback on Home and Styled, restored the exact v0.3.0 loader, made all four pages publishable with source-matching metadata, and published the test clone to its Webflow subdomain. The [public clone trial](webflow/smashburger-lite-public-clone-2026-12-30.md#published-continuation--30-december-2026) records the measurements and limits.

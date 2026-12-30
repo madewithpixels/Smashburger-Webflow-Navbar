@@ -20,7 +20,7 @@ Run `npm run check:release` for the complete local release-candidate gate. It re
 
 For a step-by-step map from release-workflow failures to local checks, including the limits of each result, see [release workflow troubleshooting](webflow/release-workflow-troubleshooting-2026-11-10.md).
 
-The following installation instructions use the released v0.2.6 Library component and legacy `mwp-css-nav` / `mwp-css-nav_*` classes. The migrated Library update is pending sharing. The separate [SmashBurger Lite site](https://b545-smashburger-test.webflow.io/) uses the released v0.3.0 files. Its [public release record](webflow/smashburger-lite-public-release-2026-12-29.md) tracks the outstanding Webflow Clone issue. See the [version-specific migration guide](webflow/migration-guide.md) and [Library sharing review](webflow/library-sharing-review-2026-12-28.md). The installation links below record the historical v0.2.6 rollout.
+The following installation instructions use the released v0.2.6 Library component and legacy `mwp-css-nav` / `mwp-css-nav_*` classes. The two migrated Library candidates are now shared in version 25 for testing; existing consumer sites have not been updated. The separate [SmashBurger Lite site](https://b545-smashburger-test.webflow.io/) uses the released v0.3.0 files, and its [public Clone trial](webflow/smashburger-lite-public-clone-2026-12-30.md) has a live four-page test copy. See the [version-specific migration guide](webflow/migration-guide.md) and [version 25 linked trial](webflow/library-version25-linked-trial-2026-12-30.md). The installation links below record the historical v0.2.6 rollout.
 
 Published acceptance builds:
 
@@ -226,7 +226,7 @@ Sites with a Content Security Policy must allow `https://cdn.jsdelivr.net` in `s
 
 ### Switching delivery without rebuilding the navigation
 
-Choose the Embed that matches the installed menu classes and version. The public v0.3.0 release uses `sb-nav` classes. The pending Webflow Library update follows [its separate sharing and rollout process](webflow/library-sb-nav-candidates-2026-10-15.md#sharing-gate-and-next-action).
+Choose the Embed that matches the installed menu classes and version. The public v0.3.0 release uses `sb-nav` classes. Webflow Library version 25 shares the two candidate editions; [the linked trial](webflow/library-version25-linked-trial-2026-12-30.md) records their targeted install and rollback. Existing consumers still need their own deliberate update checks.
 
 The native Webflow structure and component properties are independent of the delivery choice. Change only the Canvas-visible delivery Embed; do not recreate the Brand, trigger, panel, links, wrappers, settings or backdrop.
 
