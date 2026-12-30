@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 30 December 2026 — Upgrade guide Library status corrected — Codex
+
+**Changed (R-126)** Corrected the v0.3.0 upgrade guide's opening, which still called the Library update pending after version 25 was shared.
+
+**Outputs** The guide now says that version 25 is shared with auto-install off, existing consumers are unchanged, and its linked test has a separate record from the direct-Embed upgrade.
+
+**Checked how** Compared the wording with the version 25 trial record, verified the guide link target exists and ran `git diff --check`. This was a local documentation correction; no Webflow state was changed or rechecked.
+
+**Still open** Published linked-version and stylesheet-only checks, Preview warning isolation and human accessibility remain open.
+
+**Needs Michael** Nothing for this correction.
+
+**Next useful action** Continue the version 25 published test before considering updates to existing Library consumers.
+
+**Handoff** Use the guide's current opening and the linked trial record together; the direct-Embed instructions do not establish a Library consumer rollout.
+
+**Reviewed at commit** `462dc51` · clean baseline before this correction.
+
 ## 30 December 2026 — Legacy migration guide boundary refreshed — Codex
 
 **Changed (R-126, R-185)** Added a current-version note to the legacy migration guide so its October candidate text is not read as the present Library or Lite status.

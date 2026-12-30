@@ -1,6 +1,6 @@
 # SmashBurger 0.3.0: release notes and upgrade guide
 
-Use the [v0.3.0 Embed](navbar-light-embed.html) or the [exact v0.3.0 CDN loader](navbar-light-cdn-loader.html) for the released native `sb-nav` menu. The [Disposable SB staging record](disposable-staging-release-candidate-2026-12-29.md) covers layout, keyboard and physical iPad verification. The pending Webflow Library update has a separate rollout.
+Use the [v0.3.0 Embed](navbar-light-embed.html) or the [exact v0.3.0 CDN loader](navbar-light-cdn-loader.html) for the released native `sb-nav` menu. The [Disposable SB staging record](disposable-staging-release-candidate-2026-12-29.md) covers layout, keyboard and physical iPad verification. The two updated Webflow Library editions are shared in version 25 with auto-install off; existing consumers have not been updated. Their [linked test and rollback](library-version25-linked-trial-2026-12-30.md) are separate from this direct-Embed upgrade.
 
 ## Release notes
 
