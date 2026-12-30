@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 30 December 2026 — README Library status corrected — Codex
+
+**Changed (R-126)** Corrected the README opening, which still said no Library update had been shared.
+
+**Outputs** The introduction now describes the shared version 25 test editions, auto-install off and unchanged existing consumers, with links to the linked trial and earlier candidate evidence.
+
+**Checked how** Compared the README opening with the version 25 linked-trial record, checked both linked files exist and ran `git diff --check`. This was a local documentation correction only.
+
+**Still open** Published linked-version and stylesheet-only checks, Preview warning isolation and human accessibility remain open. No Webflow state was changed or rechecked.
+
+**Needs Michael** Nothing for this correction.
+
+**Next useful action** Use the version 25 linked record before a published test or any further Library operation.
+
+**Handoff** The README opening now gives current sharing status; its candidate file notes and dated evidence remain relevant to the test editions.
+
+**Reviewed at commit** `2563cdc` · clean baseline before this correction.
+
 ## 30 December 2026 — October launch plan labelled as history — Codex
 
 **Changed (R-126, R-185)** Marked the roadmap's 16 October launch sequence as a dated plan rather than the current route.
