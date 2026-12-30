@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 30 December 2026 — October launch plan labelled as history — Codex
+
+**Changed (R-126, R-185)** Marked the roadmap's 16 October launch sequence as a dated plan rather than the current route.
+
+**Outputs** Readers are directed to the current Immediate attention section; the October steps and their later continuation notes remain intact.
+
+**Checked how** Compared the roadmap's October heading and future-tense steps with the recorded v0.3.0 release, Lite publication and version 25 linked trial; ran `git diff --check`. No Webflow check or change was made.
+
+**Still open** Published linked-version, stylesheet-only and Preview warning checks remain current work. This edit does not change Acceptance.
+
+**Needs Michael** Nothing for this record correction.
+
+**Next useful action** Use Immediate attention for the next test and retain the dated plan as release history.
+
+**Handoff** Do not treat the October sequence below the historical heading as an unfinished current launch checklist.
+
+**Reviewed at commit** `1dc0901` · clean baseline before this correction.
+
 ## 30 December 2026 — Roadmap immediate attention refreshed — Codex
 
 **Changed (R-126, R-269)** Replaced the roadmap's stale October access and no-publishing line with the current Library test boundary.

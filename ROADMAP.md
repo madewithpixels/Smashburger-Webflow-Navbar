@@ -24,9 +24,9 @@ item and its continuation notes retain any explicit required outcomes.
 
 **Next:** The two reviewed SmashBurger revisions are shared in MWP Component Library version 25, with auto-install off. New Smashburger Test passed a targeted linked Designer/Preview layout trial and structural rollback; no existing consumer was pushed or updated. Published linked-version, stylesheet-only linked-version, Preview warning and physical-device checks stay open. See the [version 25 linked trial](webflow/library-version25-linked-trial-2026-12-30.md) and the [earlier CSS-only repeat trial](webflow/new-smashburger-version24-css-only-2026-12-29.md).
 
-## Current route to launch — 16 October 2026
+## Launch plan recorded 16 October 2026 (historical)
 
-The name and canonical destination are settled. The original item wording and dated evidence below remain as history; this summary gives the current order of work.
+This was the planned order on 16 October. The release and Lite publication happened later; use **Immediate attention** above for the current position. The original item wording and dated evidence below remain as history.
 
 1. **Local reconciliation complete.** Boss now explicitly routes to the canonical checkout. Settings evidence is committed as `e599c09`; the seven migration-guide, native-removal, closing-focus and Escape commits are reconciled with canonical repairs. The combined candidate passes 685/685 checks. Original histories and the old working tree are preserved (R-128, R-121, R-155). See [integration evidence](webflow/canonical-reconciliation-2026-10-16.md).
 2. **Check the combined candidate in browsers and Webflow.** Complete responsive, scrolling, keyboard/touch, animation, screen-reader and physical-display checks. After approval of the exact Library review, verify a clean linked consumer, its properties/assets, update and rollback (R-037, R-115, R-126, R-155, R-244). **Added 23 October: test agent styling after unlinking when local and imported Library classes have identical names (R-268).** Do not treat the earlier unlink cleanup acceptance as proof of safe agent style targeting.
