@@ -1,20 +1,11 @@
-<main class="sb-playground">
-  <header class="sb-playground-intro">
-    <p class="sb-playground-kicker">SmashBurger · Interactive demo</p>
-    <h1 class="sb-playground-title">Build your navigation</h1>
-    <p class="sb-playground-intro-copy">Every visitor-facing SmashBurger setting is here. Change a control and try the menu in the preview. Reset returns the example to its starting values.</p>
-  </header>
-  <section class="sb-playground-workbench" id="sb-layout-workbench" aria-labelledby="sb-workbench-title">
-    <div class="sb-playground-workbench-head"><div><p class="sb-playground-eyebrow">Your workbench</p><h2 class="sb-playground-heading" id="sb-workbench-title">All menu controls</h2><p class="sb-playground-workbench-copy">Use a keyboard or pointer. Press Escape to close the preview menu.</p></div><button class="sb-playground-button sb-playground-reset" type="button" data-sb-reset>Reset example</button></div>
-    <form class="sb-playground-form" action="#" data-sb-controls></form>
-    <div class="sb-playground-preview"><div class="sb-playground-preview-bar"><span class="sb-playground-preview-title">Live preview</span><span class="sb-playground-preview-note">Changes apply as you make them</span></div>
-      <header class="sb-nav sb-playground-nav" id="sb-workbench-preview" data-mwp-navbar="true" data-collapse="always" data-layout="dropdown" data-align="right" data-panel-width="24rem" data-presets="true" data-backdrop="true" data-close-on-link="true" data-close-on-outside="true" data-scroll-lock="auto">
+<div class="sb-page">
+      <header class="sb-nav sb-playground-nav" id="sb-demo-navigation" data-mwp-navbar="true" data-collapse="always" data-layout="dropdown" data-align="right" data-panel-width="24rem" data-presets="true" data-backdrop="true" data-close-on-link="true" data-close-on-outside="true" data-scroll-lock="auto">
         <div class="sb-nav-inner sb-playground-nav-inner" data-mwp-inner="true">
           <a class="sb-nav-brand sb-playground-brand" href="/demo" data-sb-brand>SmashBurger</a>
           <details class="sb-nav-menu sb-playground-menu" data-mwp-menu="true" data-mwp-motion="mwp-motion-dropdown" data-mwp-open-duration="280ms" data-mwp-close-duration="220ms" data-mwp-distance="1.5rem" data-mwp-easing="cubic-bezier(0.22, 1, 0.36, 1)" data-mwp-stagger="0ms" data-mwp-icon-duration="220ms">
             <summary class="sb-nav-summary sb-playground-trigger" data-mwp-trigger="true" aria-label="Open navigation menu"><span data-mwp-label="true">Menu</span><span class="sb-nav-icon sb-playground-icon" data-mwp-icon="true" aria-hidden="true"><span class="sb-nav-line sb-playground-line" data-mwp-line="true"></span><span class="sb-nav-line sb-playground-line" data-mwp-line="true"></span><span class="sb-nav-line sb-playground-line" data-mwp-line="true"></span></span></summary>
           </details>
-          <nav class="sb-nav-panel sb-playground-panel" data-mwp-panel="true" aria-label="Example navigation">
+          <nav class="sb-nav-panel sb-playground-panel" data-mwp-panel="true" aria-label="SmashBurger demo navigation">
             <div class="sb-playground-primary" data-mwp-primary="true" data-sb-primary>
               <div data-mwp-links="true" data-sb-links><a class="sb-nav-link sb-playground-link" href="/demo" data-mwp-item="true" data-sb-link="0">Home</a><a class="sb-nav-link sb-playground-link" href="/demo-dropdown" data-mwp-item="true" data-sb-link="1">Layouts</a><a class="sb-nav-link sb-playground-link" href="/demo-left-drawer" data-mwp-item="true" data-sb-link="2">Features</a><details class="sb-playground-submenu" data-mwp-submenu><summary class="sb-playground-submenu-trigger">More <span data-mwp-submenu-icon>⌄</span></summary><div class="sb-playground-submenu-list"><a class="sb-nav-link sb-playground-link" href="/demo-right-drawer" data-mwp-item="true" data-sb-link="3">About</a></div></details></div>
               <a class="sb-nav-link sb-playground-link sb-playground-cta" href="#contact" data-mwp-cta="true" data-mwp-item="true" data-sb-cta>Get in touch</a>
@@ -23,9 +14,17 @@
           </nav>
         </div><div class="sb-nav-backdrop sb-playground-backdrop" data-mwp-backdrop="true" aria-hidden="true"></div>
       </header>
-      <p class="sb-playground-status" role="status" aria-live="polite" data-sb-status>Ready. Open the menu to try it.</p>
-    </div>
-    <p class="sb-playground-footnote">Some settings affect the menu only while it is collapsed. Resize the browser preview to check breakpoint choices.</p>
+<main class="sb-playground">
+  <header class="sb-playground-intro">
+    <p class="sb-playground-kicker">SmashBurger · Interactive demo</p>
+    <h1 class="sb-playground-title">Build your navigation</h1>
+    <p class="sb-playground-intro-copy">Every visitor-facing SmashBurger setting is here. Change a control and try the actual navigation above. Reset returns it to its starting values.</p>
+  </header>
+  <section class="sb-playground-workbench" id="sb-layout-workbench" aria-labelledby="sb-workbench-title">
+    <div class="sb-playground-workbench-head"><div><p class="sb-playground-eyebrow">Your workbench</p><h2 class="sb-playground-heading" id="sb-workbench-title">All menu controls</h2><p class="sb-playground-workbench-copy">Use the controls below to change the real navigation above. Press Escape to close its menu.</p></div><button class="sb-playground-button sb-playground-reset" type="button" data-sb-reset>Reset example</button></div>
+    <form class="sb-playground-form" action="#" data-sb-controls></form>
+    <p class="sb-playground-status" role="status" aria-live="polite" data-sb-status>The navigation above updates as you change settings.</p>
+    <p class="sb-playground-footnote">Breakpoint settings change where the menu collapses. Resize your browser to see the difference.</p>
   </section>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/madewithpixels/Smashburger-Webflow-Navbar@v0.3.0/dist/navbar-light.min.css" integrity="sha384-kmhBd+srV6M/8/yc07z/1vx6xBZ28cHFRyosqtcPH3ngansKin2IBPGACk+r2j4P" crossorigin="anonymous" data-mwp-navbar-light-cdn="css" data-mwp-navbar-light-version="0.3.0">
   <script defer src="https://cdn.jsdelivr.net/gh/madewithpixels/Smashburger-Webflow-Navbar@v0.3.0/dist/navbar-light.js" integrity="sha384-WGin0sSXwMg3Lz3sHy5EYu94i/rpde5X8+ypJarjTnHRKK9QBaDPVKb87rUl8Omr" crossorigin="anonymous" data-mwp-navbar-light-cdn="javascript" data-mwp-navbar-light-version="0.3.0"></script>
@@ -64,7 +63,7 @@
         ['focusFirst','Focus first link when opened','boolean',false], ['closeOutside','Close after clicking outside','boolean',true], ['closeLink','Close after choosing a link','boolean',true], ['scrollLock','Lock page scroll','select',['auto','true','false'],'auto']
       ]]
     ];
-    const root = document.getElementById('sb-workbench-preview');
+    const root = document.getElementById('sb-demo-navigation');
     const form = document.querySelector('[data-sb-controls]');
     if (!root || !form) return;
     const menu=root.querySelector('[data-mwp-menu]'), status=document.querySelector('[data-sb-status]');
@@ -103,3 +102,4 @@
   })();
   </script>
 </main>
+</div>

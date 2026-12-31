@@ -13,9 +13,11 @@ Michael clarified that the candidate is the [b545-smashburger-test Marketplace
 listing](https://webflow.com/made-in-webflow/website/b545-smashburger-test) and
 the intended demo is the main [Smashburger Webflow site](https://smashburger-4b8f18.design.webflow.com/).
 He wants the workbench on that site and requires all visitor-facing controls.
-The `/layout-workbench` page is now saved as an unpublished draft there. The
-Resources listing remains off. The listing and site have not been published or
-reactivated in this work.
+Michael published `/layout-workbench` and noted that the menu belonged at the top
+as the demo site's actual navigation. I moved the menu before the workbench in the
+saved Webflow tree, removed its lower duplicate-preview box, and kept the controls
+connected to that same menu. This saved placement update has not been republished.
+The Resources listing remains off.
 
 ## Grouped work
 
@@ -24,7 +26,8 @@ reactivated in this work.
    layouts, collapse breakpoint, motion, sizing, trigger, navigation content,
    social and contact link destinations, visibility and icon image URLs, and
    behaviour settings. Review it in Designer Preview and refine it before any
-   publication. The page and listing remain unpublished/off.
+   publication. Michael published an earlier version; the latest top-navigation
+   placement is saved but awaits explicit authority to republish the page.
 2. **Run the candidate checks together.** Check the linked version 25 candidate
    on the published test route, then check its stylesheet-only fallback. Capture
    responsive and keyboard behavior, overflow, asset loading and console results.
@@ -44,6 +47,12 @@ reactivated in this work.
   visibility, destination and image URL fields. Webflow page code loads the pinned
   v0.3.0 runtime and controls only on the draft page. Designer Preview interaction
   and visual review remain to be checked.
+- After the original publish, the site last-published time was 12:35:57 UTC. The
+  top-navigation move updated saved page state at 12:39 UTC without changing that
+  publish time. Webflow readback confirms the navigation is now the first page
+  element and has DOM id `sb-demo-navigation`; the page script targets that id.
+  A Designer visual snapshot could not be captured, so the moved layout still
+  needs a visual check before publication.
 
 - The Lite clone trial records a four-page published test clone, observed clean
   live console results, responsive Menu/Escape checks and zero measured overflow:

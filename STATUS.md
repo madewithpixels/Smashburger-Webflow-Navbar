@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 31 December 2026 — Demo menu moved to the top — Codex
+
+**Changed (R-091, R-092, R-213)** Moved the workbench menu to the first position on the published Layout workbench page so it serves as the demo site's real navigation. Removed the lower duplicate preview box and kept all controls connected to the top menu.
+
+**Outputs** The saved page tree now puts `sb-demo-navigation` before the workbench content. The control instructions describe the top navigation. The Marketplace listing remains off.
+
+**Checked how** Webflow tree readback confirms the menu precedes the main workbench and the page script targets its new DOM id. The site last-published time stayed at 12:35:57 UTC, before this 12:39 UTC saved edit, so the public URL still has the earlier version. The Webflow element snapshot could not be captured; visual review is still open.
+
+**Still open** Check the saved arrangement in Designer Preview. Republish this page only after Michael explicitly authorises publication, then check the public page. The grouped version 25 candidate and stylesheet-only fallback checks remain later work.
+
+**Needs Michael** Explicitly authorise republishing the Layout workbench page to make the top-navigation arrangement live.
+
+**Next useful action** After authorisation, publish the Layout workbench page only and verify the menu is at the top and responds to its controls.
+
+**Handoff** Keep the Resources listing off. No other page or site was targeted. The local workbench source now reflects the top navigation.
+
+**Reviewed at commit** `db9e628` — checked current project notes and saved Webflow page state before this correction.
+
 ## 31 December 2026 — Full-controls layout workbench saved on Smashburger draft — Codex
 
 **Changed (R-091, R-092, R-126, R-213)** Built a workbench on the main Smashburger site after Michael clarified that this is the demo home and asked for all controls.
