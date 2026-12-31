@@ -18,11 +18,11 @@ future products or superseded designs; see DECISIONS for supersession.
 Exit criteria are left blank where the source has no separate criteria; the verbatim
 item and its continuation notes retain any explicit required outcomes.
 
-## Immediate attention — 30 December 2026
+## Immediate attention — 31 December 2026
 
-**Michael now:** No access step is needed for the next SmashBurger test. Acceptance remains Michael's decision. The six existing Library consumers have not been updated; any rollout to unrelated sites needs separate direction.
+**Michael now:** Michael reports that the candidate he had published in the Webflow Resources section for testing is now turned off. He wants a demo site ready before that listing goes live again; it may be turned back on temporarily if a test needs it. The candidate and demo-site identity are not specified in this roadmap yet (inferred — confirm before any Webflow changes). Acceptance remains Michael's decision. The six existing Library consumers have not been updated; any rollout to unrelated sites needs separate direction.
 
-**Next:** The two reviewed SmashBurger revisions are shared in MWP Component Library version 25, with auto-install off. New Smashburger Test passed a targeted linked Designer/Preview layout trial and structural rollback; no existing consumer was pushed or updated. Published linked-version, stylesheet-only linked-version, Preview warning and physical-device checks stay open. See the [version 25 linked trial](webflow/library-version25-linked-trial-2026-12-30.md) and the [earlier CSS-only repeat trial](webflow/new-smashburger-version24-css-only-2026-12-29.md).
+**Next grouped work:** Prepare the demo site and its review evidence first. Then, in one bounded version-25 trial, check the linked candidate on the published demo, its stylesheet-only fallback and the remaining Designer/Preview warnings and style parity. Keep the Resources listing off while preparing the demo; use a temporary listing only if the test actually needs it. The exact candidate and demo-site identities need to be confirmed before Webflow changes. See the [demo-readiness plan](webflow/resources-demo-readiness-2026-12-31.md). The two reviewed SmashBurger revisions are shared in MWP Component Library version 25, with auto-install off. New Smashburger Test passed a targeted linked Designer/Preview layout trial and structural rollback; no existing consumer was pushed or updated. Physical-device and human accessibility checks also stay open. See the [version 25 linked trial](webflow/library-version25-linked-trial-2026-12-30.md) and the [earlier CSS-only repeat trial](webflow/new-smashburger-version24-css-only-2026-12-29.md).
 
 ## Launch plan recorded 16 October 2026 (historical)
 

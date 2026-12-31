@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 31 December 2026 — Candidate Resources listing held off; demo-first plan — Codex
+
+**Changed (R-126, R-155, R-185, R-269)** Recorded Michael's update: the candidate he had published to the Webflow Resources section for testing has since been turned off. He wants the demo site ready before that listing goes live again, and said it may be turned back on temporarily if a test needs it. Refreshed the roadmap's immediate work into one demo-readiness and version-25 verification bundle.
+
+**Outputs** The next work is grouped in this order: identify and prepare the demo site; check the linked version 25 candidate on its published test route and the stylesheet-only fallback; investigate the shared Preview warnings and Lite Canvas/Preview colour difference; then leave physical-device and human accessibility checks for the same review pass. The Resources listing stays off while the demo is prepared. The current public Lite clone is published and has clean observed live checks, but the records do not establish that it is the demo site Michael means for the Resources candidate.
+
+**Checked how** Compared Michael's update in this chat with the 30 December version 25 linked trial and Lite public clone records. No Webflow or Chrome access was used and no site or listing was changed. The candidate and intended demo-site identities remain unspecified (inferred — confirm before any Webflow changes).
+
+**Still open** Demo readiness, the published linked version-25 check, its linked stylesheet-only fallback, Preview warning isolation, Canvas/Preview parity, and physical-device/human accessibility checks. Existing Library consumers remain unchanged and auto-install remains off.
+
+**Needs Michael** Nothing for local preparation. The Resources listing is off pending demo readiness; the exact candidate and demo site need to be identified before Webflow work.
+
+**Next useful action** Use the [demo-readiness plan](webflow/resources-demo-readiness-2026-12-31.md); before opening Webflow, confirm the exact candidate and demo site against the authorised brief.
+
+**Handoff** Keep the Webflow Resources candidate off while preparing the demo. If a temporary reactivation is needed for a test, scope it to that test and turn it off again. Do not treat the published Lite clone as the candidate demo without checking its contents and purpose.
+
+**Reviewed at commit** `d9fb68a` · clean baseline before this correction.
+
 ## 30 December 2026 — Lite editing guide points to the public site — Codex
 
 **Changed (R-185)** Replaced the safe-editing guide's unpublished-draft introduction with the public Read Me and release record.
