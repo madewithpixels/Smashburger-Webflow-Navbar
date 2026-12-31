@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 31 December 2026 — Repaired workbench script error — Codex
+
+**Changed (R-091, R-213)** Fixed the page script that stopped the beginner workbench from building its controls or setting the burger-line colour.
+
+**Outputs** Removed an apostrophe from a JavaScript help string that had not been escaped. The saved script now parses, and its five layout presets and site-variable controls are still present. No Webflow variable values were changed.
+
+**Checked how** Chrome on the published `/layout-workbench` reported `SyntaxError: Unexpected identifier 's'`; the page showed empty appearance and form areas, and the burger-line elements had no inline colour. Compiling the corrected local script succeeds. Webflow readback confirms the corrected code is saved. I did not republish, so the published page remains unverified after this repair.
+
+**Still open** Publish the repaired page to make the controls and visible default burger colour available at the shared URL, then try every preset and appearance control in Chrome.
+
+**Needs Michael** Explicit authorisation to publish the repaired Layout workbench page. The project house rules require this; a bug report alone does not authorise publication.
+
+**Next useful action** Michael authorises publishing `/layout-workbench` to the Smashburger `webflow.io` site. Then verify controls, presets and burger visibility at the public URL.
+
+**Handoff** The live browser check was read-only. The saved page script is repaired; the public URL was not changed by this run.
+
+**Reviewed at commit** `7658df3` — checked the published browser, corrected script source and Webflow page-code readback.
+
 ## 31 December 2026 — Presets corrected to layouts and features — Codex
 
 **Changed (R-091, R-213)** Corrected the beginner workbench after Michael clarified that its presets should demonstrate menu layouts and feature combinations, while “Make it yours” should use the Webflow site's saved variables.

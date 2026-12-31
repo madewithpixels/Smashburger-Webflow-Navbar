@@ -73,6 +73,17 @@ the page code and preset buttons. No browser preview or live behaviour was check
 The page is a published page, but this saved update is later than the site's last
 publish, so the changes described here are not known to be live. See [STATUS](../STATUS.md).
 
+## 31 December 2026 — Published page failure found and saved script repaired
+
+Michael reported that the public workbench showed white burger lines, presets
+that did nothing and no generated controls. Chrome showed a JavaScript
+`SyntaxError: Unexpected identifier 's'`. The saved code had an unescaped
+apostrophe in the help text for the type-size variable. That stopped the whole
+workbench script before it could create appearance controls, build the detailed
+settings or assign a burger-line colour. The text is corrected in the saved page
+code, and the corrected script compiles. No publication occurred, so the public
+URL has not been checked after the repair. See [STATUS](../STATUS.md).
+
 - The Lite clone trial records a four-page published test clone, observed clean
   live console results, responsive Menu/Escape checks and zero measured overflow:
   [public clone trial](smashburger-lite-public-clone-2026-12-30.md).
