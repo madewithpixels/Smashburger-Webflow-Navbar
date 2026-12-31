@@ -9,18 +9,22 @@ for testing is now turned off. He wants the demo site ready before the candidate
 goes live there again. He said the listing may be turned back on temporarily if a
 test needs it. Keep it off during demo preparation.
 
-The exact candidate and intended demo site are not identified in the current
-project records. The published **Cloned b545 Smashburger Test** is a real, tested
-Lite clone, but its existing checks do not establish that it is the Resources
-candidate's intended demo. Confirm both identities from the authorised work brief
-before making Webflow changes. No Webflow or browser work was done for this note.
+Michael clarified that the candidate is the [b545-smashburger-test Marketplace
+listing](https://webflow.com/made-in-webflow/website/b545-smashburger-test) and
+the intended demo is the main [Smashburger Webflow site](https://smashburger-4b8f18.design.webflow.com/).
+He wants the workbench on that site and requires all visitor-facing controls.
+The `/layout-workbench` page is now saved as an unpublished draft there. The
+Resources listing remains off. The listing and site have not been published or
+reactivated in this work.
 
 ## Grouped work
 
-1. **Prepare the demo site.** Confirm the candidate and target site, capture a
-   fresh backup before structural work, and check that the page content and links
-   explain the candidate. Keep the published test route separate from the
-   Resources listing. Record which pages and domains are in scope.
+1. **Prepare the demo site.** The target and candidate are confirmed. A fresh
+   backup was taken before creating the draft page. Its workbench covers the five
+   layouts, collapse breakpoint, motion, sizing, trigger, navigation content,
+   social and contact link destinations, visibility and icon image URLs, and
+   behaviour settings. Review it in Designer Preview and refine it before any
+   publication. The page and listing remain unpublished/off.
 2. **Run the candidate checks together.** Check the linked version 25 candidate
    on the published test route, then check its stylesheet-only fallback. Capture
    responsive and keyboard behavior, overflow, asset loading and console results.
@@ -31,6 +35,15 @@ before making Webflow changes. No Webflow or browser work was done for this note
    Resources listing in its off state after any temporary test use.
 
 ## Starting evidence and limits
+
+- Main Smashburger backup `6b3644c1e7f6df417f3ea262` completed before structural
+  edits. Draft page ID `6b3645bd9ea4e2a6d6b4ff68` reads back as `draft: true`;
+  site last-published time remains 14 October 2026. This is saved-state evidence,
+  not a browser or live-page check.
+- The workbench has 71 visitor-facing controls, including per-social/contact
+  visibility, destination and image URL fields. Webflow page code loads the pinned
+  v0.3.0 runtime and controls only on the draft page. Designer Preview interaction
+  and visual review remain to be checked.
 
 - The Lite clone trial records a four-page published test clone, observed clean
   live console results, responsive Menu/Escape checks and zero measured overflow:

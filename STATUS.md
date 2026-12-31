@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 31 December 2026 — Full-controls layout workbench saved on Smashburger draft — Codex
+
+**Changed (R-091, R-092, R-126, R-213)** Built a workbench on the main Smashburger site after Michael clarified that this is the demo home and asked for all controls.
+
+**Outputs** The new `/layout-workbench` page contains 71 controls for the five menu layouts, collapse breakpoint, motion and timing, panel and trigger, navigation content, social/contact destinations, visibility and icon image URLs, and menu behaviour. Its page-level code loads the pinned v0.3.0 runtime and connects changes to a live native menu preview. The page remains a draft; the Resources listing remains off.
+
+**Checked how** Confirmed the main-site backup completed before structural edits. Webflow readback shows the workbench element tree, page-level stylesheet and runtime/control code, page `draft: true`, and site last published on 14 October 2026. This is saved-state evidence; Designer Preview interaction and visual rendering have not been checked. No publication or listing reactivation occurred. The initial WHTML insert warned that the font `inherit` was unavailable; the workbench uses Arial directly.
+
+**Still open** Review all controls and layout behavior in Designer Preview, refine any display or interaction problems, then publish the demo page only when ready. The version 25 published linked candidate and stylesheet-only fallback checks, remaining Preview warning investigation, Canvas/Preview parity, physical-device checks and human accessibility checks also remain open.
+
+**Needs Michael** Nothing to continue the preview review. Publishing the demo page or reactivating the Marketplace listing still needs Michael's explicit authority.
+
+**Next useful action** Open `/layout-workbench` in the main Smashburger Designer and use Preview to work through every control before deciding whether the demo page is ready to publish.
+
+**Handoff** Keep the Marketplace listing off. Work only on the main Smashburger site for this demo; do not publish or change other sites. The page code is attached to the draft page, and local source is in the two `webflow/smashburger-layout-workbench-2026-12-31.*` files.
+
+**Reviewed at commit** `694e21d` — checked this baseline and the related roadmap and demo plan before the Webflow work.
+
 ## 31 December 2026 — Candidate Resources listing held off; demo-first plan — Codex
 
 **Changed (R-126, R-155, R-185, R-269)** Recorded Michael's update: the candidate he had published to the Webflow Resources section for testing has since been turned off. He wants the demo site ready before that listing goes live again, and said it may be turned back on temporarily if a test needs it. Refreshed the roadmap's immediate work into one demo-readiness and version-25 verification bundle.

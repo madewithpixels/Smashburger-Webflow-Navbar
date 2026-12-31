@@ -1,0 +1,105 @@
+<main class="sb-playground">
+  <header class="sb-playground-intro">
+    <p class="sb-playground-kicker">SmashBurger · Interactive demo</p>
+    <h1 class="sb-playground-title">Build your navigation</h1>
+    <p class="sb-playground-intro-copy">Every visitor-facing SmashBurger setting is here. Change a control and try the menu in the preview. Reset returns the example to its starting values.</p>
+  </header>
+  <section class="sb-playground-workbench" id="sb-layout-workbench" aria-labelledby="sb-workbench-title">
+    <div class="sb-playground-workbench-head"><div><p class="sb-playground-eyebrow">Your workbench</p><h2 class="sb-playground-heading" id="sb-workbench-title">All menu controls</h2><p class="sb-playground-workbench-copy">Use a keyboard or pointer. Press Escape to close the preview menu.</p></div><button class="sb-playground-button sb-playground-reset" type="button" data-sb-reset>Reset example</button></div>
+    <form class="sb-playground-form" action="#" data-sb-controls></form>
+    <div class="sb-playground-preview"><div class="sb-playground-preview-bar"><span class="sb-playground-preview-title">Live preview</span><span class="sb-playground-preview-note">Changes apply as you make them</span></div>
+      <header class="sb-nav sb-playground-nav" id="sb-workbench-preview" data-mwp-navbar="true" data-collapse="always" data-layout="dropdown" data-align="right" data-panel-width="24rem" data-presets="true" data-backdrop="true" data-close-on-link="true" data-close-on-outside="true" data-scroll-lock="auto">
+        <div class="sb-nav-inner sb-playground-nav-inner" data-mwp-inner="true">
+          <a class="sb-nav-brand sb-playground-brand" href="/demo" data-sb-brand>SmashBurger</a>
+          <details class="sb-nav-menu sb-playground-menu" data-mwp-menu="true" data-mwp-motion="mwp-motion-dropdown" data-mwp-open-duration="280ms" data-mwp-close-duration="220ms" data-mwp-distance="1.5rem" data-mwp-easing="cubic-bezier(0.22, 1, 0.36, 1)" data-mwp-stagger="0ms" data-mwp-icon-duration="220ms">
+            <summary class="sb-nav-summary sb-playground-trigger" data-mwp-trigger="true" aria-label="Open navigation menu"><span data-mwp-label="true">Menu</span><span class="sb-nav-icon sb-playground-icon" data-mwp-icon="true" aria-hidden="true"><span class="sb-nav-line sb-playground-line" data-mwp-line="true"></span><span class="sb-nav-line sb-playground-line" data-mwp-line="true"></span><span class="sb-nav-line sb-playground-line" data-mwp-line="true"></span></span></summary>
+          </details>
+          <nav class="sb-nav-panel sb-playground-panel" data-mwp-panel="true" aria-label="Example navigation">
+            <div class="sb-playground-primary" data-mwp-primary="true" data-sb-primary>
+              <div data-mwp-links="true" data-sb-links><a class="sb-nav-link sb-playground-link" href="/demo" data-mwp-item="true" data-sb-link="0">Home</a><a class="sb-nav-link sb-playground-link" href="/demo-dropdown" data-mwp-item="true" data-sb-link="1">Layouts</a><a class="sb-nav-link sb-playground-link" href="/demo-left-drawer" data-mwp-item="true" data-sb-link="2">Features</a><details class="sb-playground-submenu" data-mwp-submenu><summary class="sb-playground-submenu-trigger">More <span data-mwp-submenu-icon>⌄</span></summary><div class="sb-playground-submenu-list"><a class="sb-nav-link sb-playground-link" href="/demo-right-drawer" data-mwp-item="true" data-sb-link="3">About</a></div></details></div>
+              <a class="sb-nav-link sb-playground-link sb-playground-cta" href="#contact" data-mwp-cta="true" data-mwp-item="true" data-sb-cta>Get in touch</a>
+            </div>
+            <div class="sb-playground-secondary" data-mwp-secondary="true" data-sb-secondary><div class="sb-playground-socials" data-mwp-socials="true" data-sb-socials></div><div class="sb-playground-contacts" data-mwp-contacts="true" data-sb-contacts></div></div>
+          </nav>
+        </div><div class="sb-nav-backdrop sb-playground-backdrop" data-mwp-backdrop="true" aria-hidden="true"></div>
+      </header>
+      <p class="sb-playground-status" role="status" aria-live="polite" data-sb-status>Ready. Open the menu to try it.</p>
+    </div>
+    <p class="sb-playground-footnote">Some settings affect the menu only while it is collapsed. Resize the browser preview to check breakpoint choices.</p>
+  </section>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/madewithpixels/Smashburger-Webflow-Navbar@v0.3.0/dist/navbar-light.min.css" integrity="sha384-kmhBd+srV6M/8/yc07z/1vx6xBZ28cHFRyosqtcPH3ngansKin2IBPGACk+r2j4P" crossorigin="anonymous" data-mwp-navbar-light-cdn="css" data-mwp-navbar-light-version="0.3.0">
+  <script defer src="https://cdn.jsdelivr.net/gh/madewithpixels/Smashburger-Webflow-Navbar@v0.3.0/dist/navbar-light.js" integrity="sha384-WGin0sSXwMg3Lz3sHy5EYu94i/rpde5X8+ypJarjTnHRKK9QBaDPVKb87rUl8Omr" crossorigin="anonymous" data-mwp-navbar-light-cdn="javascript" data-mwp-navbar-light-version="0.3.0"></script>
+  <script>
+  (() => {
+    const groups = [
+      ['Layout and motion', [
+        ['collapse','Collapse breakpoint','select',['never','mobile-portrait','mobile-landscape','tablet','always'],'always'],
+        ['motion','Motion style','select',['dropdown','left','right','up','fade','none','custom'],'dropdown'],
+        ['distance','Motion distance','text','1.5rem'], ['easing','Motion easing','text','cubic-bezier(0.22, 1, 0.36, 1)'],
+        ['openDuration','Opening duration','text','280ms'], ['closeDuration','Closing duration','text','220ms'], ['stagger','Item stagger','text','0ms'], ['iconDuration','Menu icon duration','text','220ms'],
+        ['layout','Menu layout','select',['dropdown','full-width','left','right','overlay'],'dropdown'], ['alignment','Dropdown alignment','select',['left','center','right'],'right'], ['panelWidth','Panel width','text','24rem'], ['presets','Layout presets','boolean',true]
+      ]],
+      ['Trigger and appearance', [
+        ['label','Menu label','text','Menu'], ['showLabel','Show menu label','boolean',true], ['iconLines','Menu icon lines','select',['0','1','2','3'],'3'], ['backdrop','Show backdrop','boolean',true],
+        ['submenuArrows','Show submenu arrows','boolean',true], ['submenuIconDuration','Submenu arrow duration','text','220ms'], ['submenuIconEasing','Submenu arrow easing','text','cubic-bezier(0.22, 1, 0.36, 1)'], ['submenuIconRotation','Submenu arrow rotation','text','180deg']
+      ]],
+      ['Navigation content', [
+        ['brand','Brand text','text','SmashBurger'], ['brandHref','Brand link','text','/demo'], ['showBrand','Show brand','boolean',true],
+        ['showPrimary','Show primary navigation','boolean',true], ['ctaLabel','Call to action text','text','Get in touch'], ['ctaHref','Call to action link','text','#contact'], ['showCta','Show call to action','boolean',true],
+        ['showSecondary','Show secondary navigation','boolean',true], ['showSocials','Show social links','boolean',true], ['showSocialLabels','Show social labels','boolean',true], ['showContacts','Show contact links','boolean',true], ['showContactLabels','Show contact labels','boolean',true],
+        ['link0','Link 1 text','text','Home'], ['href0','Link 1 destination','text','/demo'], ['link1','Link 2 text','text','Layouts'], ['href1','Link 2 destination','text','/demo-dropdown'], ['link2','Link 3 text','text','Features'], ['href2','Link 3 destination','text','/demo-left-drawer'], ['link3','Link 4 text','text','About'], ['href3','Link 4 destination','text','/demo-right-drawer']
+      ]],
+      ['Social and contact links', [
+        ['facebook','Facebook destination','link','https://facebook.com/'], ['showFacebook','Show Facebook','boolean',true], ['facebookIcon','Facebook icon image URL','text',''],
+        ['instagram','Instagram destination','link','https://instagram.com/'], ['showInstagram','Show Instagram','boolean',true], ['instagramIcon','Instagram icon image URL','text',''],
+        ['linkedin','LinkedIn destination','link','https://linkedin.com/'], ['showLinkedin','Show LinkedIn','boolean',true], ['linkedinIcon','LinkedIn icon image URL','text',''],
+        ['tiktok','TikTok destination','link','https://tiktok.com/'], ['showTiktok','Show TikTok','boolean',true], ['tiktokIcon','TikTok icon image URL','text',''],
+        ['threads','Threads destination','link','https://threads.net/'], ['showThreads','Show Threads','boolean',true], ['threadsIcon','Threads icon image URL','text',''],
+        ['x','X destination','link','https://x.com/'], ['showX','Show X','boolean',true], ['xIcon','X icon image URL','text',''],
+        ['whatsapp','WhatsApp destination','link','https://wa.me/'], ['showWhatsapp','Show WhatsApp','boolean',true], ['whatsappIcon','WhatsApp icon image URL','text',''],
+        ['telephone','Telephone destination','link','tel:+441234567890'], ['showTelephone','Show Telephone','boolean',true], ['telephoneIcon','Telephone icon image URL','text',''],
+        ['email','Email destination','link','mailto:hello@example.com'], ['showEmail','Show Email','boolean',true], ['emailIcon','Email icon image URL','text','']
+      ]],
+      ['Behaviour', [
+        ['focusFirst','Focus first link when opened','boolean',false], ['closeOutside','Close after clicking outside','boolean',true], ['closeLink','Close after choosing a link','boolean',true], ['scrollLock','Lock page scroll','select',['auto','true','false'],'auto']
+      ]]
+    ];
+    const root = document.getElementById('sb-workbench-preview');
+    const form = document.querySelector('[data-sb-controls]');
+    if (!root || !form) return;
+    const menu=root.querySelector('[data-mwp-menu]'), status=document.querySelector('[data-sb-status]');
+    const defaults={};
+    const make=(key,label,type,value)=>{
+      defaults[key]=type==='select'?value.selected:value;
+      const wrap=document.createElement('label'); wrap.className='sb-playground-control';
+      const title=document.createElement('span'); title.textContent=label; wrap.appendChild(title);
+      let input;
+      if(type==='boolean') { input=document.createElement('input'); input.type='checkbox'; input.checked=value; }
+      else if(type==='select') { input=document.createElement('select'); input.className='sb-playground-select'; value.options.forEach(option=>{const o=document.createElement('option');o.value=option;o.textContent=option.replaceAll('-',' ');input.appendChild(o)});input.value=value.selected; }
+      else { input=document.createElement('input'); input.type='text'; input.value=value; input.autocomplete='off'; }
+      input.dataset.setting=key; input.className=type==='boolean'?'sb-playground-check-input':type==='select'?'sb-playground-select':'sb-playground-input'; wrap.appendChild(input); return wrap;
+    };
+    groups.forEach(([name,items])=>{const field=document.createElement('fieldset');field.className='sb-playground-group';const legend=document.createElement('legend');legend.className='sb-playground-legend';legend.textContent=name;field.appendChild(legend);const grid=document.createElement('div');grid.className='sb-playground-controls';items.forEach(([key,label,type,value,selected])=>{const val=type==='select'?{options:value,selected}:value;grid.appendChild(make(key,label,type,val))});field.appendChild(grid);form.appendChild(field)});
+    const names=['Facebook','Instagram','LinkedIn','TikTok','Threads','X','WhatsApp','Telephone','Email'];
+    names.forEach((name,i)=>{const a=document.createElement('a');a.className='sb-playground-link';a.href='#';a.textContent=name;a.dataset.social=String(i);a.setAttribute('data-mwp-item','true');(i<7?root.querySelector('[data-sb-socials]'):root.querySelector('[data-sb-contacts]')).appendChild(a)});
+    const read=(key)=>{const i=form.querySelector('[data-setting="'+key+'"]');return i.type==='checkbox'?i.checked:i.value};
+    const set=(key,val)=>{const i=form.querySelector('[data-setting="'+key+'"]');if(i){if(i.type==='checkbox')i.checked=val;else i.value=val}};
+    const restart=()=>{if(root.mwpNavbarLight){root.mwpNavbarLight.destroy();delete root.mwpNavbarLight}root.querySelector('[data-mwp-menu]').open=false;if(window.NavbarLight)root.mwpNavbarLight=new window.NavbarLight(root)};
+    const apply=()=>{
+      const v=k=>read(k), b=k=>String(v(k)), visible=(selector,key)=>{const el=root.querySelector(selector);if(el)el.hidden=!v(key)};
+      root.dataset.collapse=v('collapse');root.dataset.layout=v('layout');root.dataset.align=v('alignment');root.dataset.panelWidth=v('panelWidth');root.dataset.presets=b('presets');root.dataset.backdrop=b('backdrop');root.dataset.focusFirst=b('focusFirst');root.dataset.closeOnOutside=b('closeOutside');root.dataset.closeOnLink=b('closeLink');root.dataset.scrollLock=v('scrollLock');root.dataset.iconLines=v('iconLines');root.dataset.motion=v('motion');
+      menu.dataset.mwpMotion='mwp-motion-'+v('motion');menu.dataset.mwpDistance=v('distance');menu.dataset.mwpEasing=v('easing');menu.dataset.mwpOpenDuration=v('openDuration');menu.dataset.mwpCloseDuration=v('closeDuration');menu.dataset.mwpStagger=v('stagger');menu.dataset.mwpIconDuration=v('iconDuration');menu.dataset.mwpPanelWidth=v('panelWidth');
+      const trigger=root.querySelector('[data-mwp-trigger]');trigger.querySelector('[data-mwp-label]').textContent=v('label');trigger.querySelector('[data-mwp-label]').hidden=!v('showLabel');root.querySelectorAll('[data-mwp-line]').forEach((line,i)=>line.hidden=i>=Number(v('iconLines')));
+      const brand=root.querySelector('[data-sb-brand]');brand.textContent=v('brand');brand.href=v('brandHref');brand.hidden=!v('showBrand');visible('[data-sb-primary]','showPrimary');visible('[data-sb-cta]','showCta');visible('[data-sb-secondary]','showSecondary');visible('[data-sb-socials]','showSocials');visible('[data-sb-contacts]','showContacts');
+      for(let i=0;i<4;i++){const a=root.querySelector('[data-sb-link="'+i+'"]');a.textContent=v('link'+i);a.href=v('href'+i)}
+      root.querySelector('[data-sb-cta]').textContent=v('ctaLabel');root.querySelector('[data-sb-cta]').href=v('ctaHref');
+      root.querySelectorAll('[data-social]').forEach((a,i)=>{const keys=['facebook','instagram','linkedin','tiktok','threads','x','whatsapp','telephone','email'];const key=keys[i];const toggle='show'+key[0].toUpperCase()+key.slice(1);a.href=v(key);a.hidden=!v(toggle)||(i<7?!v('showSocials'):!v('showContacts'));a.textContent=v(i<7?'showSocialLabels':'showContactLabels')?names[i]:'●';const old=a.querySelector('img');if(old)old.remove();const icon=v(key+'Icon');if(icon){const img=document.createElement('img');img.className='sb-playground-social-icon';img.src=icon;img.alt='';a.prepend(img)}});
+      root.querySelectorAll('[data-mwp-submenu-icon]').forEach(icon=>{icon.hidden=!v('submenuArrows');icon.style.transitionDuration=v('submenuIconDuration');icon.style.transitionTimingFunction=v('submenuIconEasing');icon.style.setProperty('--mwp-nav-submenu-icon-rotation',v('submenuIconRotation'))});
+      status.textContent='Preview updated. Open the menu to try your settings.';restart();
+    };
+    form.addEventListener('submit',event=>event.preventDefault());form.addEventListener('input',apply);form.addEventListener('change',apply);
+    document.querySelector('[data-sb-reset]').addEventListener('click',()=>{Object.entries(defaults).forEach(([k,v])=>set(k,v));apply()});
+    apply();
+  })();
+  </script>
+</main>
