@@ -1,5 +1,21 @@
 # SmashBurger — Status
 
+## 31 December 2026 — Lite starter layouts, Designer colours and real paste trial — Codex
+
+**Changed (R-003, R-029, R-091, R-178, R-182, R-185)** Updated the b545 Smashburger Test clonable draft. Its local Lite component now has five native colour variables, visible bars, a native switch to show the collapsed panel for styling, and settings for layout, icon, action, socials and backdrop. The workbench has five configured native starters and links to the interactive demo. It explains where to style the actual component and how to transfer a configured starter.
+
+**Outputs** [Clonable workbench](https://b545-smashburger-test.design.webflow.com/?pageId=6b33db5e07d2d22c94946aca&workflow=canvas) and [private paste trial](https://smashburger-lite-blank-creation-control.design.webflow.com/?pageId=6b350a9b2563982ef7150f5f&workflow=sitePreview). The editable colour tokens are Burger lines, Menu surface, Menu text, Menu button surface and Action button. Behaviour uses the existing pinned CDN loader. Backups completed before structural edits on the source (`6b367917274a94ff767df03e`) and the empty trial (`6b367a5f44a20b3d96911f1a`).
+
+**Checked how** On the source Canvas at 820 px, the three bars were 2 px high and dark. The Styling property changed the panel from hidden to visible and back. In the workbench Preview all five layouts opened with their configured features. At 393 px, all five open panels were inside the viewport with no panel overflow after centring the dropdown. Webflow class readback confirmed all five variable bindings. The public interactive workbench switched to all five layouts and reset to visible bars on a dark trigger. On the empty project, a real Designer copy and paste brought over an editable dropdown with visible bars and a working keyboard menu. A second configured transfer (right drawer) retained the text-only trigger, action styling and backdrop. At 393 px its open panel fitted between x=9 and x=393, and Escape closed it.
+
+**Still open** Webflow flattens a local component when pasting across sites. Some hidden features may be omitted, and colour variable bindings become fixed styles. The two tested transfers verified appearance and operation, not full property portability. The starter path allows configuration in the cloned Designer before copying. Direct transfer from the browser playground and automatic recreation of the complete settings rail are open. No publish of the updated clonable or trial was made in this session.
+
+**Needs Michael** Review the clonable draft before reopening the Resources listing. The project requires explicit authority to publish.
+
+**Next useful action** Verify the published clonable and a full site clone after the staging publish. Treat a linked Library or app install as a separate delivery route for full property portability.
+
+**Reviewed at commit** 71f4f1d. Checked the current b545 component, the private empty destination and the public workbench.
+
 ## 31 December 2026 — Workbench menu stays closed while designing — Codex
 
 **Changed (R-029, R-091, R-003)** Restored the existing Canvas authoring pattern on the standalone Layout workbench header. The navbar behaviour and layout defaults come from the pinned CDN. The page script drives the visitor's workbench controls.
