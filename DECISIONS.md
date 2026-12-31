@@ -5,6 +5,10 @@ source presents a settled choice, not agent acceptance of implementation. Unknow
 original dates are explicit. Michael’s 14 October answers are applied below;
 remaining Proposed choices are recorded here without another boss question.
 
+## Current reading — 31 December 2026
+
+[D-027](#d-027---one-public-site-and-one-navbar-codebase) replaces the separate Resources candidate route. Smashburger is the public Webflow project. The MWP Component Library is the private route for Michael’s client sites. Both use builds from the same navbar source.
+
 ## Current reading — 30 December 2026
 The canonical public release is v0.3.0 and the four-page SmashBurger Lite
 source and Made in Webflow listing are live under Michael's publication approval
@@ -262,3 +266,12 @@ The native burger summary may use `::-webkit-details-marker` and `::marker` to s
 **Source:** Michael reported the physical iPad test passed and wrote, “Go ahead with the public release and verify the CDN. Keep the Library update unshared.”
 Promote the tested `0.3.0-rc.1` build to stable `v0.3.0` in the canonical public GitHub repository. Retain the staged self-contained and Canvas bytes. Give the CDN files their stable version metadata and generate the loader from the promoted bytes. The pending Webflow Library update stays unshared.
 **Consequence:** v0.3.0 becomes the public `sb-nav` delivery. Earlier exact-version pins and linked Library installations keep their own version. The release requires a byte and integrity check on the two jsDelivr URLs.
+
+## D-027 - One public site and one navbar codebase
+
+**Status:** Accepted
+**Date:** 31 December 2026
+**Source:** Michael’s instruction in chat that only the Smashburger site should be published and shared publicly, and that the component should stay in the MWP Component Library for his client sites. Both must share the codebase.
+**Decision:** Use Smashburger as the sole public Webflow project, with the demo, workbench and clonable route together. Retire b545 from the release plan. Use MWP Component Library for the private reusable component.
+**Implementation:** Maintain navbar behaviour, layout defaults and the Designer helper in the canonical repository. Generate the pinned CDN assets and self-contained Library Embed from the same tagged source. The public navbar and the current private Library release should target the same verified source revision. The workbench’s visitor controls stay page-specific. Webflow classes, variables and component properties own native styling and authoring.
+**Consequence:** Compare the actual pins and generated embeds before changing either target. Test the same release in Smashburger and in an isolated Library consumer before any authorised publication or Library share. Existing client installs can retain their pinned versions. This decision records the delivery route and does not authorise individual publishes or upgrades.

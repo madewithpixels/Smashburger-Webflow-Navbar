@@ -1,5 +1,21 @@
 # SmashBurger — Status
 
+## 31 December 2026 — Sole public site and shared navbar build — Codex
+
+**Changed (R-091, R-098, R-126, R-155)** Recorded Michael’s choice to use Smashburger as the only public Webflow project and MWP Component Library as the private client component route. The former Resources candidate is outside the delivery plan.
+
+**Outputs** [D-027](DECISIONS.md#d-027---one-public-site-and-one-navbar-codebase) and the updated [roadmap](ROADMAP.md#immediate-attention--one-public-smashburger-site).
+
+**Checked how** Read the existing CDN and self-contained build scripts. They already share the navbar source. The recorded public workbench uses the stable v0.3.0 CDN, while the most recent Library trial recorded a different commit pin. This was a source and project record review.
+
+**Still open** Bring the starters and styling instructions into the main site. Read both Webflow configurations back, align them on one verified source revision, and check an isolated Library install. No live Webflow configuration changed in this session.
+
+**Needs Michael** Publication and Library sharing decisions are separate from this scope change.
+
+**Next useful action** Prepare the main Smashburger draft as the complete public project and do the paired version check.
+
+**Reviewed at commit** a6f8c04.
+
 ## 31 December 2026 — Lite starter layouts, Designer colours and real paste trial — Codex
 
 **Changed (R-003, R-029, R-091, R-178, R-182, R-185)** Updated the b545 Smashburger Test clonable draft. Its local Lite component now has five native colour variables, visible bars, a native switch to show the collapsed panel for styling, and settings for layout, icon, action, socials and backdrop. The workbench has five configured native starters and links to the interactive demo. It explains where to style the actual component and how to transfer a configured starter.

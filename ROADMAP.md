@@ -18,7 +18,13 @@ future products or superseded designs; see DECISIONS for supersession.
 Exit criteria are left blank where the source has no separate criteria; the verbatim
 item and its continuation notes retain any explicit required outcomes.
 
-## Immediate attention — 31 December 2026
+## Immediate attention — one public SmashBurger site
+
+**Michael now:** [Smashburger](https://smashburger-4b8f18.design.webflow.com/) is the sole public project. The MWP Component Library is the private route for client sites. The b545 test project is out of the public release plan. See [D-027](DECISIONS.md#d-027---one-public-site-and-one-navbar-codebase).
+
+**Next grouped work:** Bring the tested starter layouts, authoring instructions and native colour controls into the main Smashburger project alongside its existing workbench. Read back the public and Library code pins, choose one verified release for both, and verify the matching public and private builds separately. Preserve existing client versions during the isolated comparison.
+
+## Previous demo plan — 31 December 2026 (historical)
 
 **Michael now:** The Resources candidate is [b545-smashburger-test](https://webflow.com/made-in-webflow/website/b545-smashburger-test), currently taken down. Michael chose the main [Smashburger site](https://smashburger-4b8f18.design.webflow.com/) for its demonstration, with a workbench that exposes all visitor-facing controls. Michael published `/layout-workbench` and asked for its menu to sit at the top as the demo site's real navigation. The saved Webflow page explains what SmashBurger does and who it is for, offers five layout-and-feature presets, and lets visitors experiment with the site's saved font and colour variables. Spacing, type-size and corner-radius variables are available under an extra disclosure. The full menu settings have plain-English help. Ordinary presentation styling is stored in native Webflow classes; page code handles the interactive preview and keeps chosen text colours readable. Swatch labels retain their full names. All four colour targets were exercised successfully in a fresh Designer Preview; an older open Preview held stale compiled code. The latest saved workbench has not been published. Keep the Resources candidate off until Michael is happy with the demo. Acceptance remains Michael's decision. The six existing Library consumers have not been updated; any rollout to unrelated sites needs separate direction.
 
