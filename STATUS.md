@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 31 December 2026 — Beginner-friendly layout demo saved — Codex
+
+**Changed (R-091, R-213)** Reworked the Layout workbench so a first-time visitor can understand SmashBurger before seeing its full set of settings.
+
+**Outputs** The page now explains what SmashBurger does and who it is for, offers three ready-made looks, and has five font and colour controls above a “Fine-tune the menu” disclosure. The detailed settings now use simpler labels and plain-English help. Presets update both the controls and the navigation preview. The burger lines receive an explicit dark colour on the default look so they are visible against the white menu.
+
+**Checked how** Webflow readback confirms the updated introduction, three preset buttons, appearance controls, help text and page code. The page was last published at 12:43:59 UTC and updated at 13:01:51 UTC, so this saved version is not live yet. The public page and visual/runtime behaviour have not been checked. No publication or Resources-listing change was made.
+
+**Still open** Review the saved page in Designer Preview and try all three presets, the font/colour controls, and the full settings. Check the burger visibility at desktop and mobile sizes. The linked version-25 candidate and its stylesheet-only fallback remain later work.
+
+**Needs Michael** Republish the Layout workbench page only when he is happy with the demo and explicitly authorises publication. The Resources listing remains off.
+
+**Next useful action** Open `/layout-workbench` in Designer Preview and follow the beginner path from the introduction through each preset, then expand “Fine-tune the menu”.
+
+**Handoff** The live site still has the earlier saved version. Do not infer a publish from these edits. Local source is in [the workbench HTML](webflow/smashburger-layout-workbench-2026-12-31.html) and [its CSS](webflow/smashburger-layout-workbench-2026-12-31.css).
+
+**Reviewed at commit** `a8fe63c` — checked the workbench sources, existing roadmap, Webflow page code and current site publication timestamp before this update.
+
 ## 31 December 2026 — Demo menu moved to the top — Codex
 
 **Changed (R-091, R-092, R-213)** Moved the workbench menu to the first position on the published Layout workbench page so it serves as the demo site's real navigation. Removed the lower duplicate preview box and kept all controls connected to the top menu.

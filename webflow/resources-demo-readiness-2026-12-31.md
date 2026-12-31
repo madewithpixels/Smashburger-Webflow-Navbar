@@ -16,7 +16,11 @@ He wants the workbench on that site and requires all visitor-facing controls.
 Michael published `/layout-workbench` and noted that the menu belonged at the top
 as the demo site's actual navigation. I moved the menu before the workbench in the
 saved Webflow tree, removed its lower duplicate-preview box, and kept the controls
-connected to that same menu. This saved placement update has not been republished.
+connected to that same menu. Michael then asked for presets, plain-English help,
+and an explanation of SmashBurger and its audience. The page now includes those,
+five font/colour controls and a collapsed fine-tuning section. The burger lines
+get an explicit default colour from the workbench code. The latest saved edits
+have not been republished.
 The Resources listing remains off.
 
 ## Grouped work
@@ -40,9 +44,9 @@ The Resources listing remains off.
 ## Starting evidence and limits
 
 - Main Smashburger backup `6b3644c1e7f6df417f3ea262` completed before structural
-  edits. Draft page ID `6b3645bd9ea4e2a6d6b4ff68` reads back as `draft: true`;
-  site last-published time remains 14 October 2026. This is saved-state evidence,
-  not a browser or live-page check.
+  edits. Page ID `6b3645bd9ea4e2a6d6b4ff68` is `/layout-workbench`. The site was
+  last published at 12:43:59 UTC; the page's latest saved update is 13:01:51 UTC.
+  This is saved-state evidence, not a browser or live-page check.
 - The workbench has 71 visitor-facing controls, including per-social/contact
   visibility, destination and image URL fields. Webflow page code loads the pinned
   v0.3.0 runtime and controls only on the draft page. Designer Preview interaction
@@ -53,6 +57,18 @@ The Resources listing remains off.
   element and has DOM id `sb-demo-navigation`; the page script targets that id.
   A Designer visual snapshot could not be captured, so the moved layout still
   needs a visual check before publication.
+
+## 31 December 2026 — Beginner path saved
+
+The saved page introduces SmashBurger and its audience, has three preset buttons,
+and adds font, text colour, background colour, action-link colour and burger-line
+colour controls. The settings panel uses plain-English labels and help text and is
+collapsed until opened. A preset updates the appearance controls and menu layout,
+motion, width and alignment. The page code sets a visible burger-line colour at
+startup. Webflow readback confirmed the page code, preset buttons and appearance
+control container. No browser preview or live behavior was checked. Because the
+site's last-published time predates the page's latest saved update, these changes
+are not known to be live. See [STATUS](../STATUS.md).
 
 - The Lite clone trial records a four-page published test clone, observed clean
   live console results, responsive Menu/Escape checks and zero measured overflow:

@@ -16,13 +16,24 @@
       </header>
 <main class="sb-playground">
   <header class="sb-playground-intro">
-    <p class="sb-playground-kicker">SmashBurger · Interactive demo</p>
-    <h1 class="sb-playground-title">Build your navigation</h1>
-    <p class="sb-playground-intro-copy">Every visitor-facing SmashBurger setting is here. Change a control and try the actual navigation above. Reset returns it to its starting values.</p>
+    <p class="sb-playground-kicker">SmashBurger · Try the navigation</p>
+    <h1 class="sb-playground-title">A better menu for your Webflow site</h1>
+    <p class="sb-playground-intro-copy">SmashBurger is a ready-made navigation menu for Webflow designers. It helps freelancers, studios and site owners add a menu that works on phones and larger screens, with several layouts and motion options.</p>
+    <p class="sb-playground-intro-copy">Try a look below, then change the settings and watch the menu at the top respond. Your experiments only change this demo in your browser.</p>
   </header>
   <section class="sb-playground-workbench" id="sb-layout-workbench" aria-labelledby="sb-workbench-title">
-    <div class="sb-playground-workbench-head"><div><p class="sb-playground-eyebrow">Your workbench</p><h2 class="sb-playground-heading" id="sb-workbench-title">All menu controls</h2><p class="sb-playground-workbench-copy">Use the controls below to change the real navigation above. Press Escape to close its menu.</p></div><button class="sb-playground-button sb-playground-reset" type="button" data-sb-reset>Reset example</button></div>
+    <div class="sb-playground-workbench-head"><div><p class="sb-playground-eyebrow">Your workbench</p><h2 class="sb-playground-heading" id="sb-workbench-title">Start with a look</h2><p class="sb-playground-workbench-copy">Choose an example, then explore the settings. The menu at the top is the live preview. Press Escape to close it.</p></div><button class="sb-playground-button sb-playground-reset" type="button" data-sb-reset>Start again</button></div>
+    <div class="sb-playground-presets" aria-label="Choose a starting look">
+      <button class="sb-playground-button sb-playground-preset" type="button" data-sb-preset="warm"><strong>Warm and welcoming</strong><span>Soft colours, rounded dropdown and gentle movement.</span></button>
+      <button class="sb-playground-button sb-playground-preset" type="button" data-sb-preset="simple"><strong>Simple and clear</strong><span>Quiet colours, a tidy dropdown and no movement.</span></button>
+      <button class="sb-playground-button sb-playground-preset" type="button" data-sb-preset="bold"><strong>Bold and spacious</strong><span>Strong contrast and a wide panel that stands out.</span></button>
+    </div>
+    <p class="sb-playground-workbench-copy sb-playground-preset-note">Next, change the colour and font, then open “Fine-tune the menu” for every layout, link and behaviour setting.</p>
+    <div class="sb-playground-appearance" data-sb-appearance aria-label="Font and colours"></div>
+    <details class="sb-playground-advanced" data-sb-advanced>
+      <summary class="sb-playground-button sb-playground-advanced-summary">Fine-tune the menu <span>All settings, with plain English tips</span></summary>
     <form class="sb-playground-form" action="#" data-sb-controls></form>
+    </details>
     <p class="sb-playground-status" role="status" aria-live="polite" data-sb-status>The navigation above updates as you change settings.</p>
     <p class="sb-playground-footnote">Breakpoint settings change where the menu collapses. Resize your browser to see the difference.</p>
   </section>
@@ -63,30 +74,50 @@
         ['focusFirst','Focus first link when opened','boolean',false], ['closeOutside','Close after clicking outside','boolean',true], ['closeLink','Close after choosing a link','boolean',true], ['scrollLock','Lock page scroll','select',['auto','true','false'],'auto']
       ]]
     ];
+    const help = {
+      collapse:'Choose the screen size where the full menu changes into a compact menu.', motion:'Choose how the menu appears when someone opens it.', distance:'How far the menu travels while it opens. Try a small value such as 1rem.', easing:'Controls whether the movement starts or stops gently.', openDuration:'How long the opening movement takes.', closeDuration:'How long the closing movement takes.', stagger:'Delay between menu links appearing. Use 0ms for no delay.', iconDuration:'How quickly the menu symbol changes shape.', layout:'Choose where and how the menu panel appears.', alignment:'Line up a dropdown panel with the left, middle or right of its button.', panelWidth:'Set the width of the menu panel, for example 24rem.', presets:'Allow the built-in layout choices to be used.',
+      label:'Words shown beside the menu symbol.', showLabel:'Show or hide those words.', iconLines:'Choose how many lines appear in the menu symbol.', backdrop:'Dim the page behind an open menu.', submenuArrows:'Show a small arrow beside nested menu choices.', submenuIconDuration:'How quickly the nested-menu arrow turns.', submenuIconEasing:'Controls how the nested-menu arrow starts and stops turning.', submenuIconRotation:'How far the nested-menu arrow turns when opened.',
+      brand:'The name or logo text shown in the menu.', brandHref:'Where someone goes after choosing the brand name.', showBrand:'Show or hide the brand name.', showPrimary:'Show or hide the main page links.', ctaLabel:'The short action message on the highlighted link.', ctaHref:'Where the highlighted action link goes.', showCta:'Show or hide the highlighted action link.', showSecondary:'Show or hide the extra social and contact links.', showSocials:'Show or hide social network links.', showSocialLabels:'Show words beside social links instead of symbols.', showContacts:'Show or hide phone and email links.', showContactLabels:'Show words beside phone and email links.',
+      focusFirst:'Move keyboard focus to the first link when the menu opens.', closeOutside:'Close the menu when someone clicks elsewhere on the page.', closeLink:'Close the menu after someone chooses a link.', scrollLock:'Stop the page behind the menu from scrolling while it is open.'
+    };
+    const descriptions = {
+      brandHref:'Link opened by choosing the brand name.', ctaHref:'Link opened by choosing the highlighted action.',
+      facebook:'Paste the Facebook page address.', instagram:'Paste the Instagram page address.', linkedin:'Paste the LinkedIn page address.', tiktok:'Paste the TikTok page address.', threads:'Paste the Threads page address.', x:'Paste the X page address.', whatsapp:'Paste a WhatsApp link, including its country code.', telephone:'Use tel: followed by the phone number and country code.', email:'Use mailto: followed by the email address.',
+      facebookIcon:'Optional image address for this icon. Leave empty to use text.', instagramIcon:'Optional image address for this icon. Leave empty to use text.', linkedinIcon:'Optional image address for this icon. Leave empty to use text.', tiktokIcon:'Optional image address for this icon. Leave empty to use text.', threadsIcon:'Optional image address for this icon. Leave empty to use text.', xIcon:'Optional image address for this icon. Leave empty to use text.', whatsappIcon:'Optional image address for this icon. Leave empty to use text.', telephoneIcon:'Optional image address for this icon. Leave empty to use text.', emailIcon:'Optional image address for this icon. Leave empty to use text.'
+    };
+    const plainLabels={collapse:'Switch to compact menu at',motion:'Opening movement',distance:'How far it moves',easing:'Movement feel',openDuration:'Opening time',closeDuration:'Closing time',stagger:'Delay between links',iconDuration:'Menu symbol change time',layout:'Menu panel style',alignment:'Menu panel alignment',panelWidth:'Menu panel width',presets:'Offer ready-made layout choices',label:'Words on menu button',showLabel:'Show words on menu button',iconLines:'Lines in menu symbol',backdrop:'Dim the page behind the menu',submenuArrows:'Show arrows on nested links',submenuIconDuration:'Arrow turning time',submenuIconEasing:'Arrow movement feel',submenuIconRotation:'Arrow turn amount',brand:'Brand name',brandHref:'Brand link address',showBrand:'Show brand name',showPrimary:'Show main page links',ctaLabel:'Highlighted link words',ctaHref:'Highlighted link address',showCta:'Show highlighted link',showSecondary:'Show extra links',showSocials:'Show social links',showSocialLabels:'Show social link names',showContacts:'Show phone and email links',showContactLabels:'Show phone and email labels',focusFirst:'Move keyboard to first link',closeOutside:'Close when clicking outside',closeLink:'Close after choosing a link',scrollLock:'Stop background page scrolling'};
     const root = document.getElementById('sb-demo-navigation');
     const form = document.querySelector('[data-sb-controls]');
     if (!root || !form) return;
+    let advanced=form.closest('[data-sb-advanced]');if(!advanced){advanced=document.createElement('details');advanced.className='sb-playground-advanced';advanced.dataset.sbAdvanced='';const summary=document.createElement('summary');summary.className='sb-playground-button sb-playground-advanced-summary';summary.innerHTML='Fine-tune the menu <span>All settings, with plain English tips</span>';form.before(advanced);advanced.appendChild(summary);advanced.appendChild(form)}
     const menu=root.querySelector('[data-mwp-menu]'), status=document.querySelector('[data-sb-status]');
     const defaults={};
     const make=(key,label,type,value)=>{
       defaults[key]=type==='select'?value.selected:value;
       const wrap=document.createElement('label'); wrap.className='sb-playground-control';
-      const title=document.createElement('span'); title.textContent=label; wrap.appendChild(title);
+      const title=document.createElement('span'); title.textContent=plainLabels[key]||label; wrap.appendChild(title);
+      const tip=document.createElement('small'); tip.className='sb-playground-help'; tip.textContent=descriptions[key]||help[key]||(key.startsWith('link')?'Words visitors see for this page.':key.startsWith('href')?'Page address opened when selected. Use /page or a full web address.':key.startsWith('show')?'Show or hide this item in the menu.':(/^(show|close|focus|submenu|icon|presets|scroll)/.test(key)?'Turn this part of the menu on or off.':'Change the words or destination used by this menu item.')); wrap.appendChild(tip);
       let input;
       if(type==='boolean') { input=document.createElement('input'); input.type='checkbox'; input.checked=value; }
       else if(type==='select') { input=document.createElement('select'); input.className='sb-playground-select'; value.options.forEach(option=>{const o=document.createElement('option');o.value=option;o.textContent=option.replaceAll('-',' ');input.appendChild(o)});input.value=value.selected; }
+      else if(type==='color') { input=document.createElement('input'); input.type='color'; input.value=value; }
       else { input=document.createElement('input'); input.type='text'; input.value=value; input.autocomplete='off'; }
       input.dataset.setting=key; input.className=type==='boolean'?'sb-playground-check-input':type==='select'?'sb-playground-select':'sb-playground-input'; wrap.appendChild(input); return wrap;
     };
+    const appearance=document.querySelector('[data-sb-appearance]');
+    const appearanceFields=[['font','Menu font','select',['Arial','Georgia','Trebuchet MS','Verdana'],'Arial'],['textColor','Menu text colour','color','#332d36'],['surfaceColor','Menu background colour','color','#ffffff'],['accentColor','Button colour','color','#f0e2c5'],['iconColor','Burger line colour','color','#332d36']];
+    const appearanceField=document.createElement('fieldset');appearanceField.className='sb-playground-group sb-playground-look-controls';const appearanceLegend=document.createElement('legend');appearanceLegend.className='sb-playground-legend';appearanceLegend.textContent='Make it yours: font and colour';appearanceField.appendChild(appearanceLegend);const appearanceGrid=document.createElement('div');appearanceGrid.className='sb-playground-controls';
+    appearanceFields.forEach(([key,label,type,value,selected])=>{const val=type==='select'?{options:value,selected}:value;const control=make(key,label,type,val);const tip=control.querySelector('.sb-playground-help');tip.textContent={font:'Changes the typeface used in the menu preview.',textColor:'Colour used for the brand and menu links.',surfaceColor:'Background colour behind the menu links.',accentColor:'Background colour of the highlighted action link.',iconColor:'Colour of the three lines in the menu button.'}[key];appearanceGrid.appendChild(control)});appearanceField.appendChild(appearanceGrid);appearance.appendChild(appearanceField);
     groups.forEach(([name,items])=>{const field=document.createElement('fieldset');field.className='sb-playground-group';const legend=document.createElement('legend');legend.className='sb-playground-legend';legend.textContent=name;field.appendChild(legend);const grid=document.createElement('div');grid.className='sb-playground-controls';items.forEach(([key,label,type,value,selected])=>{const val=type==='select'?{options:value,selected}:value;grid.appendChild(make(key,label,type,val))});field.appendChild(grid);form.appendChild(field)});
     const names=['Facebook','Instagram','LinkedIn','TikTok','Threads','X','WhatsApp','Telephone','Email'];
     names.forEach((name,i)=>{const a=document.createElement('a');a.className='sb-playground-link';a.href='#';a.textContent=name;a.dataset.social=String(i);a.setAttribute('data-mwp-item','true');(i<7?root.querySelector('[data-sb-socials]'):root.querySelector('[data-sb-contacts]')).appendChild(a)});
-    const read=(key)=>{const i=form.querySelector('[data-setting="'+key+'"]');return i.type==='checkbox'?i.checked:i.value};
-    const set=(key,val)=>{const i=form.querySelector('[data-setting="'+key+'"]');if(i){if(i.type==='checkbox')i.checked=val;else i.value=val}};
+    const read=(key)=>{const i=document.querySelector('[data-setting="'+key+'"]');return i.type==='checkbox'?i.checked:i.value};
+    const set=(key,val)=>{const i=document.querySelector('[data-setting="'+key+'"]');if(i){if(i.type==='checkbox')i.checked=val;else i.value=val}};
     const restart=()=>{if(root.mwpNavbarLight){root.mwpNavbarLight.destroy();delete root.mwpNavbarLight}root.querySelector('[data-mwp-menu]').open=false;if(window.NavbarLight)root.mwpNavbarLight=new window.NavbarLight(root)};
     const apply=()=>{
       const v=k=>read(k), b=k=>String(v(k)), visible=(selector,key)=>{const el=root.querySelector(selector);if(el)el.hidden=!v(key)};
       root.dataset.collapse=v('collapse');root.dataset.layout=v('layout');root.dataset.align=v('alignment');root.dataset.panelWidth=v('panelWidth');root.dataset.presets=b('presets');root.dataset.backdrop=b('backdrop');root.dataset.focusFirst=b('focusFirst');root.dataset.closeOnOutside=b('closeOutside');root.dataset.closeOnLink=b('closeLink');root.dataset.scrollLock=v('scrollLock');root.dataset.iconLines=v('iconLines');root.dataset.motion=v('motion');
+      root.style.fontFamily=v('font');root.style.color=v('textColor');root.style.backgroundColor=v('surfaceColor');root.querySelectorAll('[data-mwp-line]').forEach(line=>line.style.backgroundColor=v('iconColor'));root.querySelector('[data-mwp-trigger]').style.color=v('textColor');root.querySelector('[data-mwp-trigger]').style.backgroundColor=v('surfaceColor');root.querySelector('[data-mwp-panel]').style.backgroundColor=v('surfaceColor');root.querySelectorAll('.sb-playground-link').forEach(link=>link.style.color=v('textColor'));const cta=root.querySelector('[data-sb-cta]');cta.style.backgroundColor=v('accentColor');cta.style.color=v('textColor');
       menu.dataset.mwpMotion='mwp-motion-'+v('motion');menu.dataset.mwpDistance=v('distance');menu.dataset.mwpEasing=v('easing');menu.dataset.mwpOpenDuration=v('openDuration');menu.dataset.mwpCloseDuration=v('closeDuration');menu.dataset.mwpStagger=v('stagger');menu.dataset.mwpIconDuration=v('iconDuration');menu.dataset.mwpPanelWidth=v('panelWidth');
       const trigger=root.querySelector('[data-mwp-trigger]');trigger.querySelector('[data-mwp-label]').textContent=v('label');trigger.querySelector('[data-mwp-label]').hidden=!v('showLabel');root.querySelectorAll('[data-mwp-line]').forEach((line,i)=>line.hidden=i>=Number(v('iconLines')));
       const brand=root.querySelector('[data-sb-brand]');brand.textContent=v('brand');brand.href=v('brandHref');brand.hidden=!v('showBrand');visible('[data-sb-primary]','showPrimary');visible('[data-sb-cta]','showCta');visible('[data-sb-secondary]','showSecondary');visible('[data-sb-socials]','showSocials');visible('[data-sb-contacts]','showContacts');
@@ -96,8 +127,10 @@
       root.querySelectorAll('[data-mwp-submenu-icon]').forEach(icon=>{icon.hidden=!v('submenuArrows');icon.style.transitionDuration=v('submenuIconDuration');icon.style.transitionTimingFunction=v('submenuIconEasing');icon.style.setProperty('--mwp-nav-submenu-icon-rotation',v('submenuIconRotation'))});
       status.textContent='Preview updated. Open the menu to try your settings.';restart();
     };
-    form.addEventListener('submit',event=>event.preventDefault());form.addEventListener('input',apply);form.addEventListener('change',apply);
-    document.querySelector('[data-sb-reset]').addEventListener('click',()=>{Object.entries(defaults).forEach(([k,v])=>set(k,v));apply()});
+    form.addEventListener('submit',event=>event.preventDefault());form.addEventListener('input',apply);form.addEventListener('change',apply);appearance.addEventListener('input',apply);appearance.addEventListener('change',apply);
+      document.querySelector('[data-sb-reset]').addEventListener('click',()=>{Object.entries(defaults).forEach(([k,v])=>set(k,v));apply()});
+    const looks={warm:{font:'Georgia',textColor:'#332d36',surfaceColor:'#fffaf0',accentColor:'#e9d3aa',iconColor:'#332d36',layout:'dropdown',motion:'dropdown',panelWidth:'24rem',alignment:'right',collapse:'always'},simple:{font:'Arial',textColor:'#202124',surfaceColor:'#ffffff',accentColor:'#e8eaed',iconColor:'#202124',layout:'dropdown',motion:'none',panelWidth:'20rem',alignment:'left',collapse:'always'},bold:{font:'Trebuchet MS',textColor:'#ffffff',surfaceColor:'#27212b',accentColor:'#f0a83c',iconColor:'#ffffff',layout:'full-width',motion:'fade',panelWidth:'32rem',alignment:'center',collapse:'always'}};
+    document.querySelectorAll('[data-sb-preset]').forEach(button=>button.addEventListener('click',()=>{Object.entries(looks[button.dataset.sbPreset]).forEach(([key,value])=>set(key,value));apply();status.textContent=button.querySelector('strong').textContent+' is ready. Try the menu above, or adjust the settings below.'}));
     apply();
   })();
   </script>
