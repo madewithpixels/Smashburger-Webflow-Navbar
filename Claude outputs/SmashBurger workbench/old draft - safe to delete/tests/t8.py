@@ -1,0 +1,42 @@
+from playwright.sync_api import sync_playwright
+bad=0
+def ok(n,c,x=''):
+    global bad;bad+=not c;print('ok  ' if c else 'FAIL',n,'' if c else x)
+with sync_playwright() as p:
+  b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+  g=b.new_page(viewport={'width':1440,'height':900});err=[];g.on('pageerror',lambda e:err.append(str(e)))
+  g.goto('file:///home/claude/sb/index.html');g.wait_for_timeout(600)
+  vis=lambda:g.evaluate("[...document.querySelectorAll('[data-size]')].filter(e=>e.getClientRects().length).map(e=>e.dataset.size)")
+  hint=lambda:g.inner_text('#wb-hint')
+  ok('starts with 4',sorted(vis())==sorted(['desktop','tablet','landscape','portrait']),vis())
+  g.click('#wb-wide');g.wait_for_timeout(200);g.screenshot(path='n1.png')
+  g.click('[data-add="1440"]');g.wait_for_timeout(150);ok('1440 alone','b1440' in vis() and 'b1280' not in vis() and 'b1920' not in vis(),vis())
+  g.screenshot(path='n2.png');g.keyboard.press('Escape')
+  g.click('[data-size=desktop]');ok('desktop to 1439','1440px' in hint(),hint())
+  g.click('[data-size=b1440]');ok('1440 is top = every',hint().startswith('Every'),hint())
+  g.click('#wb-wide');g.click('[data-add="1920"]');g.keyboard.press('Escape')
+  g.click('[data-size=b1440]');ok('1440 then to 1919','1920px' in hint(),hint())
+  g.click('[data-size=desktop]');ok('desktop still to 1439','1440px' in hint(),hint())
+  g.click('#wb-wide');g.click('[data-add="1440"]');ok('remove chosen size recovers',g.evaluate("document.querySelectorAll('[data-size][aria-checked=true]').length")==1)
+  for k in('1440','1280'):g.click(f'[data-add="{k}"]')
+  ok('all seven',len(vis())==7,vis());g.keyboard.press('Escape');g.wait_for_timeout(200);g.screenshot(path='n3.png')
+  # social
+  g.locator('[popovertarget=wb-social][data-beside]').click();g.wait_for_timeout(200)
+  n=g.locator('[data-link]').count();print(n,'links')
+  for i in range(n):
+    e=g.locator('[data-link]').nth(i)
+    if e.get_attribute('aria-pressed')=='false':e.click()
+  ok('count',g.inner_text('#wb-social-value')==f'{n} chosen');g.wait_for_timeout(300)
+  fr=[f for f in g.frames if f!=g.main_frame][0]
+  ok('preview has all',fr.locator('.sb-nav-social-link').count()==n,fr.locator('.sb-nav-social-link').count());g.screenshot(path='n4.png')
+  for i in range(n):g.locator('[data-link]').nth(i).click()
+  g.wait_for_timeout(300);ok('none chosen',fr.locator('.sb-nav-social').count()==0)
+  g.click('[data-link=TikTok]');g.click('[data-link=Email]');g.wait_for_timeout(300)
+  ok('order',fr.locator('.sb-nav-social-link').all_inner_texts()==['TikTok','Email'],fr.locator('.sb-nav-social-link').all_inner_texts())
+  g.click('[data-link=Phone]');g.keyboard.press('Escape');g.wait_for_timeout(150);g.click('[data-set=soc][data-value=icons]');g.wait_for_timeout(300)
+  ok('icons drawn',fr.evaluate("[...document.querySelectorAll('.sb-nav-social-link')].map(e=>e.getAttribute('aria-label')+Math.round(e.querySelector('svg').getBoundingClientRect().width)).join()")=='TikTok20,Email20,Phone20',fr.evaluate("[...document.querySelectorAll('.sb-nav-social-link')].map(e=>e.getAttribute('aria-label')+Math.round(e.querySelector('svg').getBoundingClientRect().width)).join()"))
+  g.click('[data-set=soc][data-value=both]');g.wait_for_timeout(300);ok('both',fr.locator('.sb-nav-social-link svg').count()==3 and fr.locator('.sb-nav-social-link').all_inner_texts()[0].strip()=='TikTok')
+  g.set_viewport_size({'width':390,'height':844});g.wait_for_timeout(300);g.screenshot(path='n5.png')
+  ok('no sideways scroll',g.evaluate("document.documentElement.scrollWidth")<=390)
+  ok('no errors',not err,err)
+print('failures',bad)
