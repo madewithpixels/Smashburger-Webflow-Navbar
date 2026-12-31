@@ -1,5 +1,21 @@
 # SmashBurger — Status
 
+## 31 December 2026 — Main starters and private Library aligned in Preview — Codex
+
+**Changed (R-029, R-091, R-098, R-126, R-155, R-178)** Moved the five starters to the main Smashburger draft and restored their native component properties and colour variables. Added current navigation on the Home and workbench drafts. Matched the private Library CDN candidate to the same v0.3.0 release used by the main workbench and starters.
+
+**Outputs** [Page map, version and verification handoff](webflow/smashburger-site-and-library-handoff-2026-12-31.md).
+
+**Checked how** Used Designer Canvas at 820 px to check bars and the open styling switch. Used Preview at 393 px to check all five starters, their optional features, their panel bounds and Escape. Checked the five interactive workbench presets and the starter link. Verified the private candidate's saved CDN loader, both loaded files and keyboard operation on the Library source verification page.
+
+**Still open** Public release and published-page checks. Older comparison pages and existing Library versions are outside this check. No publishing, Library share or client-site changes.
+
+**Needs Michael** Release approval if the main draft is to go live. No client updates are authorised.
+
+**Next useful action** Review the two current pages via the handoff map, then publish only when authorised and verify all links on the public site.
+
+**Reviewed at commit** 04e72e0.
+
 ## 31 December 2026 — Sole public site and shared navbar build — Codex
 
 **Changed (R-091, R-098, R-126, R-155)** Recorded Michael’s choice to use Smashburger as the only public Webflow project and MWP Component Library as the private client component route. The former Resources candidate is outside the delivery plan.

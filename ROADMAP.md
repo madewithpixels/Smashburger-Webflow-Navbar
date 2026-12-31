@@ -22,7 +22,7 @@ item and its continuation notes retain any explicit required outcomes.
 
 **Michael now:** [Smashburger](https://smashburger-4b8f18.design.webflow.com/) is the sole public project. The MWP Component Library is the private route for client sites. The b545 test project is out of the public release plan. See [D-027](DECISIONS.md#d-027---one-public-site-and-one-navbar-codebase).
 
-**Next grouped work:** Bring the tested starter layouts, authoring instructions and native colour controls into the main Smashburger project alongside its existing workbench. Read back the public and Library code pins, choose one verified release for both, and verify the matching public and private builds separately. Preserve existing client versions during the isolated comparison.
+**Current draft:** The main site's five starters and the private CDN component candidate have passed their targeted Designer Preview checks on v0.3.0. Home and the workbench point to the starters in the saved draft. See the [page map and verification handoff](webflow/smashburger-site-and-library-handoff-2026-12-31.md). Publication and public verification remain open. No client site updates are authorised.
 
 ## Previous demo plan — 31 December 2026 (historical)
 
