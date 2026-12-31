@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 31 December 2026 — Layout presets stop restoring the old layout — Codex
+
+**Changed (R-091, R-213, R-003)** Fixed the workbench interaction order. It now stops the menu runtime before applying a new preset, then starts it with the selected settings. Previously, restarting the runtime restored the original layout, so a preset could change motion and extras while leaving the menu in dropdown mode.
+
+**Outputs** Saved the corrected interaction to the Layout workbench page in Webflow. The five presets now apply dropdown, full-width, left drawer, right drawer and overlay layouts in a fresh Designer Preview. The four colour targets also passed with site swatches and direct colour fields. Restored the preview to its default settings.
+
+**Checked how** Opened a fresh Designer Preview. For each preset, checked the selected layout and the open panel's position and width. For each colour target, checked both the selected field value and the matching visible menu element. Ran `git diff --check`. The public staging URL still serves the previously published version; it has not been republished in this session.
+
+**Still open** Confirm the corrected interactions on the published staging URL after publication. The Resources listing remains off.
+
+**Needs Michael** Publishing the repaired draft to staging requires explicit authority under the project rules.
+
+**Next useful action** Publish the Layout workbench draft to the Webflow staging domain, then repeat the five-layout and four-colour checks there.
+
+**Handoff** The fresh Designer Preview is open at the default settings. The local source is `webflow/smashburger-layout-workbench-2026-12-31.html`.
+
+**Reviewed at commit** b49ab28 — checked the local workbench source and the latest saved Webflow page code before the preset fix.
+
 ## 31 December 2026 — Colour target controls verified — Codex
 
 **Changed (R-091, R-213, R-003)** Checked the colour target behavior after Michael reported that swatches only changed the action button.

@@ -123,8 +123,10 @@
     const luminance=hex=>{const rgb=(hex.match(/[0-9a-f]{2}/gi)||[]).slice(0,3).map(value=>parseInt(value,16)/255).map(value=>value<=.04045?value/12.92:((value+.055)/1.055)**2.4);return rgb.length===3?.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]:0};
     const contrast=(first,second)=>{const a=luminance(first),b=luminance(second);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
     const readable=(foreground,background)=>contrast(foreground,background)>=4.5?foreground:(contrast('#0b0e0c',background)>=contrast('#edf3ee',background)?'#0b0e0c':'#edf3ee');
-    const restart=()=>{if(root.mwpNavbarLight){root.mwpNavbarLight.destroy();delete root.mwpNavbarLight}root.querySelector('[data-mwp-menu]').open=false;if(window.NavbarLight)root.mwpNavbarLight=new window.NavbarLight(root)};
+    const stop=()=>{if(root.mwpNavbarLight){root.mwpNavbarLight.destroy();delete root.mwpNavbarLight}root.querySelector('[data-mwp-menu]').open=false};
+    const start=()=>{if(window.NavbarLight)root.mwpNavbarLight=new window.NavbarLight(root)};
     const apply=()=>{
+      stop();
       const v=k=>read(k), b=k=>String(v(k)), visible=(selector,key)=>{const el=root.querySelector(selector);if(el)el.hidden=!v(key)};
       root.dataset.collapse=v('collapse');root.dataset.layout=v('layout');root.dataset.align=v('alignment');root.dataset.panelWidth=v('panelWidth');root.dataset.presets=b('presets');root.dataset.backdrop=b('backdrop');root.dataset.focusFirst=b('focusFirst');root.dataset.closeOnOutside=b('closeOutside');root.dataset.closeOnLink=b('closeLink');root.dataset.scrollLock=v('scrollLock');root.dataset.iconLines=v('iconLines');root.dataset.motion=v('motion');
       root.style.fontFamily=v('font');root.style.color=readable(v('textColor'),v('surfaceColor'));root.style.backgroundColor=v('surfaceColor');root.querySelectorAll('[data-mwp-line]').forEach(line=>line.style.backgroundColor=v('iconColor'));root.querySelector('[data-mwp-trigger]').style.color=readable(v('textColor'),v('surfaceColor'));root.querySelector('[data-mwp-trigger]').style.backgroundColor=v('surfaceColor');root.querySelector('[data-mwp-panel]').style.backgroundColor=v('surfaceColor');root.querySelectorAll('.sb-playground-link,.sb-playground-link-2').forEach(link=>link.style.color=readable(v('textColor'),v('surfaceColor')));const cta=root.querySelector('[data-sb-cta]');cta.style.backgroundColor=v('accentColor');cta.style.color=readable('#0b0e0c',v('accentColor'));
@@ -136,7 +138,7 @@
       root.querySelector('[data-sb-cta]').textContent=v('ctaLabel');root.querySelector('[data-sb-cta]').href=v('ctaHref');
       root.querySelectorAll('[data-social]').forEach((a,i)=>{const keys=['facebook','instagram','linkedin','tiktok','threads','x','whatsapp','telephone','email'];const key=keys[i];const toggle='show'+key[0].toUpperCase()+key.slice(1);a.href=v(key);a.hidden=!v(toggle)||(i<7?!v('showSocials'):!v('showContacts'));a.textContent=v(i<7?'showSocialLabels':'showContactLabels')?names[i]:'●';const old=a.querySelector('img');if(old)old.remove();const icon=v(key+'Icon');if(icon){const img=document.createElement('img');img.className='sb-playground-social-icon';img.src=icon;img.alt='';a.prepend(img)}});
       root.querySelectorAll('[data-mwp-submenu-icon]').forEach(icon=>{icon.hidden=!v('submenuArrows');icon.style.transitionDuration=v('submenuIconDuration');icon.style.transitionTimingFunction=v('submenuIconEasing');icon.style.setProperty('--mwp-nav-submenu-icon-rotation',v('submenuIconRotation'))});
-      status.textContent='Preview updated. Open the menu to try your settings.';restart();
+      status.textContent='Preview updated. Open the menu to try your settings.';start();
     };
     form.addEventListener('submit',event=>event.preventDefault());form.addEventListener('input',apply);form.addEventListener('change',apply);appearance.addEventListener('input',apply);appearance.addEventListener('change',apply);
       document.querySelector('[data-sb-reset]').addEventListener('click',()=>{Object.entries(defaults).forEach(([k,v])=>set(k,v));apply()});
