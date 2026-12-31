@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 31 December 2026 — Workbench styling moved into Webflow classes — Codex
+
+**Changed (R-091, R-213, R-003)** Removed the workbench's page-level CSS rules and moved its presentation into native Webflow class styles. This follows Michael's standing rule: use native Webflow controls wherever they can do the job.
+
+**Outputs** Preset cards, the appearance panel, colour controls, swatches, navigation preview, burger lines and supporting text use Webflow styles that can be inspected in Designer. The page head now contains only the pinned navbar stylesheet link. The footer script remains for interactive presets and preview controls, which update the menu in response to visitor input. Updated the local source notes to match.
+
+**Checked how** Webflow page-code readback confirms there is no embedded page-level style block, and the footer retains the interaction script. Style readback confirms native styles for the preset layout, appearance panel, swatches, navigation colours and visible burger lines. The page was not published; Designer Preview and the public page have not been visually checked after this change.
+
+**Still open** Review the panel in Designer Preview and confirm it matches the intended layout. Check the presets and colour controls in Preview. Republish only after Michael explicitly authorises it.
+
+**Needs Michael** Explicit authority is still required to publish the repaired workbench page.
+
+**Next useful action** Open /layout-workbench in Designer Preview and inspect the top menu and “Start with a look” panel before any republish.
+
+**Handoff** Keep the Resources listing off. The Webflow draft has native presentation styles and custom code only for preview interaction and the pinned navbar runtime.
+
+**Reviewed at commit** 8eebdd7 — checked current workbench source, native style readback and saved page-code readback.
+
 ## 31 December 2026 — Repaired workbench script error — Codex
 
 **Changed (R-091, R-213)** Fixed the page script that stopped the beginner workbench from building its controls or setting the burger-line colour.
