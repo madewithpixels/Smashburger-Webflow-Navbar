@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 31 December 2026 — Presets corrected to layouts and features — Codex
+
+**Changed (R-091, R-213)** Corrected the beginner workbench after Michael clarified that its presets should demonstrate menu layouts and feature combinations, while “Make it yours” should use the Webflow site's saved variables.
+
+**Outputs** The saved page now offers five menu examples: dropdown, full-width, left drawer, right drawer and full-screen overlay. Each changes layout, motion and feature switches without changing the user's font or colours. “Make it yours” uses the site's two font-family variables, eleven named colours and saved spacing, type-size and corner-radius values. Colour swatches apply to a selected part of the preview; the colour pickers allow further changes. The saved Webflow variables themselves are not changed.
+
+**Checked how** Read the site's Webflow variable collections and values and confirmed there are no uploaded custom fonts. Webflow readback confirms five distinct preset buttons and the updated page code. The site last published at 13:36:01 UTC and the page was updated at 13:46:16 UTC, so the latest saved edits are not live. No visual or runtime check was made.
+
+**Still open** Review each preset, font, colour swatch, colour picker and extra variable control in Designer Preview. Check the burger lines against the default site colours. Then decide whether the demo is ready to publish.
+
+**Needs Michael** Explicit authorisation is still needed to republish this page. The Resources listing remains off.
+
+**Next useful action** Open `/layout-workbench` in Designer Preview, compare the five layouts, then try a site colour on each preview target.
+
+**Handoff** Preset names and details are in the page source and saved page code. Site values used come from `MWP Demo Theme` plus the site's Base collection colours; the two font variables are Arial and Courier New.
+
+**Reviewed at commit** `ab69e26` — checked the workbench source and the Webflow variable collection before this correction.
+
 ## 31 December 2026 — Beginner-friendly layout demo saved — Codex
 
 **Changed (R-091, R-213)** Reworked the Layout workbench so a first-time visitor can understand SmashBurger before seeing its full set of settings.

@@ -20,6 +20,14 @@
 .sb-playground-preset-note { margin: .75rem 0 1rem; line-height: 1.5; }
 .sb-playground-appearance { margin: 1rem 0; padding: .3rem 1rem 1rem; border: 1px solid #ded9df; border-radius: .65rem; background: #fff; }
 .sb-playground-appearance .sb-playground-group { margin-top: .3rem; padding-top: .6rem; border-top: 0; }
+.sb-playground-palette-title { margin: 1rem 0 .5rem; font-weight: 700; }
+.sb-playground-palette { display: flex; flex-wrap: wrap; gap: .6rem; }
+.sb-playground-swatch { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.25rem; padding: .3rem .55rem; border: 1px solid #c9c2cb; border-radius: .45rem; background: #fff; color: #302a32; font: inherit; font-size: .82rem; cursor: pointer; }
+.sb-playground-swatch-dot { width: 1.25rem; height: 1.25rem; border: 1px solid rgb(0 0 0 / .2); border-radius: 50%; }
+.sb-playground-swatch:focus { outline: 3px solid #a87943; outline-offset: 3px; }
+.sb-playground-site-vars { margin-top: 1rem; padding-top: .8rem; border-top: 1px solid #ded9df; }
+.sb-playground-site-vars > summary { color: #312631; font-weight: 700; cursor: pointer; }
+.sb-playground-site-vars .sb-playground-controls { margin-top: .8rem; }
 .sb-playground-advanced { margin-top: 1.2rem; }
 .sb-playground-advanced-summary { display: block; width: fit-content; }
 .sb-playground-advanced-summary span { margin-top: .25rem; }
