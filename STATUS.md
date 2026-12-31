@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 31 December 2026 — Workbench contrast and colour labels fixed — Codex
+
+**Changed (R-091, R-213, R-003)** Fixed the two display problems shown in Michael's screenshots: low-contrast links and button text, plus colour labels squeezed together.
+
+**Outputs** Updated the actual navigation-link class to use the light site text colour, and set the action-button combo class to use dark text on the bright accent. The preview script now keeps menu text readable against the selected background and chooses readable action-button text for each chosen button colour. Colour swatches no longer shrink and their names stay on one line, wrapping to another row when needed.
+
+**Checked how** Webflow style readback confirms the saved link and action-button colours and the swatch sizing rules. The updated local interaction script compiled successfully and was saved back to the Webflow page. The Designer snapshot tool did not return an image, so visual Preview confirmation remains open. Nothing was published.
+
+**Still open** Recheck the saved page visually in Designer Preview, especially the dark menu links, action button and colour swatch rows. Republish only after Michael explicitly authorises it.
+
+**Needs Michael** Explicit authority remains required to publish the repaired workbench page.
+
+**Next useful action** Open the Layout workbench in Designer Preview and confirm the navigation text and colour names are easy to read.
+
+**Handoff** Keep the Resources listing off. The changes are saved on the main Smashburger draft page only.
+
+**Reviewed at commit** 896cba1 — checked the existing workbench styles and page tree before the screenshot corrections.
+
 ## 31 December 2026 — Workbench styling moved into Webflow classes — Codex
 
 **Changed (R-091, R-213, R-003)** Removed the workbench's page-level CSS rules and moved its presentation into native Webflow class styles. This follows Michael's standing rule: use native Webflow controls wherever they can do the job.
