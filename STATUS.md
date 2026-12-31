@@ -1,5 +1,23 @@
 # SmashBurger — Status
 
+## 31 December 2026 — Colour target controls verified — Codex
+
+**Changed (R-091, R-213, R-003)** Checked the colour target behavior after Michael reported that swatches only changed the action button.
+
+**Outputs** Confirmed the saved workbench works in a fresh Designer Preview. Choosing “Menu text” changed the menu link colour, “Menu background” changed the panel, “Action button” changed the button, and “Burger lines” changed all three lines. Contrast stays readable when a chosen colour would make the text hard to see. Restored the preview to its default colours after checking.
+
+**Checked how** Used a fresh Designer Preview tab, confirmed it loaded the latest saved interaction script, then chose each target and clicked a named site colour. Read back the matching colour field and visible preview style after each click. The already-open Designer Preview had older compiled code; reopening Preview loaded the saved version and passed. The public page was not republished.
+
+**Still open** Michael may review the fresh Designer Preview. The latest saved workbench is not published, and the Resources listing remains off.
+
+**Needs Michael** Explicit authority is still required before publishing the repaired workbench.
+
+**Next useful action** Use the fresh Layout workbench Preview tab now open to review the four target controls, then authorise publication only if the demo looks ready.
+
+**Handoff** The fresh preview was left open at the default colours. The older preview tab may need reopening to load the latest saved code.
+
+**Reviewed at commit** 8506915 — checked the saved page code and the fresh Designer Preview target behavior.
+
 ## 31 December 2026 — Workbench contrast and colour labels fixed — Codex
 
 **Changed (R-091, R-213, R-003)** Fixed the two display problems shown in Michael's screenshots: low-contrast links and button text, plus colour labels squeezed together.
