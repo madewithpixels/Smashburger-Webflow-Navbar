@@ -1,5 +1,21 @@
 # SmashBurger — Status
 
+## 31 December 2026 — Workbench menu stays closed while designing — Codex
+
+**Changed (R-029, R-091, R-003)** Restored the existing Canvas authoring pattern on the standalone Layout workbench header. The navbar behaviour and layout defaults come from the pinned CDN. The page script drives the visitor's workbench controls.
+
+**Outputs** Saved a separate Canvas Code Embed on the demo header and set its `data-canvas-open` custom attribute to `false`. Change it to `true` in the header's Settings to show the panel and style its native classes, then set it back to `false`.
+
+**Checked how** Confirmed the Webflow backup before editing. In Designer, the panel had zero height with the setting off and became visible with it on. Restored the off setting. In a fresh Preview the panel began hidden and opened from the Menu trigger.
+
+**Still open** Check the saved workbench on staging after publication. There is no new published version from this session.
+
+**Needs Michael** Explicit publication authority under the project rules.
+
+**Next useful action** Verify the demo on the staging domain once published. Review layout defaults and class overrides in a cloned copy as part of the clonable trial.
+
+**Reviewed at commit** 650c497.
+
 ## 31 December 2026 — Layout presets stop restoring the old layout — Codex
 
 **Changed (R-091, R-213, R-003)** Fixed the workbench interaction order. It now stops the menu runtime before applying a new preset, then starts it with the selected settings. Previously, restarting the runtime restored the original layout, so a preset could change motion and extras while leaving the menu in dropdown mode.

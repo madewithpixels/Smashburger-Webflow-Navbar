@@ -1,5 +1,5 @@
 <div class="sb-page">
-      <header class="sb-nav sb-playground-nav" id="sb-demo-navigation" data-mwp-navbar="true" data-collapse="always" data-layout="dropdown" data-align="right" data-panel-width="24rem" data-presets="true" data-backdrop="true" data-close-on-link="true" data-close-on-outside="true" data-scroll-lock="auto">
+      <header class="sb-nav sb-playground-nav" id="sb-demo-navigation" data-mwp-navbar="true" data-collapse="always" data-canvas-open="false" data-layout="dropdown" data-align="right" data-panel-width="24rem" data-presets="true" data-backdrop="true" data-close-on-link="true" data-close-on-outside="true" data-scroll-lock="auto">
         <div class="sb-nav-inner sb-playground-nav-inner" data-mwp-inner="true">
           <a class="sb-nav-brand sb-playground-brand" href="/demo" data-sb-brand>SmashBurger</a>
           <details class="sb-nav-menu sb-playground-menu" data-mwp-menu="true" data-mwp-motion="mwp-motion-dropdown" data-mwp-open-duration="280ms" data-mwp-close-duration="220ms" data-mwp-distance="1.5rem" data-mwp-easing="cubic-bezier(0.22, 1, 0.36, 1)" data-mwp-stagger="0ms" data-mwp-icon-duration="220ms">
@@ -13,6 +13,13 @@
             <div class="sb-playground-secondary" data-mwp-secondary="true" data-sb-secondary><div class="sb-playground-socials" data-mwp-socials="true" data-sb-socials></div><div class="sb-playground-contacts" data-mwp-contacts="true" data-sb-contacts></div></div>
           </nav>
         </div><div class="sb-nav-backdrop sb-playground-backdrop" data-mwp-backdrop="true" aria-hidden="true"></div>
+        <style>
+          /* Keep this in a separate Code Embed so it runs in Designer Canvas. */
+          html.wf-design-mode #sb-demo-navigation[data-collapse="always"]:not([data-canvas-open="true" i]) [data-mwp-panel],
+          html.wf-design-mode #sb-demo-navigation [data-mwp-backdrop] {
+            display: none;
+          }
+        </style>
       </header>
 <main class="sb-playground">
   <header class="sb-playground-intro">
