@@ -1,0 +1,35 @@
+diff --git a/src/site/menu-circle.js b/src/site/menu-circle.js
+index 3e34886..9630e8c 100644
+--- a/src/site/menu-circle.js
++++ b/src/site/menu-circle.js
+@@ -5,7 +5,7 @@
+   var bar = document.querySelector('[data-mwp-navbar]'),
+     panel = bar && bar.querySelector('[data-mwp-panel]'),
+     menu = bar && bar.querySelector('[data-mwp-menu]'),
+-    burger = menu && menu.querySelector('summary'),
++    burger = menu && menu.querySelector('summary, [data-mwp-trigger]'),
+     layers = panel ? [].slice.call(panel.querySelectorAll('[class*="menu-wipe-"]')) : [];
+   if (!burger || !layers.length || !window.CSS || !CSS.supports('clip-path', 'circle(1px at 1px 1px)')) return;
+   var REST = 90, // frames with nothing moving before it stops watching: the close waits for the links to leave first
+diff --git a/src/site/menu-links-off-home.js b/src/site/menu-links-off-home.js
+index ac7aac3..714816a 100644
+--- a/src/site/menu-links-off-home.js
++++ b/src/site/menu-links-off-home.js
+@@ -29,7 +29,7 @@
+         } catch (err) {}
+       }
+       var m = document.querySelector('[data-mwp-menu]');
+-      var s = m && m.open && m.querySelector('summary');
++      var s = m && m.open && m.querySelector('summary, [data-mwp-trigger]');
+       if (!s || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+         window.location.href = to;
+         return;
+@@ -41,7 +41,7 @@
+       var c = document.createElement('div');
+       c.setAttribute('data-mwp-leave', '');
+       c.style.cssText = 'position:fixed;inset:0;z-index:997;background:var(--slate,#2b464e)';
+-      c.innerHTML = '<style>.menu-button:not(summary){visibility:hidden !important}[data-mwp-menu] summary{opacity:0 !important;transition:opacity 500ms ease !important}</style>';
++      c.innerHTML = '<style>.menu-button:not(summary, [data-mwp-trigger], [data-mwp-close]){visibility:hidden !important}[data-mwp-menu] .menu-button,[data-mwp-close]{opacity:0 !important;transition:opacity 500ms ease !important}</style>';
+       document.body.appendChild(c);
+       s.click();
+       setTimeout(function () {

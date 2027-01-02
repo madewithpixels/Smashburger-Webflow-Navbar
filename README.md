@@ -1,5 +1,32 @@
 # SmashBurger
 
+SmashBurger is a navigation menu for Webflow that you configure on a web page, copy, and paste into the Designer. The same menu can be copied as HTML, Astro or Stacki code.
+
+**Use it:** <https://smashburger-navbar.webflow.io/> (the site was called `smashburger-4b8f18` until 2 January 2027; older links to that address no longer work).
+
+## Current version: the builder (since 31 December 2026)
+
+Everything is made from one file, [`menu.js`](Claude%20outputs/SmashBurger%20workbench/menu.js).
+
+| File or folder | What it is |
+| --- | --- |
+| [`Claude outputs/SmashBurger workbench/`](Claude%20outputs/SmashBurger%20workbench/) | The builder. `menu.js` makes the menu. `wb.html`, `wb.js` and `wb.css` are the page around it. |
+| `build.py` in that folder | Run it after any change. It writes `index.html` (the page on its own) and `page.js` (the script for Webflow). |
+| [`e2e/`](Claude%20outputs/SmashBurger%20workbench/e2e/README.md) in that folder | The tests, and the [brief for Codex](Claude%20outputs/SmashBurger%20workbench/e2e/CODEX-BRIEF.md). |
+| [`concepts/smash-launch/`](concepts/smash-launch/README.md) | The Home page design and the extra code it needs. |
+
+What a pasted menu is made of:
+
+- Ordinary Webflow elements and `sb-nav` classes. Colours, type, spacing, Hover, Pressed, Focused and Current are all Style panel settings.
+- Two code embeds. One joins up the opening and closing. The other helps with keyboard use, scrolling and older browsers. Neither should ever beat a Style panel setting, and the tests check that.
+- Settings as attributes on the header, such as `data-open-time` and `data-stagger-delay`.
+
+Live in three places besides the public site: Home on madewithpixels, Voice Focus, and the draft SmashBurger page on madewithpixels (`mwp-webflow/src/workbench/`, a copy of `page.js`). Those sites keep the version they were given until someone updates them.
+
+## Earlier versions: the component (v0.3.0 and before)
+
+**History, kept for the released files.** The Library component below was replaced by the builder on 31 December 2026 and deleted from the MWP Component Library on 1 January 2027 ([D-028](DECISIONS.md#d-028---the-builder-replaces-the-library-component)). The released CDN files stay available for sites still using them.
+
 SmashBurger is a CSS-first, Webflow-native replacement for the native Navbar component. It keeps one shared set of links for expanded and collapsed layouts, exposes useful choices as component properties, and uses JavaScript for progressive enhancement.
 
 The canonical repository is `madewithpixels/Smashburger-Webflow-Navbar`; the working checkout is `/Users/michaelauty/Work on MacStudio/Smashburger-Webflow-Navbar`. The package is `smashburger-webflow-navbar`.

@@ -275,3 +275,13 @@ Promote the tested `0.3.0-rc.1` build to stable `v0.3.0` in the canonical public
 **Decision:** Use Smashburger as the sole public Webflow project, with the demo, workbench and clonable route together. Retire b545 from the release plan. Use MWP Component Library for the private reusable component.
 **Implementation:** Maintain navbar behaviour, layout defaults and the Designer helper in the canonical repository. Generate the pinned CDN assets and self-contained Library Embed from the same tagged source. The public navbar and the current private Library release should target the same verified source revision. The workbench’s visitor controls stay page-specific. Webflow classes, variables and component properties own native styling and authoring.
 **Consequence:** Compare the actual pins and generated embeds before changing either target. Test the same release in Smashburger and in an isolated Library consumer before any authorised publication or Library share. Existing client installs can retain their pinned versions. This decision records the delivery route and does not authorise individual publishes or upgrades.
+
+## D-028 - The builder replaces the Library component
+
+**Status:** Accepted
+**Date:** 1 January 2027, recorded 2 January 2027
+**Supersedes:** D-027 for the private Library component and the shared v0.3.0 codebase. D-027's choice of one public site stands.
+**Source:** Michael's instructions to Claude in chat, 31 December 2026 to 2 January 2027: rebuild the menu with neutral styling and no numbered classes; "no point keeping Codexs' work"; put the workbench on madewithpixels and "you can do both"; "Yes - clean up the library"; publish and share the Library; and on 2 January, "Webflow has its own means of setting current and :hover, :active styles - we should use them".
+**Decision:** SmashBurger is the menu made by the builder (`menu.js`). Visitors configure it, copy it and paste it. Styling belongs to Webflow classes and Webflow's own states. Custom code is limited to what Webflow has no control for, and must lose to any Style panel setting.
+**Implementation:** The five old menus, their 16 placed copies and eight test pages were deleted from the MWP Component Library, shared as Library version 26. madewithpixels and Voice Focus now use the new menu.
+**Consequence:** The v0.3.0 and earlier files stay published for sites that still load them. Before removing any, check Lattice for an unlinked copy. Changes to `menu.js` need the tests in `e2e/` to pass, and need carrying to the Webflow Home page and `mwp-webflow/src/workbench/`.

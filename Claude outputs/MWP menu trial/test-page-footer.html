@@ -1,0 +1,123 @@
+<!-- New menu test only. Copies of menu-circle.js and menu-links-off-home.js that also find the new burger button.
+     When the menu goes live, those two files get this change in mwp-webflow and this block goes. -->
+<script>
+// Menu as a circle (Michael, 27 Dec 2026): the four colour layers grow out of the burger button and shrink back into it.
+// The Webflow interaction "Menu Wipe" still runs the show: this reads how far down it has moved each layer and draws that as a circle, so its
+// timings, eases and the faster close all carry over. In code because an interaction can't aim a circle at a button that moves about.
+(function () {
+  var bar = document.querySelector('[data-mwp-navbar]'),
+    panel = bar && bar.querySelector('[data-mwp-panel]'),
+    menu = bar && bar.querySelector('[data-mwp-menu]'),
+    burger = menu && menu.querySelector('summary, [data-mwp-trigger]'),
+    layers = panel ? [].slice.call(panel.querySelectorAll('[class*="menu-wipe-"]')) : [];
+  if (!burger || !layers.length || !window.CSS || !CSS.supports('clip-path', 'circle(1px at 1px 1px)')) return;
+  var REST = 90, // frames with nothing moving before it stops watching: the close waits for the links to leave first
+    running = false,
+    quiet = 0,
+    begun = true, // the interaction has drawn something since the menu was opened
+    opened = 0; // when that was
+
+  function part(layer) {
+    var y = parseFloat(window.gsap.getProperty(layer, 'yPercent')); // -101 = away, 0 = covering
+    return Math.max(0, Math.min(1, 1 + (y || 0) / 101));
+  }
+  function draw() {
+    var b = burger.getBoundingClientRect(),
+      parts = layers.map(part),
+      moved = false;
+    // before its very first frame the interaction leaves the layers where they lie, covering everything: hold them shut until it starts
+    if (!begun && (Math.min.apply(null, parts) < 1 || MWP.reduce.matches || performance.now() - opened > 500)) begun = true;
+    layers.forEach(function (layer, i) {
+      var r = layer.getBoundingClientRect(),
+        x = b.left + b.width / 2 - r.left,
+        y = b.top + b.height / 2 - r.top,
+        far = Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y)) + 2, // to the furthest corner
+        p = begun ? parts[i] : 0,
+        shape = p === 1 ? 'none' : 'circle(' + (far * p).toFixed(1) + 'px at ' + x.toFixed(1) + 'px ' + y.toFixed(1) + 'px)';
+      if (layer.style.clipPath !== shape) {
+        layer.style.clipPath = shape;
+        moved = true;
+      }
+    });
+    return moved;
+  }
+  function tick() {
+    quiet = draw() ? 0 : quiet + 1;
+    if (quiet < REST) requestAnimationFrame(tick);
+    else running = false;
+  }
+  function run() {
+    if (!window.gsap) return panel.removeAttribute('data-mwp-circle'); // no interactions engine: leave the layers to the stylesheet
+    panel.setAttribute('data-mwp-circle', '');
+    quiet = 0;
+    if (!running) {
+      running = true;
+      requestAnimationFrame(tick);
+    }
+  }
+  panel.setAttribute('data-mwp-circle', '');
+  document.addEventListener('mwp-nav:open', function () {
+    begun = false;
+    opened = performance.now();
+    run();
+  });
+  document.addEventListener('mwp-nav:close', run);
+  MWP.onResize(function () {
+    if (menu.open) run();
+  });
+})();
+
+// Every page except Home: the menu's "#" section links go to those sections on Home (menu closes over a slate layer, then navigates; Home's slate arrival cover takes over).
+// The menu's Home link leaves the same way, with a note for Home to open with its hero already in place (src/arrive/home-still.js).
+(function () {
+  if (location.pathname === '/' || location.pathname === '') return;
+  var MAP = { About: '/#about', Pricing: '/#pricing', Work: '/#portfolio', Testimonials: '/#testimonials', Contact: '/#contact' };
+  function fix() {
+    var links = document.querySelectorAll('a[href="#"]');
+    for (var i = 0; i < links.length; i++) {
+      var to = MAP[(links[i].textContent || '').trim()];
+      if (to) {
+        links[i].setAttribute('href', to);
+        links[i].setAttribute('data-r145', '');
+      }
+    }
+  }
+  fix();
+  new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener(
+    'click',
+    function (e) {
+      var a = e.target.closest && e.target.closest('a[data-r145], [data-mwp-panel] .mwp-css-nav_link[href="/"]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault();
+      e.stopImmediatePropagation(); // the site bundle has its own copy of this, which does not know the new burger
+      var to = a.getAttribute('href');
+      if (to === '/') {
+        try {
+          sessionStorage.setItem('mwp-home-still', String(Date.now()));
+        } catch (err) {}
+      }
+      var m = document.querySelector('[data-mwp-menu]');
+      var s = m && m.open && m.querySelector('summary, [data-mwp-trigger]');
+      if (!s || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.location.href = to;
+        return;
+      }
+      // Slate layer under the menu (same colour as Home's arrival cover): the bars slide out over it, never over the page.
+      // The header's Back / phone / email buttons are hidden for the same moment (the bars were covering them), so they don't pop in once the bars have gone.
+      // The burger (the menu's summary) fades out over the close time instead of vanishing when the page changes.
+      // All of it goes when the layer is removed (back/forward-cache return).
+      var c = document.createElement('div');
+      c.setAttribute('data-mwp-leave', '');
+      c.style.cssText = 'position:fixed;inset:0;z-index:997;background:var(--slate,#2b464e)';
+      c.innerHTML = '<style>.menu-button:not(summary, [data-mwp-trigger], [data-mwp-close]){visibility:hidden !important}[data-mwp-menu] .menu-button,[data-mwp-close]{opacity:0 !important;transition:opacity 500ms ease !important}</style>';
+      document.body.appendChild(c);
+      s.click();
+      setTimeout(function () {
+        window.location.href = to;
+      }, parseInt(m.getAttribute('data-mwp-close-duration'), 10) || 1000);
+    },
+    true,
+  );
+})();
+</script>

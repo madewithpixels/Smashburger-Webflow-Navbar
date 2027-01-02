@@ -6,6 +6,16 @@ Updated with Michael’s Q-01–Q-07 answers on 14 October 2026 (this session).
 Michael settled D-012 and D-013 in boss on 15 October 2026. SmashBurger remains the
 product identity; the `sb-nav` class mapping and new repository/local path are set.
 
+## Current scope (2 January 2027)
+
+The product is the builder and the menu it makes ([D-028](DECISIONS.md#d-028---the-builder-replaces-the-library-component)). S-01 to S-05 still hold, with one change: the menu uses the browser's own popover in place of `details`, and a small script covers browsers without it. S-06 and S-07 apply only to the released v0.3.0 files and earlier. Lite (S-08 and the boundary below) is retired with the component.
+
+**In:** five layouts, the builder's settings, copying to Webflow, HTML, Astro and Stacki, the guide, and the tests.
+**Out, for now:** a mega menu, an app or Designer extension, a Library component, paid features.
+**Done means:** the tests in `e2e/` pass in all three browser engines, the Webflow paste checks pass, and Michael accepts it.
+
+Everything from here down describes the earlier component and is kept as history.
+
 ## Purpose
 
 A CSS-first, Webflow-native replacement for the native Navbar, with one shared set

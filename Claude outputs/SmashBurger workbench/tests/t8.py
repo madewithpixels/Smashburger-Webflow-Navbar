@@ -26,7 +26,7 @@ with sync_playwright() as p:
   for i in range(n):
     e=g.locator('[data-link]').nth(i)
     if e.get_attribute('aria-pressed')=='false':e.click()
-  ok('count',g.inner_text('#wb-social-value')==f'{n} chosen');g.wait_for_timeout(300)
+  ok('count',g.locator('[data-link][aria-pressed=true]').count()==n);g.wait_for_timeout(300)
   fr=[f for f in g.frames if f!=g.main_frame][0]
   ok('preview has all',fr.locator('.sb-nav-social-link').count()==n,fr.locator('.sb-nav-social-link').count());g.screenshot(path='n4.png')
   for i in range(n):g.locator('[data-link]').nth(i).click()

@@ -1,0 +1,54 @@
+<style>
+/* SmashBurger menu: joins the open and closed states of the popover. The look is all on the classes. */
+[data-mwp-panel][popover] { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; background: none; color: inherit; box-sizing: border-box; overflow: hidden auto; overscroll-behavior: contain; align-content: center; justify-items: center; visibility: hidden; pointer-events: none; transition: visibility 0s 1s; }
+[data-mwp-panel][popover]:popover-open { visibility: visible; pointer-events: auto; transition-delay: 0s; }
+[data-mwp-panel][popover]::backdrop { background: none; }
+html:has([data-mwp-panel]:popover-open) { overflow: hidden; }
+[data-mwp-navbar] button.menu-button { margin: 0; font: inherit; }
+[data-mwp-close] { position: fixed; z-index: 1; pointer-events: auto; }
+[data-mwp-line] { transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 200ms; }
+:popover-open > [data-mwp-close] [data-mwp-line]:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+:popover-open > [data-mwp-close] [data-mwp-line]:nth-child(2) { opacity: 0; }
+:popover-open > [data-mwp-close] [data-mwp-line]:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+/* Links fade in one after another. The Menu Wipe interaction moves their text at the same time. */
+[data-mwp-panel][popover] [data-mwp-item] { opacity: 0; transform: translateY(0.5rem); transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1); }
+[data-mwp-panel][popover]:popover-open [data-mwp-item] { opacity: 1; transform: none; transition-duration: 1.45s; transition-delay: calc(var(--i, 0) * 80ms); }
+.mwp-css-nav_link:nth-child(2) { --i: 1; } .mwp-css-nav_link:nth-child(3) { --i: 2; } .mwp-css-nav_link:nth-child(4) { --i: 3; } .mwp-css-nav_link:nth-child(5) { --i: 4; } .mwp-css-nav_link:nth-child(6) { --i: 5; } .mwp-css-nav_secondary-link { --i: 7; } .mwp-css-nav_secondary-link:nth-child(2) { --i: 8; }
+@media (prefers-reduced-motion: reduce) { [data-mwp-panel][popover], [data-mwp-line], [data-mwp-panel][popover] [data-mwp-item] { transition: none !important; } }
+/* The cookie banner stays above the open menu */
+#cc-banner[popover] { top: auto; padding: 0; }
+/* No JavaScript: the site's CSS shows the menu as a small card beside the burger, which opens and closes it */
+@media (scripting: none) { [data-mwp-close] { display: none !important; } .header .mwp-css-nav_inner > .mwp-css-nav_menu:not([open]) ~ nav.mwp-css-nav_panel:popover-open { display: block !important; } .mwp-css-nav_menu:has(~ :popover-open) [data-mwp-line]:nth-child(1) { transform: translateY(7px) rotate(45deg); } .mwp-css-nav_menu:has(~ :popover-open) [data-mwp-line]:nth-child(2) { opacity: 0; } .mwp-css-nav_menu:has(~ :popover-open) [data-mwp-line]:nth-child(3) { transform: translateY(-7px) rotate(-45deg); } }
+</style>
+<script>
+/* SmashBurger menu. The panel is a native popover: the browser handles opening, Escape and focus. This sends the
+   mwp-nav:open and mwp-nav:close events that the site's scripts and the Menu Wipe interaction listen for. */
+(() => {
+  const root = document.querySelector('[data-mwp-navbar]'), menu = root && root.querySelector('[data-mwp-menu]'), panel = root && root.querySelector('[data-mwp-panel]');
+  if (!panel || !panel.showPopover || root.sbMenu) return;
+  root.sbMenu = true;
+  const burger = root.querySelector('[data-mwp-trigger]'), cross = panel.querySelector('[data-mwp-close]');
+  let open = false;
+  // The site's scripts read and set menu.open, as they would on a details element
+  Object.defineProperty(menu, 'open', { configurable: true, get: () => open, set: (v) => { if (!!v !== open) v ? panel.showPopover() : panel.hidePopover(); } });
+  // The close button sits exactly over the burger, wherever the header has put it
+  const place = () => { const r = burger.getBoundingClientRect(); for (const [k, v] of [['left', r.left], ['top', r.top], ['width', r.width], ['height', r.height]]) cross.style[k] = v + 'px'; };
+  const follow = (until) => { place(); if (open && performance.now() < until) requestAnimationFrame(() => follow(until)); };
+  panel.addEventListener('beforetoggle', (e) => {
+    open = e.newState === 'open';
+    menu.toggleAttribute('open', open);
+    root.dataset.state = open ? 'open' : 'closed';
+    if (open) follow(performance.now() + 600); else banner(false);
+    root.dispatchEvent(new CustomEvent('mwp-nav:' + (open ? 'open' : 'close'), { bubbles: true, detail: { root, menu, trigger: burger, panel } }));
+  });
+  // An open popover sits above everything, so the cookie banner becomes one too while the menu is open
+  const banner = (on) => {
+    const b = document.getElementById('cc-banner');
+    if (!b || on === b.hasAttribute('popover')) return;
+    if (on) { b.setAttribute('popover', 'manual'); b.showPopover(); } else { if (b.matches(':popover-open')) b.hidePopover(); b.removeAttribute('popover'); }
+  };
+  panel.addEventListener('toggle', () => banner(open));
+  panel.addEventListener('click', (e) => { if (open && e.target.closest('a')) panel.hidePopover(); });
+  addEventListener('resize', () => { if (open) place(); });
+})();
+</script>

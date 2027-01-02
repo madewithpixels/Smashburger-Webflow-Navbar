@@ -18,9 +18,33 @@ future products or superseded designs; see DECISIONS for supersession.
 Exit criteria are left blank where the source has no separate criteria; the verbatim
 item and its continuation notes retain any explicit required outcomes.
 
-## Immediate attention — one public SmashBurger site
+## Immediate attention — test the builder (2 January 2027)
 
-**Michael now:** [Smashburger](https://smashburger-4b8f18.design.webflow.com/) is the sole public project. The MWP Component Library is the private route for client sites. The b545 test project is out of the public release plan. See [D-027](DECISIONS.md#d-027---one-public-site-and-one-navbar-codebase).
+The builder at [smashburger-navbar.webflow.io](https://smashburger-navbar.webflow.io/) is the product ([D-028](DECISIONS.md#d-028---the-builder-replaces-the-library-component)). Items before R-274 belong to the earlier component unless they say otherwise.
+
+#### R-274 · Automatic tests for the menu, the builder and a published page.
+**State:** built · **Evidence:** verified (local), Chrome's engine only · **Acceptance:** pending
+**Source:** Michael in chat, 2 January 2027. [How to run them](Claude%20outputs/SmashBurger%20workbench/e2e/README.md).
+
+#### R-275 · Fix the three builder faults the tests found: code copies missing most of their rules, short screens cutting off Dropdown and Full width, late hover styles.
+**State:** built · **Evidence:** verified (local). Saved on Home in Webflow, not published · **Acceptance:** pending
+**Exit criteria:** published, and the HTML copy from the public page contains `html:root`.
+
+#### R-276 · Codex to run the tests in Firefox and the Safari engine, do the Webflow paste checks, and try to break the menu.
+**State:** planned · **Evidence:** none · **Acceptance:** pending
+**Source:** [the brief](Claude%20outputs/SmashBurger%20workbench/e2e/CODEX-BRIEF.md).
+
+#### R-277 · Keep a transition set on the links in the Style panel when "one after another" is on.
+**State:** planned · **Evidence:** none · **Acceptance:** pending
+Known gap, marked in the tests.
+
+#### R-278 · Let Designer style the large Overlay links in the Home page demo.
+**State:** planned · **Evidence:** none · **Acceptance:** pending
+Known gap, marked in the tests. Home's head code sets their size and spacing, and the class is not in that site's Designer.
+
+## Earlier position — one public SmashBurger site (31 December 2026, superseded by D-028)
+
+**Michael then:** [Smashburger](https://smashburger-4b8f18.design.webflow.com/) is the sole public project. The MWP Component Library is the private route for client sites. The b545 test project is out of the public release plan. See [D-027](DECISIONS.md#d-027---one-public-site-and-one-navbar-codebase).
 
 **Current draft:** The main site's five starters and the private CDN component candidate have passed their targeted Designer Preview checks on v0.3.0. Home and the workbench point to the starters in the saved draft. See the [page map and verification handoff](webflow/smashburger-site-and-library-handoff-2026-12-31.md). Publication and public verification remain open. No client site updates are authorised.
 

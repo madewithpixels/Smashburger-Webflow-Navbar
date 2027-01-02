@@ -1,5 +1,385 @@
 # SmashBurger — Status
 
+## 2 January 2027 — Landscape hero alignment — Codex
+
+**Changed** R-091. Michael’s phone screenshot showed three different starting points. Aligned the title, copy and yellow button under the header burger mark on Mobile (L) and Tablet. Moved the introduction’s margin to the right to preserve line length.
+
+**Outputs** [Home in Designer](https://smashburger-navbar.design.webflow.com/?workflow=canvas) and [saved class values](concepts/smash-launch/landscape-hero.md). Backup `6b3951b80ef1baff97362984`.
+
+**Checked how** Confirmed 13 style values on two classes. Tested in Chrome and WebKit at 18 sizes on isolated copies of staging. At 734 × 330 and 734 × 393 the left edge was about 45px in from the page. No horizontal overflow. Portrait and desktop measurements matched the original.
+
+**Still open** Saved in Designer, unpublished. No physical phone check. Acceptance pending.
+
+**Needs Michael** Nothing for the draft.
+
+**Next useful action** Check the left edge on the original phone after the next authorised publish.
+
+**Handoff** The poster controls alignment. Keep the introduction’s right margin and the existing user changes to paragraph wrapping. No changes to the shared action classes or animations.
+
+**Reviewed at commit** 4470228.
+
+## 2 January 2027 — Test suite, three builder fixes, docs brought up to date — Claude
+
+**Changed** R-274, R-275. Michael asked in chat for end-to-end tests Codex can work through, then for the docs to be updated and the brief put in the repo. Writing the tests turned up three faults in `menu.js`, now fixed: (1) HTML, Astro and Stacki copies lost most of the menu's working rules, because the filter that drops Designer-only lines also dropped every line starting `html:not(.wf-design-mode)`; (2) Dropdown and Full width ran off a short screen and could not be scrolled to the last items; (3) with "one after another" off, hover styles on the button and later links still waited their turn, up to 0.2 seconds. README, SCOPE, ROADMAP and DECISIONS (D-028) now describe the builder, with the component kept as history.
+
+**Outputs** [Tests and how to run them](Claude%20outputs/SmashBurger%20workbench/e2e/README.md), [brief for Codex](Claude%20outputs/SmashBurger%20workbench/e2e/CODEX-BRIEF.md). The fixes are in the workbench folder, in `mwp-webflow/src/workbench/index.js` (not shipped), and saved on Home in Webflow (not published). Backup "Before builder fixes - 2 January 2027". Home head code was left exactly as found.
+
+**Checked how** The full run passed in Chrome's engine, 430 of 430, one of them a marked known gap; six breakpoint checks were added after it and pass. The menu tests also pass in Chrome 112, which has no popovers. Run against the version before these fixes and against eight copies broken on purpose, the tests fail as they should. The page test fails on Home's code from before today's hover fix and passes on the code after it, using a local model of the page. The Astro copies build in a real Astro project.
+
+**Still open** Firefox and the Safari engine have not been run: their downloads are blocked where Claude works. The live page test has not been run against the real page. No Webflow paste of the fixed version. No real phone or screen reader. Menus already copied as code need copying again once this is published. Acceptance pending.
+
+**Needs Michael** A yes to publish Home. Someone else took a backup named "Before landscape Home hero" at 19:21, so publishing may include unfinished work. Ship `mwp-webflow` when convenient. `old draft - safe to delete` in the workbench folder can go.
+
+**Next useful action** Publish, then give Codex the brief.
+
+**Handoff** Do not edit `menu.js` while Codex is testing it.
+
+**Reviewed at commit** 4470228.
+
+## 2 January 2027 — Landscape phone hero — Codex
+
+**Changed** R-091. Michael requested a landscape version of Home’s hero in chat. The title, introduction and links sit alongside the burger from 480 to 991px. Height limits keep the actions in reach on short screens. Mobile portrait retains the stack. The existing artwork and GSAP targets are unchanged.
+
+**Outputs** [Home in Designer](https://smashburger-navbar.design.webflow.com/?workflow=canvas) and [responsive class values and checks](concepts/smash-launch/landscape-hero.md). Backup `6b394e224cb6464a6c782d1e`.
+
+**Checked how** Confirmed 61 declarations on nine existing classes, inspected the Mobile (L) canvas and Style panel, and returned the canvas to 479px. Tested the saved styles on an isolated copy of staging at 23 sizes in both Chrome and WebKit. Fixed WebKit’s excess title height and wrapping at 480px. Both links reached the correct sections at 667 × 375. No horizontal overflow. Portrait and desktop hero measurements matched the original.
+
+**Still open** Saved in Designer. No publication or physical phone test. Acceptance pending.
+
+**Needs Michael** Nothing for the draft.
+
+**Next useful action** After the next authorised publication, check the hero with phone browser controls showing and hidden.
+
+**Handoff** Keep the title height limit paired with its width. See the landscape notes before adjusting Tablet or Mobile (L). No changes to page code or the workbench.
+
+**Reviewed at commit** 4470228.
+
+## 2 January 2027 — Menu link states use Webflow's own controls — Claude
+
+**Changed** R-091, R-003. Michael reported in chat that links still underlined on hover with the underline turned off in Designer, and asked for Webflow's own Current, Hover and Active styles. Cause: the Home demo script replaces the header's panel on load and added its own link rules after Designer's. (1) Home footer: that script no longer adds rules for `sb-nav-link` or any link state. (2) Home head: the two `sb-nav-link` rules are wrapped in `:where()`, so Designer states win over them. (3) Header embed: the forced current-page underline is out; the underline thickness and focus ring now give way to Style panel settings. (4) The builder: Current is a native style on `sb-nav-link`, `sb-nav-link-large` and `sb-nav-sub-link`, next to Hover.
+
+**Outputs** Saved on Home in Webflow, not published. Same changes in `Claude outputs/SmashBurger workbench/`, `concepts/smash-launch/webflow-behaviour.*` and `mwp-webflow/src/workbench/index.js` (not shipped). Backup "Before native link states - 2 January 2027".
+
+**Checked how** Code fields and embed read back and matched. Designer Preview: hover and keyboard focus show Designer's styles, no underline. Pasted one test link into Designer: the Current tag showed the underline on the normal Decor control; test link and class removed. Builder tests passed in Chrome.
+
+**Still open** Base size, weight and padding of the demo menu's links still come from the Home head code. The demo's Overlay links use `sb-nav-link-large`, which has no class in this site's Designer, so they have no hover effect. No full menu pasted from the new version yet. Not checked in Safari or Firefox. Acceptance pending.
+
+**Needs Michael** A yes to publish.
+
+**Reviewed at commit** 4470228.
+
+## 2 January 2027 — Home colours and typography in Webflow — Codex
+
+**Changed** R-091. Michael asked in chat for colour and font variables, a condensed display face and separate serif and sans-serif choices. Saved 33 colours and four font families in the Base collection. Barlow Condensed handles display text, Lobster the script and Helvetica Neue the compact controls and introduction measure. Georgia is available for serif text. Updated the Home effects and menu styling to use the same palette. Preserved Michael’s stage colour and the independent styling of copied menus.
+
+**Outputs** [Home in Designer](https://smashburger-navbar.design.webflow.com/?workflow=canvas), [variable and class reference](concepts/smash-launch/variables.md), five licensed font weights and updated Home behaviour files. Webflow backup `6b393d344cb6464a6c7728ca`.
+
+**Checked how** Webflow readback confirmed 222 references across 86 classes and both Home code fields. Checked the published fonts and shadows on staging. Tested the final saved changes on an isolated copy in Chrome at 13 widths from 320 to 1920px. Fixed a layout label overrun, checked all five layout buttons, keyboard focus, hover and colour changes, and inspected copied Webflow data for dependencies on Home styles. Local script syntax passed.
+
+**Still open** Latest publication at readback was 18:11 UTC, before the last saves. I did not publish. No final published layout check or paste into another project. Artwork, Ko-fi and generated menu styling remain independent. Acceptance pending.
+
+**Needs Michael** Nothing for the saved changes.
+
+**Next useful action** Check the narrow layout buttons on staging after the next authorised publication.
+
+**Handoff** Read the variable reference before editing Home. Preserve the CSS names used in page effects. The current Webflow subdomain is `smashburger-navbar`. Left concurrent work in Claude outputs untouched.
+
+**Reviewed at commit** 4470228.
+
+## 2 January 2027 — Webclip image ready — Codex
+
+**Changed** Michael requested a 512 × 512 webclip in chat. Exported the [header burger](concepts/smash-launch/smashburger-ink.svg) on the [navigation pink](concepts/smash-launch/webflow-plan.css) for the demo site (R-091).
+
+**Outputs** [SmashBurger webclip PNG](concepts/smash-launch/smashburger-webclip-512.png).
+
+**Checked how** Verified 512 × 512 RGB with no transparency, sampled #090806 and #ffa2ce, and inspected local previews at 60 and 32px.
+
+**Still open** No upload, publication or device check. **Needs Michael** Nothing for the image.
+
+**Next useful action** Use the PNG in the site's Webclip field when updating the site settings.
+
+**Reviewed at commit** 4470228.
+
+## 2 January 2027 — Ko-fi placeholder published to staging — Codex
+
+**Changed** R-091. Michael authorised publication in chat. Published to the Webflow subdomain only.
+
+**Outputs** [Home](https://smashburger-4b8f18.webflow.io/) served the 16:41:03 UTC publication. Webflow task `c46eb0cb-a2f7-486c-9bb3-e2165c3e1a14`.
+
+**Checked how** Public Chrome at 1440 and 393px showed the button between the builder and guide. It was visible, inert and excluded from pointer hits. No horizontal page overflow.
+
+**Still open** The button has no payment destination. **Needs Michael** Creator URL once available.
+
+**Next useful action** Add the confirmed URL, remove `inert` and `aria-disabled`, and verify the destination before launch.
+
+**Handoff** The placeholder is published. Reuse the existing link below. Main, no workbench edits.
+
+**Reviewed at commit** 4470228.
+
+## 2 January 2027 — Visible Ko-fi support button below the builder — Codex
+
+**Changed** R-091 in progress. Michael requested a prominent visible Ko-fi link and confirmed in chat that he has no Ko-fi page yet. Added a native support row immediately before the guide on Home, using existing classes. The yellow button is visible and inert. No footer duplicate.
+
+**Outputs** [Home Preview](https://smashburger-4b8f18.design.webflow.com/?workflow=sitePreview), Navigator → Ko-fi · Tip jar. Backup `6b391d7ef25293b99bd45dc2` verified before editing.
+
+**Checked how** Read back the saved link, visibility, disabled state and original footer. Checked placement at 1279 and 393px in Designer Preview and confirmed the visible button has the inert attribute. Tested a layout copy from 320 to 1280px.
+
+**Still open** No payment destination, click test or publication.
+
+**Needs Michael** The creator URL once available.
+
+**Next useful action** Set the confirmed URL and remove both `inert` and `aria-disabled` on the link. Verify the creator page before launch.
+
+**Handoff** Reuse Home link `2b5490e7-a031-e08f-c55b-41c2ec485120`. Main, no workbench changes.
+
+**Reviewed at commit** 4470228.
+
+## 2 January 2027 — Full sparkle spins published — Codex
+
+**Changed** R-091 verified live. Michael requested stronger spins and authorised publication in chat. The two large sparkles now make full clockwise turns, the smaller ones anticlockwise. Kept the 4.6-second native GSAP loop and original letter entrance.
+
+**Outputs** [Staging Home](https://smashburger-4b8f18.webflow.io/) published at 14:23:45 UTC to the Webflow subdomain only. [Saved interaction](concepts/smash-launch/title-parts/webflow-twinkles.json). Verified backup `6b3908394cb6464a6c743e92`.
+
+**Checked how** Read back the new timings and angles. Measured rotation across the loop boundary in Designer Preview. Public Chrome at 1440px recorded two complete turns per sparkle in ten seconds, with letters still after the entrance. At 393px with reduced motion, all four stayed still. All 15 images loaded at both sizes without horizontal page overflow.
+
+**Still open** No physical device check. **Needs Michael** No action for this publication. Acceptance stays with Michael.
+
+**Next useful action** Preserve the opposite rotations when adjusting the rhythm.
+
+**Handoff** The published title uses both native interactions. No further publication required for this change.
+
+**Reviewed at commit** 4470228.
+
+## 2 January 2027 — Repeating title sparkles — Codex
+
+**Changed** R-091 built. Michael requested a loop in chat. Added a separate native Webflow GSAP interaction to alternate the four title sparkles every 4.6 seconds. No custom code changes.
+
+**Outputs** [Home Preview](https://smashburger-4b8f18.design.webflow.com/?workflow=sitePreview) and [saved Title twinkles interaction](concepts/smash-launch/title-parts/webflow-twinkles.json). Verified backup `6b3907ba4cb6464a6c74387b` before editing.
+
+**Checked how** Read back infinite repeat, the reduced-motion condition and the unchanged entrance. Sampled desktop Preview across multiple cycles. Both pairs rotated and changed size while all 11 letters remained settled.
+
+**Still open** No publication or physical device test. Reduced motion checked in saved settings only.
+
+**Needs Michael** Publication and acceptance remain with Michael.
+
+**Next useful action** Check the repeated sparkle effect after the next staging publish.
+
+**Handoff** Preserve both native interactions and the four existing sparkle image targets. Main, no branch change.
+
+**Reviewed at commit** 4470228.
+
+## 2 January 2027 — Native GSAP title stagger — Codex
+
+**Changed** R-091 built in Webflow at Michael’s request in chat. Split the Home sign into 11 letter images and four sparkles. Updated the existing load interaction with two native GSAP staggers and four sparkle actions. Preserved the seven other actions, one named level-one heading and the reduced-motion condition. No custom code edits.
+
+**Outputs** [Home Preview](https://smashburger-4b8f18.design.webflow.com/?workflow=sitePreview) and [title controls, styles and artwork records](concepts/smash-launch/README.md#native-title-animation--2-january-2027). Backup `6b3905dc4cb6464a6c741b7b` verified before editing.
+
+**Checked how** Compared the assembled vectors against the original, checked 15 hosted files byte for byte, and read back the structure, styles, GSAP settings and target order. In Webflow Preview, sampled individual opacity changes during desktop playback, checked sparkle pivots and inspected the settled title at 1279 and 393px. The Preview accessibility tree exposed a single SmashBurger heading on the active canvas.
+
+**Still open** No publication, screen reader or physical device test. Reduced motion verified in saved settings only.
+
+**Needs Michael** Publication and acceptance remain with Michael.
+
+**Next useful action** After publication, check a fresh load with reduced motion on and off.
+
+**Handoff** Keep the named images in place when editing assets. Read the title notes above for the latest timeline. Main, no branch change. Existing workbench changes untouched.
+
+**Reviewed at commit** 4470228.
+
+## 2 January 2027 — Continuous ticker published to Webflow staging — Codex
+
+**Changed** R-091 verified live. Michael authorised publication in chat. Webflow declined a page-only publish, so I published the site to its Webflow subdomain only. No custom domains, Library changes or separate releases.
+
+**Outputs** [Home](https://smashburger-4b8f18.webflow.io/) served the 12:28:28 UTC publication. Webflow task `e3351716-3087-4f91-851a-521aaf3c1b53`.
+
+**Checked how** Chrome on the public URL showed the old scroll timeline before publication and two matching ticker elements on an infinite 84-second loop afterwards. Measured movement at fixed scroll positions at 1440 and 393px with no horizontal page overflow. Reduced motion disabled the animation.
+
+**Still open** Physical devices and Safari untested. **Needs Michael** No action required for publication. Acceptance remains with Michael.
+
+**Next useful action** Preserve the ticker code in future Home edits.
+
+**Handoff** The staging ticker is current. No further publish needed for this change.
+
+**Reviewed at commit** 4470228.
+
+## 2 January 2027 — Continuous Home ticker — Codex
+
+**Changed** R-091 built at Michael’s request in chat. The yellow strip now loops left continuously, independent of scrolling. Reduced motion keeps it still.
+
+**Outputs** [Home](https://smashburger-4b8f18.design.webflow.com/?workflow=sitePreview) head code and [source notes](concepts/smash-launch/README.md). Verified backup `6b38ec3c0ef1baff9730a9ec` before editing.
+
+**Checked how** Read back the full saved head and compared it with the tested code. Isolated Chrome using the published Home markup and revised head showed movement at a fixed scroll position and no animation with reduced motion. Checked the 84-second wrap at 393, 1440 and 2560px without sideways page overflow.
+
+**Still open** The installed WebKit build was incompatible with the test runner. No Designer Preview or post-publication test. I did not publish.
+
+**Needs Michael** Publication and acceptance remain with Michael.
+
+**Next useful action** Check the public ticker after publication.
+
+**Handoff** Keep the single editable line and both parts of the head change, including the script after the styles. No branch change or workbench edits.
+
+**Reviewed at commit** 4470228.
+
+## 2 January 2027 — Published Home paragraph width — Codex
+
+**Changed** R-091 diagnosis only, following Michael’s question. No Webflow edits or publication.
+
+**Outputs** The saved and [published Home](https://smashburger-4b8f18.webflow.io/) paragraph match. The [published stylesheet](https://cdn.prod.website-files.com/6a7d0157bbb1360af4e66961/css/smashburger-4b8f18.webflow.shared.a941be794.css) limits the parent `.launch-intro` to 40ch only at 991px and below.
+
+**Checked how** Webflow element readback and Chrome on published Home. The computed maximum changed from 311.36px at 991px to none at 992px. At 1440px an isolated desktop test gave five lines on the parent and two on `.launch-line` using 40ch.
+
+**Still open** No change requested. **Needs Michael** None for the diagnosis.
+
+**Next useful action** If adjusting the desktop measure, check the result near 992px as well.
+
+**Handoff** Preserve Michael’s text and tablet settings. No branch change.
+
+**Reviewed at commit** 4470228.
+
+## 2 January 2027 — Four-platform Home badge — Codex
+
+**Changed** R-091, built at Michael’s request in chat. The yellow badge cycles through Webflow, Astro, Stacki and HTML every 2½ seconds per platform. Kept the GSAP entrance. The alt text and reduced-motion version include all four names.
+
+**Outputs** [Home Preview](https://smashburger-4b8f18.design.webflow.com/?workflow=sitePreview) and [badge source and notes](concepts/smash-launch/README.md). Verified Webflow backup `6b38e78df25293b99bd19e2d` before editing.
+
+**Checked how** Read back the image, description and Home head code. Checked Designer Preview at 393, 820 and 1279px. Verified the hosted SVG against the local file and checked a full loop plus the static version in isolated Chrome using the Home rule.
+
+**Still open** Public Home still served the earlier Webflow-only badge. I did not publish. No physical device or screen reader check.
+
+**Needs Michael** Acceptance and any publication decision remain with Michael.
+
+**Next useful action** After publication, verify the badge with reduced motion on the public Home page.
+
+**Handoff** Claude or Codex should preserve the Home head rule for `#still` when updating the workbench. See the badge notes above. Work remains on main. Existing workbench edits left alone.
+
+**Reviewed at commit** 4470228.
+
+## 1 January 2027 — SmashBurger launch page on Webflow Home — Codex
+
+**Changed** Built the single-page launch design around the working menu builder (R-091). Michael asked for a fresh design, then the Webflow build, GSAP, FAQ hover states, halftones, 1940s/50s lettering and the original black burger mark. The coloured mark remains hidden in the brand link. The site's Menu button follows the selected layout. The editing guides are in disclosures below the builder.
+
+**Outputs** [Home Preview](https://smashburger-4b8f18.design.webflow.com/?workflow=sitePreview) and [artwork, saved styles, animations and handoff](concepts/smash-launch/README.md). Verified backup `6b383144f25293b99bcb2577` before editing. The [public Webflow page](https://smashburger-4b8f18.webflow.io/) served the new design with a publication time of 23:22:19 UTC. I did not publish it.
+
+**Checked how** Read back the structure, classes, custom code and native GSAP timelines. Used a fresh Designer Preview. Tested the public Webflow page in Chrome, including five layouts, generated copy data, code options, FAQ keyboard focus, reduced motion, the sticky header and phone layout. No horizontal page overflow across 12 widths from 320 to 1920px.
+
+**Still open** I intercepted the copy event in isolation. No fresh paste into a Webflow project, physical phone or screen reader test. The earlier local prototype differs from the final Webflow design. Existing uncommitted workbench and status edits remain in place.
+
+**Needs Michael** Nothing blocking this build. Acceptance remains with Michael.
+
+**Next useful action** Check a configured paste on a disposable site before the next distribution change.
+
+**Handoff** Claude or Codex should read the launch handoff first. Home owns the latest design and extra code. Preserve the page-specific additions when updating the workbench. No separate branch, client rollout or Library change.
+
+**Reviewed at commit** 4470228.
+
+## 1 January 2027 — Burger logo follows the brand link size — Codex
+
+**Changed** The brand link centres the logo and supplies its available width and height. The mark scales to fit both dimensions. The link starts at 52 × 39px. Width, Height and Flex alignment are standard controls. The two container-sizing declarations are visible in Custom properties on the link and logo. Removed temporary sizing overrides from the link’s Current state.
+
+**Outputs** Saved on [Home in the Webflow Designer](https://smashburger-4b8f18.design.webflow.com/). Rewrote four inset shadows and eight transforms into values that Webflow shows in its Effects controls.
+
+**Checked how** In Chrome’s Designer, checked the Style panel for all 12 logo classes and the brand link. Tested at 72 × 39px and 72 × 60px to exercise both size limits, then restored 52 × 39px. Checked the editing canvas at 1279px and 393px and read back the saved declarations and Home link destination.
+
+**Still open** Unpublished. **Needs Michael** Nothing for the sizing change. **Next useful action** Review the header in Designer.
+
+**Reviewed at commit** 4470228.
+
+## 1 January 2027 — Burger logo fixed in the editing canvas — Codex
+
+**Changed** The Designer canvas showed 75px placeholders for the empty seed, lettuce fold and filling blocks. Added an invisible span with a zero-width character to each of the 13 leaf blocks so Webflow renders them at their styled sizes while editing.
+
+**Outputs** Saved on [Home in the Webflow Designer](https://smashburger-4b8f18.design.webflow.com/).
+
+**Checked how** Read the canvas at 1279px and 393px. The mark measured roughly 52 by 39px at both widths, had zero empty-block placeholders and still linked to `/`. Visually checked it on the desktop editing canvas.
+
+**Still open** Unpublished. **Needs Michael** Nothing for the canvas fix. **Next useful action** Review the mark in Designer.
+
+**Reviewed at commit** 4470228.
+
+## 1 January 2027 — Burger logo on the Home header — Codex
+
+**Changed** Replaced the visible text in the Home header’s brand link on Smashburger Dev with the burger mark. It is built from native Webflow Div Blocks and classes, with slightly simplified corner curves. The link still points to `/` and has the accessible name “SmashBurger”. This is a Home page edit outside the numbered roadmap.
+
+**Outputs** Saved on [Home in the Webflow Designer](https://smashburger-4b8f18.design.webflow.com/). Michael confirmed the backup before the edit.
+
+**Checked how** Read back the link, logo structure and twelve class definitions through Webflow. Visually checked the header in Designer Preview at 1279px and 393px with custom code disabled.
+
+**Still open** The change is unpublished. No published check.
+
+**Needs Michael** Publication approval if he wants the change live.
+
+**Next useful action** Review the logo in Designer Preview.
+
+**Reviewed at commit** 4470228.
+
+## 1 January 2027 — Old menus deleted from the MWP Component Library; workbench page on madewithpixels — Claude
+
+**Changed** Michael, of deleting the old menus and not replacing them: "Yes - clean up the library". Deleted from MWP Component Library: SmashBurger, SmashBurger CDN, and the three trials (CDN Unlink Trial, 0.3.0-rc.1 candidate, CDN 0.3.0-rc.1 candidate), with the 16 copies placed on its Home and test pages. The workbench replaces them. This goes against D-027, which makes the library the route for client sites, so D-027 needs a successor. Shared as library version 26 at Michael's request, 15:59; it only removes the five menus. Webflow's review of the update for madewithpixels, Voice Focus and Lattice: old menus removed, MWP Cookie Consent added to the library panel, nothing else. Not yet taken on any site. None has a linked copy placed on madewithpixels, Voice Focus or Lattice.
+
+Michael then said yes to deleting the library's eight old SmashBurger test pages; done the same day, 15:45.
+
+The workbench is also built as a draft page on madewithpixels (`/lab/smashburger`); see `mwp-webflow/STATUS.md`.
+
+**Checked how** Read back from Webflow: three components left (Breakpoints Widget, Faulty Terminal BG, MWP Cookie Consent). Backup first: "Before deleting old SmashBurger menus - 1 Jan 2027", 15:35.
+
+**Still open** The library's Home page was rewritten around the three components that are left ("re-write the page", 15:55; backup "Before Home rewrite - 1 Jan 2027"). Checked in Designer Preview at 1279 and 393px. Published with Michael's approval, 15:58, to mwp-component-library.webflow.io; on the live page the links work and the deleted test pages give a 404. The Swiper page looked blank on the published site. The old `mwp-css-nav` classes are still there. Keep the v0.2.9 CDN files up until Lattice has been checked for an unlinked copy.
+
+## 1 January 2027 — Workbench menus work in older browsers, live — Claude
+
+**Changed** Menus copied from the workbench now open in browsers without popovers (Safari 16, Chrome 113, Firefox 124 and older). A tap outside also closes the menu on iPhones before iOS 18.3. Both are in the script inside the copied menu: no class, attribute or element changed. In browsers that can't place the dropdown by its button, it now lines up with the button instead of sitting 8px further right.
+
+**Outputs** Source is in `Claude outputs/SmashBurger workbench/` (not committed). Published with Michael's approval at 11:54 to https://smashburger-4b8f18.webflow.io/. Backup taken first: "Before older browsers update - 1 Jan 2027".
+
+**Checked how** All five layouts in a real Chrome 112 and in current Chrome: same position, dimming, scroll lock, submenu, Escape, close button, tap outside, tabbing out and widening to desktop. The existing tests pass in current Chrome, except `t3.py`, which is out of date and fails the same way on the last version.
+
+In Webflow: the page's own header was replaced by pasting the new menu in the Designer. It matches the old one element for element, with no numbered classes. Footer code and both embeds read back the same as the source. On the live page in Chrome: the preview, both copy tests, and the header menu in a 390px wide frame.
+
+**Still open** A real iOS 16 or 17 device and Firefox. Voice Focus now has the new menu live; the MWP Component Library still has the old one.
+
+## 1 January 2027 — New menu live on madewithpixels.co.uk — Claude
+
+**Changed** The new menu is in the real SB Header, on all 50 instances, and live since 10:39. Its script is `src/site/menu.js` and its CSS is at the end of `src/site/index.css`, both in the `mwp-webflow` repo, so the component has no code embed for the menu. The site no longer loads the v0.2.9 CDN files. They still need to stay up for Voice Focus.
+
+**Checked how** See the 1 January entries in `mwp-webflow/STATUS.md`.
+
+**Still open** Firefox and a screen reader. Voice Focus and the MWP Component Library still have the old menu.
+
+**Next useful action** Voice Focus, then move the workbench to a page on the madewithpixels site.
+
+## 1 January 2027 — New menu trial on madewithpixels staging — Claude
+
+**Changed** On the madewithpixels site: a new component, "SB Header - new menu test", and the New Menu Test page Michael made. The copy keeps every existing class and the Menu Wipe interaction. The details element is now a button and a native popover, with a second button as the close control. No new classes. The v0.2.9 CDN embed and the hidden settings block are gone from the copy. The live SB Header and its 50 pages were not changed.
+
+**Outputs** Michael published staging: https://madewithpixels-dev.webflow.io/new-menu-test. Code is in `Claude outputs/MWP menu trial/` (not committed).
+
+**Checked how** Old and new side by side on a local replica with the real site bundles: matching pixels at the animation points compared, at 1440, 820 and 390px. On staging in Chrome: circles, close, Escape, reopening while closing, scroll lock, cookie preferences, leaving for /#pricing, and a 390px wide frame.
+
+**Later the same day** Michael: "Safari and phone work", and the cookie banner should stay on top. The banner now joins the top layer while the menu is open (no pixel difference from the old menu on the replica), and the no-JavaScript rules are in the embed, so `src/site/index.css` needs no change. Both are saved in the test component but not published yet. Tried on staging Home by swapping the header inside a frame in Claude's own browser tab: all six links landed on the same pixel as the old menu, and the burger slid across as before. In the first run the burger had not slid left after the first jump to About; this did not happen again in about 15 later runs. An occasional landing 873px short at About happened with both the old and the new menu, and was not explained.
+
+**Still open** Firefox not tried. After a keyboard close the focus ring shows about a second late.
+
+**Needs Michael** A go-ahead for the script change and the header swap. The test page is not a draft, so the next publish to the live domain would include it.
+
+**Next useful action** Make the change in `mwp-webflow-change.diff` and ship it first (it works with both menus), then make the same edits inside SB Header, then check on staging.
+
+## 1 January 2027 — Workbench tweaks and change guide, live — Claude
+
+**Changed (R-091, R-126, R-178)** "Which links", "Text and links" and "Movement and timing" now open from an outlined Edit button. "Matches layout" is now "Default". "Stop it scrolling" is now "Stop page scrolling behind menu". The Desktop preview stays at 1200px, so it collapses when the chosen breakpoint says it should, and a Wide preview appears for larger breakpoints. Added a "Change a menu you've already pasted" section, which absorbed three rows from "Make it yours in Webflow".
+
+**Outputs** Published with Michael's approval to https://smashburger-4b8f18.webflow.io/. Source is in `Claude outputs/SmashBurger workbench/` (not committed).
+
+**Checked how** Local build in Chrome at 1970, 1440, 820 and 390px, with all seven collapse points. Every class and attribute named in the guide was checked against the menus the workbench makes. Page code read back from Webflow matches the source exactly. Six new classes, none numbered.
+
+On the live page in Chrome: collapse points, Wide preview, Edit buttons, guide, and a 390px wide frame with no sideways scroll.
+
+**Still open** Not checked on a physical phone. Copy and paste was not repeated, as the copied menu did not change.
+
+**Needs Michael** Nothing for this change.
+
+**Next useful action** Trial the menu on madewithpixels: a copy of SB Header on an unpublished page.
+
+Webflow backup before the changes: "Before change guide - 1 Jan 2027".
+
 ## 31 December 2026 — Workbench v2 live: settings land on Webflow's own controls — Claude
 
 **Changed (R-091, R-126, R-178)** Added social link picker (22), separate larger breakpoints, movement and timing, stagger in and out, submenu arrow, 0 to 3 menu button lines, page dim colour, strength and blur, scroll lock, brand, links and button options, and copy as HTML, Astro or Stacki. Moved the settings out of the code embed. Movement, distance, closing time, easing, dim and blur are now in the Style panel. Opening time, stagger, arrow turn and scroll lock are custom attributes on the header, because Webflow has no style control for them. Custom motion sends `sb-open` and `sb-close` to the page and to Webflow interactions.

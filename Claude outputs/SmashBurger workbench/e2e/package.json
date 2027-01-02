@@ -1,0 +1,12 @@
+{
+  "name": "smashburger-e2e",
+  "private": true,
+  "scripts": {
+    "test": "playwright test --project=chromium --project=firefox --project=webkit",
+    "test:quick": "playwright test --project=chromium",
+    "test:live": "playwright test --project=live",
+    "test:old": "playwright test --project=old-chrome",
+    "report": "playwright show-report"
+  },
+  "devDependencies": { "@playwright/test": "1.63.0" }
+}

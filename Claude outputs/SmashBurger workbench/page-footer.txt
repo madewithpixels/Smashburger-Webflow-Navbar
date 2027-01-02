@@ -44,7 +44,7 @@ function classes(o){
   const btn=box('padding','0px')+nob+`background-color:transparent;color:inherit;font-size:16px;line-height:24px;font-weight:500;cursor:pointer;min-width:44px;min-height:44px;justify-content:flex-end;align-items:center;${gap('10px')}`;
   const link='color:inherit;font-size:16px;line-height:24px;font-weight:500;text-decoration:none;';
   const small=box('padding','12px 0px')+'font-size:17px;'+brd('bottom'),large=box('padding','10px 0px')+'font-size:34px;line-height:40px;font-weight:600;letter-spacing:-0.02em;';
-  const row=L==='overlay'?large:small,hover={hover:'text-decoration:underline;'};
+  const row=L==='overlay'?large:small,line='text-decoration:underline;',hover={hover:line},states={hover:line,current:line};
   return{
     'sb-nav':[`position:relative;z-index:100;background-color:${o.surface};color:${o.text};${brd('bottom')}`,''],
     'sb-nav-inner':[`display:flex;min-height:64px;${box('padding','0px 24px')}justify-content:${o.brand===false?'flex-end':'space-between'};align-items:center;${gap('32px')}background-color:inherit;`,''],
@@ -57,12 +57,12 @@ function classes(o){
     'sb-nav-icon':[`display:flex;width:22px;flex-direction:column;${gap('5px')}`,''],
     'sb-nav-bar':['width:100%;height:2px;background-color:currentColor;'+glide('all',o.burger??200,'soft'),''],
     'sb-nav-links':[`display:flex;align-items:center;${gap('28px')}background-color:inherit;`,`flex-direction:column;align-items:stretch;${gap('0px')}${cover?'flex-grow:1;':''}`],
-    'sb-nav-link':[link,row,,hover],
+    'sb-nav-link':[link,row,,states],
     'sb-nav-sub':['position:relative;background-color:inherit;','position:static;'],
     'sb-nav-sub-button':[`display:flex;justify-content:space-between;align-items:center;${gap('8px')}${link}cursor:pointer;`,row,,hover],
     'sb-nav-chevron':['width:8px;height:8px;margin-top:-4px;margin-right:2px;border-right-style:solid;border-right-width:2px;border-right-color:currentColor;border-bottom-style:solid;border-bottom-width:2px;border-bottom-color:currentColor;transform:rotate(45deg);'+glide('transform',o.arrowTime??200,o.arrowEase),''],
     'sb-nav-sub-panel':[`position:absolute;top:100%;left:-16px;z-index:5;display:flex;min-width:200px;margin-top:28px;${box('padding','8px 16px')}flex-direction:column;background-color:inherit;${rad('8px')}box-shadow:0 8px 24px 0 rgba(0,0,0,0.16);`,`position:static;min-width:0px;margin-top:0px;${box('padding','8px 0px 8px 16px')}${rad('0px')}box-shadow:none;`],
-    'sb-nav-sub-link':['color:inherit;font-size:16px;line-height:24px;font-weight:500;text-decoration:none;'+box('padding','8px 0px'),'',,hover],
+    'sb-nav-sub-link':['color:inherit;font-size:16px;line-height:24px;font-weight:500;text-decoration:none;'+box('padding','8px 0px'),'',,states],
     'sb-nav-action':[`${box('padding','9px 18px')}${rad('6px')}background-color:${o.action};color:${inkOn(o.action)};font-size:16px;line-height:24px;font-weight:600;text-align:center;text-decoration:none;`,
       `width:100%;max-width:360px;margin-top:20px;align-self:flex-start;${box('padding','12px 18px')}`],
     'sb-nav-social':['display:none;','display:flex;flex-wrap:wrap;flex-shrink:0;margin-top:12px;grid-column-gap:20px;grid-row-gap:0px;'],
@@ -73,25 +73,28 @@ const mq=(o,css)=>o.bp==='main'?css:`@media (max-width:${o.at||PX[o.bp]+'px'}){$
 /* The settings that Webflow has no style control for. They sit on the header as custom attributes. */
 const settings=o=>{const s=o.stag||'off',k=motion(o).kind;return{'data-open-time':(k==='none'?0:o.open??280)+'ms','data-scroll-lock':locks(o)?'on':'off','data-stagger':/none|custom/.test(k)?'off':s,'data-stagger-delay':(o.step??40)+'ms',...(o.nav!==false&&o.sub&&o.arrow!==false?{'data-arrow-turn':(o.arrowTurn??180)+'deg'}:{}),...(k==='custom'?{'data-motion':'custom'}:{})}};
 const lift=d=>+(Math.min(180,Math.abs(d))/45).toFixed(2)+'px';
+/* Open, in any browser: those without popovers (Safari 16, Chrome 113, Firefox 124 and older) get data-sb-open from the script below. */
+const SHOWN=':is(:popover-open,[data-sb-open])';
 /* Joins the classes together: open and closed states, the X icon, focus rings, page lock. It reads its values from the classes and attributes, so nothing here needs editing. */
 function extra(o){
-  const M=`[data-sb-menu=${o.layout}]`,P=`${M} [popover]`,B=`${M} [popovertargetaction=toggle]`,C=`${M} [popovertargetaction=hide]`,cover=isCover(o),S=settings(o);
-  const H='html:not(.wf-design-mode) ',Q=H+P,O=Q+':popover-open',X=Q+':not(:popover-open)',opened=`${H}${M}:has([popover]:popover-open)`;
+  const M=`[data-sb-menu=${o.layout}]`,W=`:where(${M})`,P=`${M} [popover]`,B=`${M} [popovertargetaction=toggle]`,C=`${M} [popovertargetaction=hide]`,cover=isCover(o),S=settings(o);
+  const H='html:not(.wf-design-mode) ',Q=H+P,O=Q+SHOWN,X=Q+`:not(${SHOWN})`,opened=`${H}${M}:has([popover]${SHOWN})`;
   const bar=(p,n,of,css)=>`${p}>div>div:nth-child(${n}):nth-last-child(${of+1-n}){${css}}`;
   const cross=p=>bar(p,1,1,'transform:rotate(45deg)')+`${p}>div>div:only-child::after{transform:rotate(90deg)}`+bar(p,1,2,'transform:translateY(3.5px) rotate(45deg)')+bar(p,2,2,'transform:translateY(-3.5px) rotate(-45deg)')+bar(p,1,3,'transform:translateY(7px) rotate(45deg)')+bar(p,2,3,'opacity:0')+bar(p,3,3,'transform:translateY(-7px) rotate(-45deg)');
   const many=[2,3,4,5,6,7,8],tail=['>a','>div:last-child:not(:first-of-type)'],items=p=>['>div:first-of-type>*',...tail].map(s=>p+s).join(),n='var(--sb-last,0)',d='var(--sb-step)',away='opacity:0;transform:translateY(8px)';
-  const G=(k,p)=>p.replace(M,`${M}[data-stagger${k}]`);
+  const G=(k,p)=>p.replace(M,`${M}[data-stagger${k}]`),on=p=>p.replace(M,`${M}:not([data-stagger=off])`);
   return`/* SmashBurger. The menu opens and closes without this. It joins up the motion, X icon and focus rings.
    To change them, use the Style panel on the classes and the custom attributes on the header. */
 ${M}{--sb-open:${S['data-open-time']};--sb-step:${S['data-stagger-delay']};--sb-turn:${S['data-arrow-turn']||'180deg'};--sb-lift:${lift(o.arrowTurn??180)}}
 ${M} button{font-family:inherit}${M} summary{list-style:none}${M} summary::-webkit-details-marker{display:none}
-${M} a,${M} summary{text-underline-offset:.35em;text-decoration-thickness:1px}${P} .w--current{text-decoration:underline}
-${M} :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+${W} a,${W} summary{text-underline-offset:.35em;text-decoration-thickness:1px}
+${W} :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 ${M} details[open]>summary>div{transform:translateY(var(--sb-lift)) rotate(calc(45deg + var(--sb-turn)))}
 ${cover?'':`${B}{anchor-name:--sb-${o.layout}}${P}{position-anchor:--sb-${o.layout}}
 `}${B}>div>div:only-child::after,${C}>div>div:only-child::after{content:"";display:block;height:2px;background:currentColor;transition:inherit}
 ${cover?`${cross(C)}@starting-style{${O} button>div>div,${O} button>div>div::after{opacity:1;transform:none}}`:cross(opened+' [popovertargetaction=toggle]')}
-${mq(o,`${Q}{display:flex;transition-behavior:allow-discrete}
+${mq(o,`${cover?'':`:where(${P}){max-height:calc(100dvh - 90px)}
+`}${Q}{display:flex;transition-behavior:allow-discrete}
 ${X}{visibility:hidden;pointer-events:none}
 ${O}{visibility:visible;opacity:1;transform:none;transition-duration:var(--sb-open)}
 ${opened}>div:first-child:not(:has([popover])){opacity:1;transition-duration:var(--sb-open)}
@@ -99,13 +102,13 @@ ${Q.replace(M,M+'[data-motion=custom]')}{transition-property:display,visibility,
 ${H}${M}[data-stagger] [popover]>div:first-of-type{transition-property:none;transition-duration:inherit;transition-timing-function:inherit}
 ${items(G('=in',Q))},${items(G('=both',Q))}{transition-property:opacity,transform;transition-duration:inherit;transition-timing-function:inherit}
 ${many.map(i=>`${Q}:has(>div:first-of-type>:nth-child(${i})){--sb-last:${i-1}}`).join('')}
-${many.map(i=>`${G('',O)}>div:first-of-type>:nth-child(${i}){transition-delay:calc(${i-1}*${d})}`).join('')}${tail.map((s,i)=>`${G('',O)}${s}{transition-delay:calc((${n} + ${i+1})*${d})}`).join('')}
+${many.map(i=>`${on(O)}>div:first-of-type>:nth-child(${i}){transition-delay:calc(${i-1}*${d})}`).join('')}${tail.map((s,i)=>`${on(O)}${s}{transition-delay:calc((${n} + ${i+1})*${d})}`).join('')}
 ${items(G('=in',X))}{${away};transition-timing-function:step-end}
 ${items(G('=both',X))}{${away}}
 ${[1,...many].map(i=>`${G('=both',X)}>div:first-of-type>:nth-last-child(${i}){transition-delay:calc(${i}*${d})}`).join('')}
 ${G('=both',X)}{transition-delay:calc((${n} + 1)*${d})}
-html:has(${M}[data-scroll-lock=on] [popover]:popover-open){overflow:hidden}
-${cover?'':`@supports not (position-area:bottom){${P}{top:${o.layout==='dropdown'?72:65}px;margin-top:0${o.layout==='dropdown'?';right:16px':''}}}`}`)}
+html:has(${M}[data-scroll-lock=on] [popover]${SHOWN}){overflow:hidden}
+${cover?'':`@supports not (position-area:bottom){${P}{top:${o.layout==='dropdown'?72:65}px;margin-top:0${o.layout==='dropdown'?';right:24px':''}}}`}`)}
 @media (prefers-reduced-motion:reduce){html ${M}[data-sb-menu] *,html ${M}[data-sb-menu] ::after{transition:none!important}}
 /* Webflow Designer: set data-canvas to open on the header to style the panel, then back to closed. */
 .wf-design-mode ${M}>.w-embed{display:none}
@@ -114,12 +117,18 @@ ${mq(o,`.wf-design-mode ${M}[data-canvas=open] [popover]{display:flex;opacity:1;
 .wf-design-mode ${M}[data-canvas=open]>div:first-child:not(:has([popover])){opacity:1}`)}`}
 /* Extras for links, tabbing and resizing. Safe to include more than once. */
 const SCRIPT=`(()=>{document.querySelectorAll('[data-sb-menu]').forEach(h=>{const g=n=>(h.getAttribute('data-'+n)||'').trim(),s=(n,v)=>h.style.setProperty('--sb-'+n,v),t=parseFloat(g('arrow-turn'));for(const[a,n]of[['open-time','open'],['stagger-delay','step']]){const v=g(a);if(v)s(n,/[a-z]$/i.test(v)?v:v+'ms')}if(!isNaN(t)){s('turn',t+'deg');s('lift',Math.min(180,Math.abs(t))/45+'px')}});
-if(window.sbMenu)return;window.sbMenu=1;const D=document,open=p=>p.matches(':popover-open'),all=s=>D.querySelectorAll('[data-sb-menu] '+s),subs=(keep,t)=>all('details[open]').forEach(d=>{if(!open(d.closest('[popover]'))&&!d.contains(t))d.open=false});
-D.addEventListener('click',e=>{const a=e.target.closest('[data-sb-menu] [popover] a');if(a){const p=a.closest('[popover]');if(open(p))p.hidePopover()}subs(0,e.target)});
+if(window.sbMenu)return;window.sbMenu=1;const D=document,N='popover'in HTMLElement.prototype,open=p=>N?p.matches(':popover-open'):p.hasAttribute('data-sb-open'),btn=p=>D.querySelector('[popovertarget="'+p.id+'"]'),hide=p=>N?p.hidePopover():set(p,false),all=s=>D.querySelectorAll('[data-sb-menu] '+s),subs=(keep,t)=>all('details[open]').forEach(d=>{if(!open(d.closest('[popover]'))&&!d.contains(t))d.open=false});
+D.addEventListener('click',e=>{const a=e.target.closest('[data-sb-menu] [popover] a');if(a){const p=a.closest('[popover]');if(open(p))hide(p)}subs(0,e.target)});
 D.addEventListener('beforetoggle',e=>{const p=e.target,h=p.closest?.('[data-sb-menu]');if(!h||!p.matches('[popover]'))return;const n=e.newState==='open'?'sb-open':'sb-close';h.dispatchEvent(new CustomEvent(n,{bubbles:true,detail:{panel:p}}));try{window.Webflow?.require('ix3')?.emit(n)}catch(x){}},true);
-D.addEventListener('focusout',e=>{const t=e.relatedTarget;if(!t)return;subs(0,t);const p=e.target.closest('[data-sb-menu] [popover]');if(p&&open(p)&&!p.contains(t)&&!t.closest('[popovertarget]'))p.hidePopover()});
+D.addEventListener('focusout',e=>{const t=e.relatedTarget;if(!t)return;subs(0,t);const p=e.target.closest('[data-sb-menu] [popover]');if(p&&open(p)&&!p.contains(t)&&!t.closest('[popovertarget]'))hide(p)});
 D.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const d=D.activeElement.closest('[data-sb-menu] details[open]');if(d&&!open(d.closest('[popover]'))){d.open=false;d.querySelector('summary').focus()}});
-addEventListener('resize',()=>all('[popover]').forEach(p=>{const b=D.querySelector('[popovertarget="'+p.id+'"]');if(open(p)&&b&&getComputedStyle(b).display==='none')p.hidePopover()}))})()`;
+addEventListener('resize',()=>all('[popover]').forEach(p=>{const b=btn(p);if(open(p)&&b&&getComputedStyle(b).display==='none')hide(p)}));
+/* A tap outside closes the menu. iPhones before iOS 18.3 need this. */
+let from;D.addEventListener('pointerdown',e=>from=e.target,true);D.addEventListener('pointerup',e=>{if(!e.target.closest?.('[popovertarget]'))all('[popover]').forEach(p=>{if(open(p)&&!p.contains(e.target)&&!p.contains(from))hide(p)})});
+/* Browsers without popovers: the same menu, opened from here. */
+function set(p,v){if(open(p)===v)return;const e=new Event('beforetoggle'),b=btn(p),f=!v&&p.contains(D.activeElement);e.newState=v?'open':'closed';p.dispatchEvent(e);p.toggleAttribute('data-sb-open',v);if(f&&b)b.focus()}
+if(!N){D.addEventListener('click',e=>{const t=e.target.closest('[data-sb-menu] [popovertarget]');all('[popover]').forEach(p=>{if(t&&t.getAttribute('popovertarget')===p.id)set(p,t.getAttribute('popovertargetaction')!=='hide'&&!open(p))})});
+D.addEventListener('keydown',e=>{if(e.key==='Escape')all('[popover]').forEach(p=>set(p,false))})}})()`;
 /* Icons from Bootstrap Icons 1.13 (MIT licence). */
 const svg=d=>`<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="display:block"><path d="${d}"/></svg>`;
 /* name: [address, icon] */
@@ -141,7 +150,7 @@ function tree(o){
       ...(o.social?[['div','sb-nav-social',{},(K.social||(o.links||['Instagram','LinkedIn']).map(n=>[n,SOCIAL[n][0]])).map(soc)]]:[])]]]]]]}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const html=(n,o)=>{const[t,c,at,ch]=n;if(t==='embed')return`<div class="${c}">${ch}</div>`;return`<${t}${c?` class="${className(c,o)}"`:''}${Object.entries(at).map(([k,v])=>` ${k}="${esc(v)}"`).join('')}>${Array.isArray(ch)?ch.map(x=>html(x,o)).join(''):esc(ch)}</${t}>`};
-const sel=(n,k)=>`.${n}${k==='backdrop'?'::':':'}${k}`;
+const sel=(n,k)=>`.${n}${k==='current'?'.w--current':(k==='backdrop'?'::':':')+k}`;
 function css(o){const e=Object.entries(classes(o)).map(([n,v])=>[className(n,o),v]);
   return e.map(([n,[b,,,s={}]])=>`.${n}{${b}}`+Object.entries(s).map(([k,v])=>`${sel(n,k)}{${v}}`).join('')).join('\n')+mq(o,e.map(([n,[,c,s={}]])=>(c?`.${n}{${c}}`:'')+Object.entries(s||{}).map(([k,v])=>`${sel(n,k)}{${v}}`).join('')).join('\n'))+extra(o)}
 /* Plain HTML for Astro and other sites: the same menu without the Webflow-only parts. */
@@ -152,7 +161,7 @@ function plain(o,astro,at){
   const line=(n,d)=>{const[t,c,at,ch]=n,p='  '.repeat(d);if(t==='embed')return`${p}<div class="${c}">${ch}</div>`;
     const open=`${p}<${t}${c?` class="${className(c,o)}"`:''}${Object.entries(at).filter(([k])=>k!=='data-canvas').map(([k,v])=>` ${k}="${esc(v)}"`).join('')}>`;
     return Array.isArray(ch)?ch.length?`${open}\n${ch.map(x=>line(x,d+1)).join('\n')}\n${p}</${t}>`:`${open}</${t}>`:`${open}${esc(ch)}</${t}>`};
-  const style=css(o).split('\n').filter(l=>l.trim()&&!/wf-design-mode|Webflow Designer/.test(l)).join('\n').replace(/\}\/\*/g,'}\n/*');
+  const style=css(o).replaceAll('html:not(.wf-design-mode) ','html:root ').split('\n').filter(l=>l.trim()&&!/wf-design-mode|Webflow Designer/.test(l)).join('\n').replace(/\}\/\*/g,'}\n/*');
   const front=astro?`---
 // SmashBurger menu. Save as src/components/Header.astro.
 interface Props {${B?`
@@ -204,10 +213,9 @@ $$('[data-field]').forEach(d=>{const l=document.createElement('label'),i=documen
 $$('[data-number]').forEach(d=>{const i=document.createElement('input');i.type='number';i.min=0;i.step='any';i.className=d.className;i.id='wb-size';i.setAttribute('aria-label',d.dataset.number);d.replaceWith(i)});
 const START={layout:'dropdown',surface:'#ffffff',text:'#1a1a1a',action:'#1a1a1a',bp:'medium',sub:true,cta:true,social:true,word:false,dim:true,soc:'labels',dimc:'#000000',dims:'40',blur:false,links:['Instagram','LinkedIn'],brand:true,nav:true,arrow:true,lines:'3',lock:'auto',brandName:'',brandLink:'',ctaText:'',ctaLink:'',
   move:'auto',dist:'',ease:'smooth',open:280,close:220,stag:'off',step:40,burger:200,arrowTime:200,arrowTurn:180,arrowEase:'smooth'};
-/* The desktop preview is always just wide enough to show the full menu. */
-const wid=()=>({Desktop:isUp(o)?PX[o.bp]+1:1200,Tablet:820,Phone:390})[dev],SHOW={social:()=>o.social,dim:()=>o.dim,behind:()=>o.layout!=='overlay',nav:()=>o.nav,sub:()=>o.nav&&o.sub,arrow:()=>o.nav&&o.sub&&o.arrow,brand:()=>o.brand,cta:()=>o.cta,lines:()=>o.lines!=='0',
+/* Desktop is a normal desktop. Wide appears when the menu collapses above that, and is just wide enough to show the full menu. */
+const wid=()=>({Wide:isUp(o)?PX[o.bp]+1:1200,Desktop:1200,Tablet:820,Phone:390})[dev],SHOW={wide:()=>isUp(o),social:()=>o.social,dim:()=>o.dim,behind:()=>o.layout!=='overlay',nav:()=>o.nav,sub:()=>o.nav&&o.sub,arrow:()=>o.nav&&o.sub&&o.arrow,brand:()=>o.brand,cta:()=>o.cta,lines:()=>o.lines!=='0',
   custom:()=>o.move==='custom',moves:()=>!/none|custom/.test(o.move),stagger:()=>!/none|custom/.test(o.move)&&o.stag!=='off',closes:()=>o.move!=='none',travels:()=>!/none|custom|fade/.test(motion(o).kind),bounce:()=>!motion(o).whole};
-const MOVES={auto:'Matches layout',down:'Drops down',up:'Rises up',left:'From left',right:'From right',fade:'Fades',none:'None',custom:'Custom'};
 /* The same sizes as the Webflow Designer. Desktop is the widest until a larger breakpoint is added.
    Each entry: [breakpoint, name, tooltip, sentence]. */
 let added=[];const every='Every size, so the menu button always shows',UP={1280:'large',1440:'xl',1920:'xxl'};
@@ -220,16 +228,18 @@ let o={...START},dev='Phone',want=true,busy=false,sig='';
 const fr=document.createElement('iframe');fr.title='Menu preview';view.append(fr);
 const D=()=>fr.contentDocument,panel=()=>D().querySelector('[popover]'),collapsed=()=>wid()<=PX[o.bp];
 const PAGE='<main style="max-width:760px;margin:0 auto;padding:56px 24px 400px"><h1 style="font-size:44px;line-height:1.05;letter-spacing:-.03em;margin:0 0 20px">Your page goes here</h1><p style="font-size:18px;line-height:1.55;margin:0;max-width:34em">Open the menu and try it. This is the same menu you will paste.</p></main>';
+const near=()=>dev==='Wide'&&PX[o.bp]>=1200?'Desktop':PX[o.bp]>=820?'Tablet':'Phone';
 function sync(){
+  if(dev==='Wide'&&!isUp(o))dev='Desktop';
   $$('[data-set]').forEach(e=>{const k=e.dataset.set;if(e.type==='color')e.value=o[k];else e.setAttribute('aria-checked',e.dataset.value?o[k]===e.dataset.value:o[k])});
   $$('[data-device]').forEach(e=>e.setAttribute('aria-checked',e.dataset.device===dev));
   $$('[role=radio]').forEach(e=>e.tabIndex=e.getAttribute('aria-checked')==='true'?0:-1);
   const S=sizes();$$('[data-size]').forEach(e=>{const s=S[e.dataset.size];e.hidden=!s;if(!s)return;const on=o.bp===s[0];e.setAttribute('aria-checked',on);e.setAttribute('aria-label',s[1]+', '+s[2]);e.querySelector('[data-tip]').textContent=s[2];if(on)$('#wb-hint').textContent=s[3]});
   const vis=$$('[data-size]').filter(e=>!e.hidden);vis.forEach((e,i)=>{const c=e.querySelector('.wb-tip').classList;c.toggle('to-right',i<vis.length/2);c.toggle('to-left',i>=vis.length/2)});
   $$('[data-add]').forEach(e=>e.setAttribute('aria-checked',added.includes(+e.dataset.add)));
-  $$('[data-link]').forEach(e=>e.setAttribute('aria-pressed',o.links.includes(e.dataset.link)));$('#wb-social-value').textContent=o.links.length+' chosen';
+  $$('[data-link]').forEach(e=>e.setAttribute('aria-pressed',o.links.includes(e.dataset.link)));
   $$('[data-show]').forEach(e=>e.hidden=!SHOW[e.dataset.show]());
-  $$('input[data-field]').forEach(e=>{if(e!==document.activeElement)e.value=o[e.dataset.field]});$('#wb-motion-value').textContent=MOVES[o.move];
+  $$('input[data-field]').forEach(e=>{if(e!==document.activeElement)e.value=o[e.dataset.field]});
   $('#wb-empty').textContent=o.nav||o.cta||o.social&&o.links.length?'':'The menu is empty. Switch on links, the button or social links.';
   const r=contrast(o.text,o.surface);$('#wb-note').textContent=r<4.5?`This text is hard to read on this background (contrast ${r.toFixed(1)}, aim for 4.5 or more).`:''}
 function label(){const b=$('#wb-toggle');b.hidden=!collapsed();b.textContent=want?'Close menu':'Open menu'}
@@ -248,9 +258,9 @@ function render(){
 const HIDDEN=['layout','social','word','dim','soc','dimc','dims','blur','links','lines','lock'];
 /* After a change to the motion, play it: close the menu, then open it again. */
 const MOTION=['move','dist','ease','open','close','stag','step','burger'],ARROW=['arrowTime','arrowTurn','arrowEase'];
-function play(){if(!collapsed()){dev=PX[o.bp]>=820?'Tablet':'Phone';sync();size()}want=true;clearTimeout(play.t);busy=true;const p=panel();if(p.matches(':popover-open'))p.hidePopover();play.t=setTimeout(()=>{show();setTimeout(()=>busy=false,60)},+o.close+150+(o.stag==='both'?o.step*9:0))}
-function swing(){if(!collapsed()){dev=PX[o.bp]>=820?'Tablet':'Phone';sync();size()}want=true;setTimeout(()=>{show();const d=D().querySelector('details');if(d)d.open=!d.open},60)}
-function change(k,v){o[k]=v;if(HIDDEN.includes(k)&&!collapsed()){dev=PX[o.bp]>=820?'Tablet':'Phone';want=true}$('#wb-message').textContent=HELP;render();if(MOTION.includes(k))play();if(ARROW.includes(k))swing()}
+function play(){if(!collapsed()){dev=near();sync();size()}want=true;clearTimeout(play.t);busy=true;const p=panel();if(p.matches(':popover-open'))p.hidePopover();play.t=setTimeout(()=>{show();setTimeout(()=>busy=false,60)},+o.close+150+(o.stag==='both'?o.step*9:0))}
+function swing(){if(!collapsed()){dev=near();sync();size()}want=true;setTimeout(()=>{show();const d=D().querySelector('details');if(d)d.open=!d.open},60)}
+function change(k,v){o[k]=v;if(HIDDEN.includes(k)&&!collapsed()){dev=near();want=true}$('#wb-message').textContent=HELP;render();if(MOTION.includes(k))play();if(ARROW.includes(k))swing()}
 $$('[data-set]').forEach(e=>{const k=e.dataset.set;
   if(e.type==='color')e.addEventListener('input',()=>change(k,e.value));
   else e.addEventListener('click',()=>change(k,e.dataset.value||!o[k]))});
@@ -272,7 +282,7 @@ $$('[data-open]').forEach(b=>b.addEventListener('click',()=>{form=b.dataset.open
 $$('[data-format]').forEach(b=>b.addEventListener('click',()=>{form=b.dataset.format;code()}));
 $$('[data-unit]').forEach(b=>b.addEventListener('click',()=>{const n=parseFloat(num.value),u=b.dataset.unit;if(n&&(unit==='px')!==(u==='px'))num.value=trim(u==='px'?n*16:n/16);unit=u;code()}));
 $('#wb-code-copy').addEventListener('click',()=>{const n=parseFloat(num.value);$('#wb-code-message').textContent=put(plain(clean(),form!=='html',n>0?trim(n)+unit:''))?'Copied. '+{html:'Paste it where your header goes.',astro:'Save it as Header.astro in src/components.',stacki:'Save it as Header.astro in src/components, and Stacki lists it for you.'}[form]:'Your browser blocked the copy. Try again in Chrome on a computer.'});
-$$('[data-size]').forEach(e=>e.addEventListener('click',()=>change('bp',sizes()[e.dataset.size][0])));
+$$('[data-size]').forEach(e=>e.addEventListener('click',()=>{if(dev==='Wide')dev='Desktop';change('bp',sizes()[e.dataset.size][0])}));
 $$('[data-add]').forEach(e=>e.addEventListener('click',()=>{const n=+e.dataset.add;added=added.includes(n)?added.filter(x=>x!==n):[...added,n].sort((a,b)=>a-b);if(!Object.values(sizes()).some(s=>s[0]===o.bp))o.bp=sizes().desktop[0];render()}));
 $$('[data-link]').forEach(e=>e.addEventListener('click',()=>{const n=e.dataset.link;change('links',o.links.includes(n)?o.links.filter(x=>x!==n):[...o.links,n])}));
 addEventListener('resize',()=>$$('.wb-panel:popover-open').forEach(p=>p.hidePopover()));

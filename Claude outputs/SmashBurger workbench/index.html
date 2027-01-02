@@ -12,12 +12,12 @@
 .sb-nav-icon{display:flex;width:22px;flex-direction:column;grid-column-gap:5px;grid-row-gap:5px;}
 .sb-nav-bar{width:100%;height:2px;background-color:currentColor;transition-property:all;transition-duration:200ms;transition-timing-function:ease-in-out;}
 .sb-nav-links-tall{display:flex;align-items:center;grid-column-gap:28px;grid-row-gap:28px;background-color:inherit;}
-.sb-nav-link{color:inherit;font-size:16px;line-height:24px;font-weight:500;text-decoration:none;}.sb-nav-link:hover{text-decoration:underline;}
+.sb-nav-link{color:inherit;font-size:16px;line-height:24px;font-weight:500;text-decoration:none;}.sb-nav-link:hover{text-decoration:underline;}.sb-nav-link.w--current{text-decoration:underline;}
 .sb-nav-sub{position:relative;background-color:inherit;}
 .sb-nav-sub-button{display:flex;justify-content:space-between;align-items:center;grid-column-gap:8px;grid-row-gap:8px;color:inherit;font-size:16px;line-height:24px;font-weight:500;text-decoration:none;cursor:pointer;}.sb-nav-sub-button:hover{text-decoration:underline;}
 .sb-nav-chevron{width:8px;height:8px;margin-top:-4px;margin-right:2px;border-right-style:solid;border-right-width:2px;border-right-color:currentColor;border-bottom-style:solid;border-bottom-width:2px;border-bottom-color:currentColor;transform:rotate(45deg);transition-property:transform;transition-duration:200ms;transition-timing-function:cubic-bezier(0.2,0.8,0.2,1);}
 .sb-nav-sub-panel{position:absolute;top:100%;left:-16px;z-index:5;display:flex;min-width:200px;margin-top:28px;padding-top:8px;padding-right:16px;padding-bottom:8px;padding-left:16px;flex-direction:column;background-color:inherit;border-top-left-radius:8px;border-top-right-radius:8px;border-bottom-left-radius:8px;border-bottom-right-radius:8px;box-shadow:0 8px 24px 0 rgba(0,0,0,0.16);}
-.sb-nav-sub-link{color:inherit;font-size:16px;line-height:24px;font-weight:500;text-decoration:none;padding-top:8px;padding-right:0px;padding-bottom:8px;padding-left:0px;}.sb-nav-sub-link:hover{text-decoration:underline;}
+.sb-nav-sub-link{color:inherit;font-size:16px;line-height:24px;font-weight:500;text-decoration:none;padding-top:8px;padding-right:0px;padding-bottom:8px;padding-left:0px;}.sb-nav-sub-link:hover{text-decoration:underline;}.sb-nav-sub-link.w--current{text-decoration:underline;}
 .sb-nav-action{padding-top:9px;padding-right:18px;padding-bottom:9px;padding-left:18px;border-top-left-radius:6px;border-top-right-radius:6px;border-bottom-left-radius:6px;border-bottom-right-radius:6px;background-color:#0a0a0a;color:#ffffff;font-size:16px;line-height:24px;font-weight:600;text-align:center;text-decoration:none;}
 .sb-nav-social{display:none;}
 .sb-nav-social-link{display:flex;min-height:40px;align-items:center;grid-column-gap:8px;grid-row-gap:8px;color:inherit;font-size:15px;line-height:32px;text-decoration:none;}.sb-nav-social-link:hover{text-decoration:underline;}
@@ -44,25 +44,25 @@
    To change them, use the Style panel on the classes and the custom attributes on the header. */
 [data-sb-menu=right]{--sb-open:280ms;--sb-step:40ms;--sb-turn:180deg;--sb-lift:4px}
 [data-sb-menu=right] button{font-family:inherit}[data-sb-menu=right] summary{list-style:none}[data-sb-menu=right] summary::-webkit-details-marker{display:none}
-[data-sb-menu=right] a,[data-sb-menu=right] summary{text-underline-offset:.35em;text-decoration-thickness:1px}[data-sb-menu=right] [popover] .w--current{text-decoration:underline}
-[data-sb-menu=right] :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+:where([data-sb-menu=right]) a,:where([data-sb-menu=right]) summary{text-underline-offset:.35em;text-decoration-thickness:1px}
+:where([data-sb-menu=right]) :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 [data-sb-menu=right] details[open]>summary>div{transform:translateY(var(--sb-lift)) rotate(calc(45deg + var(--sb-turn)))}
 [data-sb-menu=right] [popovertargetaction=toggle]>div>div:only-child::after,[data-sb-menu=right] [popovertargetaction=hide]>div>div:only-child::after{content:"";display:block;height:2px;background:currentColor;transition:inherit}
-[data-sb-menu=right] [popovertargetaction=hide]>div>div:nth-child(1):nth-last-child(1){transform:rotate(45deg)}[data-sb-menu=right] [popovertargetaction=hide]>div>div:only-child::after{transform:rotate(90deg)}[data-sb-menu=right] [popovertargetaction=hide]>div>div:nth-child(1):nth-last-child(2){transform:translateY(3.5px) rotate(45deg)}[data-sb-menu=right] [popovertargetaction=hide]>div>div:nth-child(2):nth-last-child(1){transform:translateY(-3.5px) rotate(-45deg)}[data-sb-menu=right] [popovertargetaction=hide]>div>div:nth-child(1):nth-last-child(3){transform:translateY(7px) rotate(45deg)}[data-sb-menu=right] [popovertargetaction=hide]>div>div:nth-child(2):nth-last-child(2){opacity:0}[data-sb-menu=right] [popovertargetaction=hide]>div>div:nth-child(3):nth-last-child(1){transform:translateY(-7px) rotate(-45deg)}@starting-style{html:not(.wf-design-mode) [data-sb-menu=right] [popover]:popover-open button>div>div,html:not(.wf-design-mode) [data-sb-menu=right] [popover]:popover-open button>div>div::after{opacity:1;transform:none}}
+[data-sb-menu=right] [popovertargetaction=hide]>div>div:nth-child(1):nth-last-child(1){transform:rotate(45deg)}[data-sb-menu=right] [popovertargetaction=hide]>div>div:only-child::after{transform:rotate(90deg)}[data-sb-menu=right] [popovertargetaction=hide]>div>div:nth-child(1):nth-last-child(2){transform:translateY(3.5px) rotate(45deg)}[data-sb-menu=right] [popovertargetaction=hide]>div>div:nth-child(2):nth-last-child(1){transform:translateY(-3.5px) rotate(-45deg)}[data-sb-menu=right] [popovertargetaction=hide]>div>div:nth-child(1):nth-last-child(3){transform:translateY(7px) rotate(45deg)}[data-sb-menu=right] [popovertargetaction=hide]>div>div:nth-child(2):nth-last-child(2){opacity:0}[data-sb-menu=right] [popovertargetaction=hide]>div>div:nth-child(3):nth-last-child(1){transform:translateY(-7px) rotate(-45deg)}@starting-style{html:not(.wf-design-mode) [data-sb-menu=right] [popover]:is(:popover-open,[data-sb-open]) button>div>div,html:not(.wf-design-mode) [data-sb-menu=right] [popover]:is(:popover-open,[data-sb-open]) button>div>div::after{opacity:1;transform:none}}
 @media (max-width:991px){html:not(.wf-design-mode) [data-sb-menu=right] [popover]{display:flex;transition-behavior:allow-discrete}
-html:not(.wf-design-mode) [data-sb-menu=right] [popover]:not(:popover-open){visibility:hidden;pointer-events:none}
-html:not(.wf-design-mode) [data-sb-menu=right] [popover]:popover-open{visibility:visible;opacity:1;transform:none;transition-duration:var(--sb-open)}
-html:not(.wf-design-mode) [data-sb-menu=right]:has([popover]:popover-open)>div:first-child:not(:has([popover])){opacity:1;transition-duration:var(--sb-open)}
+html:not(.wf-design-mode) [data-sb-menu=right] [popover]:not(:is(:popover-open,[data-sb-open])){visibility:hidden;pointer-events:none}
+html:not(.wf-design-mode) [data-sb-menu=right] [popover]:is(:popover-open,[data-sb-open]){visibility:visible;opacity:1;transform:none;transition-duration:var(--sb-open)}
+html:not(.wf-design-mode) [data-sb-menu=right]:has([popover]:is(:popover-open,[data-sb-open]))>div:first-child:not(:has([popover])){opacity:1;transition-duration:var(--sb-open)}
 html:not(.wf-design-mode) [data-sb-menu=right][data-motion=custom] [popover]{transition-property:display,visibility,overlay}
 html:not(.wf-design-mode) [data-sb-menu=right][data-stagger] [popover]>div:first-of-type{transition-property:none;transition-duration:inherit;transition-timing-function:inherit}
 html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=in] [popover]>div:first-of-type>*,html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=in] [popover]>a,html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=in] [popover]>div:last-child:not(:first-of-type),html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]>div:first-of-type>*,html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]>a,html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]>div:last-child:not(:first-of-type){transition-property:opacity,transform;transition-duration:inherit;transition-timing-function:inherit}
 html:not(.wf-design-mode) [data-sb-menu=right] [popover]:has(>div:first-of-type>:nth-child(2)){--sb-last:1}html:not(.wf-design-mode) [data-sb-menu=right] [popover]:has(>div:first-of-type>:nth-child(3)){--sb-last:2}html:not(.wf-design-mode) [data-sb-menu=right] [popover]:has(>div:first-of-type>:nth-child(4)){--sb-last:3}html:not(.wf-design-mode) [data-sb-menu=right] [popover]:has(>div:first-of-type>:nth-child(5)){--sb-last:4}html:not(.wf-design-mode) [data-sb-menu=right] [popover]:has(>div:first-of-type>:nth-child(6)){--sb-last:5}html:not(.wf-design-mode) [data-sb-menu=right] [popover]:has(>div:first-of-type>:nth-child(7)){--sb-last:6}html:not(.wf-design-mode) [data-sb-menu=right] [popover]:has(>div:first-of-type>:nth-child(8)){--sb-last:7}
-html:not(.wf-design-mode) [data-sb-menu=right][data-stagger] [popover]:popover-open>div:first-of-type>:nth-child(2){transition-delay:calc(1*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right][data-stagger] [popover]:popover-open>div:first-of-type>:nth-child(3){transition-delay:calc(2*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right][data-stagger] [popover]:popover-open>div:first-of-type>:nth-child(4){transition-delay:calc(3*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right][data-stagger] [popover]:popover-open>div:first-of-type>:nth-child(5){transition-delay:calc(4*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right][data-stagger] [popover]:popover-open>div:first-of-type>:nth-child(6){transition-delay:calc(5*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right][data-stagger] [popover]:popover-open>div:first-of-type>:nth-child(7){transition-delay:calc(6*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right][data-stagger] [popover]:popover-open>div:first-of-type>:nth-child(8){transition-delay:calc(7*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right][data-stagger] [popover]:popover-open>a{transition-delay:calc((var(--sb-last,0) + 1)*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right][data-stagger] [popover]:popover-open>div:last-child:not(:first-of-type){transition-delay:calc((var(--sb-last,0) + 2)*var(--sb-step))}
-html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=in] [popover]:not(:popover-open)>div:first-of-type>*,html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=in] [popover]:not(:popover-open)>a,html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=in] [popover]:not(:popover-open)>div:last-child:not(:first-of-type){opacity:0;transform:translateY(8px);transition-timing-function:step-end}
-html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:popover-open)>div:first-of-type>*,html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:popover-open)>a,html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:popover-open)>div:last-child:not(:first-of-type){opacity:0;transform:translateY(8px)}
-html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:popover-open)>div:first-of-type>:nth-last-child(1){transition-delay:calc(1*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:popover-open)>div:first-of-type>:nth-last-child(2){transition-delay:calc(2*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:popover-open)>div:first-of-type>:nth-last-child(3){transition-delay:calc(3*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:popover-open)>div:first-of-type>:nth-last-child(4){transition-delay:calc(4*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:popover-open)>div:first-of-type>:nth-last-child(5){transition-delay:calc(5*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:popover-open)>div:first-of-type>:nth-last-child(6){transition-delay:calc(6*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:popover-open)>div:first-of-type>:nth-last-child(7){transition-delay:calc(7*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:popover-open)>div:first-of-type>:nth-last-child(8){transition-delay:calc(8*var(--sb-step))}
-html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:popover-open){transition-delay:calc((var(--sb-last,0) + 1)*var(--sb-step))}
-html:has([data-sb-menu=right][data-scroll-lock=on] [popover]:popover-open){overflow:hidden}
+html:not(.wf-design-mode) [data-sb-menu=right]:not([data-stagger=off]) [popover]:is(:popover-open,[data-sb-open])>div:first-of-type>:nth-child(2){transition-delay:calc(1*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right]:not([data-stagger=off]) [popover]:is(:popover-open,[data-sb-open])>div:first-of-type>:nth-child(3){transition-delay:calc(2*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right]:not([data-stagger=off]) [popover]:is(:popover-open,[data-sb-open])>div:first-of-type>:nth-child(4){transition-delay:calc(3*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right]:not([data-stagger=off]) [popover]:is(:popover-open,[data-sb-open])>div:first-of-type>:nth-child(5){transition-delay:calc(4*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right]:not([data-stagger=off]) [popover]:is(:popover-open,[data-sb-open])>div:first-of-type>:nth-child(6){transition-delay:calc(5*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right]:not([data-stagger=off]) [popover]:is(:popover-open,[data-sb-open])>div:first-of-type>:nth-child(7){transition-delay:calc(6*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right]:not([data-stagger=off]) [popover]:is(:popover-open,[data-sb-open])>div:first-of-type>:nth-child(8){transition-delay:calc(7*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right]:not([data-stagger=off]) [popover]:is(:popover-open,[data-sb-open])>a{transition-delay:calc((var(--sb-last,0) + 1)*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right]:not([data-stagger=off]) [popover]:is(:popover-open,[data-sb-open])>div:last-child:not(:first-of-type){transition-delay:calc((var(--sb-last,0) + 2)*var(--sb-step))}
+html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=in] [popover]:not(:is(:popover-open,[data-sb-open]))>div:first-of-type>*,html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=in] [popover]:not(:is(:popover-open,[data-sb-open]))>a,html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=in] [popover]:not(:is(:popover-open,[data-sb-open]))>div:last-child:not(:first-of-type){opacity:0;transform:translateY(8px);transition-timing-function:step-end}
+html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:is(:popover-open,[data-sb-open]))>div:first-of-type>*,html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:is(:popover-open,[data-sb-open]))>a,html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:is(:popover-open,[data-sb-open]))>div:last-child:not(:first-of-type){opacity:0;transform:translateY(8px)}
+html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:is(:popover-open,[data-sb-open]))>div:first-of-type>:nth-last-child(1){transition-delay:calc(1*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:is(:popover-open,[data-sb-open]))>div:first-of-type>:nth-last-child(2){transition-delay:calc(2*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:is(:popover-open,[data-sb-open]))>div:first-of-type>:nth-last-child(3){transition-delay:calc(3*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:is(:popover-open,[data-sb-open]))>div:first-of-type>:nth-last-child(4){transition-delay:calc(4*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:is(:popover-open,[data-sb-open]))>div:first-of-type>:nth-last-child(5){transition-delay:calc(5*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:is(:popover-open,[data-sb-open]))>div:first-of-type>:nth-last-child(6){transition-delay:calc(6*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:is(:popover-open,[data-sb-open]))>div:first-of-type>:nth-last-child(7){transition-delay:calc(7*var(--sb-step))}html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:is(:popover-open,[data-sb-open]))>div:first-of-type>:nth-last-child(8){transition-delay:calc(8*var(--sb-step))}
+html:not(.wf-design-mode) [data-sb-menu=right][data-stagger=both] [popover]:not(:is(:popover-open,[data-sb-open])){transition-delay:calc((var(--sb-last,0) + 1)*var(--sb-step))}
+html:has([data-sb-menu=right][data-scroll-lock=on] [popover]:is(:popover-open,[data-sb-open])){overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){html [data-sb-menu=right][data-sb-menu] *,html [data-sb-menu=right][data-sb-menu] ::after{transition:none!important}}
 /* Webflow Designer: set data-canvas to open on the header to style the panel, then back to closed. */
@@ -105,7 +105,7 @@ html:has([data-sb-menu=right][data-scroll-lock=on] [popover]:popover-open){overf
 .wb-device{position:relative;display:flex;min-width:36px;height:40px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;flex-grow:1;flex-shrink:1;flex-basis:0%;justify-content:center;align-items:center;border-top-style:none;border-right-style:none;border-bottom-style:none;border-left-style:none;background-color:#e4e8ea;color:#0a0a0a;cursor:pointer}
 .wb-tip{position:absolute;bottom:46px;z-index:5;display:none;width:150px;padding-top:7px;padding-right:10px;padding-bottom:7px;padding-left:10px;background-color:#0a0a0a;color:#ffffff;font-size:13px;line-height:17px;text-align:left}
 .wb-tip-name{font-weight:700}
-.wb-value{color:#50565b;font-size:14px;line-height:20px}
+.wb-value{padding-top:5px;padding-right:16px;padding-bottom:5px;padding-left:16px;flex-shrink:0;border-top-style:solid;border-right-style:solid;border-bottom-style:solid;border-left-style:solid;border-top-width:1px;border-right-width:1px;border-bottom-width:1px;border-left-width:1px;border-top-color:#0a0a0a;border-right-color:#0a0a0a;border-bottom-color:#0a0a0a;border-left-color:#0a0a0a;background-color:#fff;color:#0a0a0a;font-size:14px;line-height:20px}
 .wb-panel{width:330px;max-width:92vw;max-height:88vh;overflow-x:hidden;overflow-y:auto;padding-top:20px;padding-right:20px;padding-bottom:20px;padding-left:20px;border-top-style:none;border-right-style:none;border-bottom-style:none;border-left-style:none;background-color:#ffffff;box-shadow:0 8px 40px 0 rgba(10,10,10,0.28);color:#0a0a0a;font-size:15px;line-height:20px}
 .wb-panel-title{margin-top:0px;margin-bottom:0px;font-size:18px;line-height:24px;font-weight:700}
 .wb-picks{display:flex;flex-wrap:wrap;grid-column-gap:4px;grid-row-gap:4px}
@@ -136,7 +136,16 @@ html:has([data-sb-menu=right][data-scroll-lock=on] [popover]:popover-open){overf
 .wb-item{display:flex;padding-top:18px;padding-bottom:18px;grid-column-gap:32px;grid-row-gap:4px;border-top-style:solid;border-top-width:1px;border-top-color:#d5d9dc}
 .wb-footer{max-width:1160px;margin-right:auto;margin-left:auto;padding-top:56px;padding-right:24px;padding-bottom:56px;padding-left:24px}
 .wb-link{color:#0a0a0a;text-decoration:underline}
+.wb-map{display:flex;margin-top:32px;align-items:flex-start;grid-column-gap:64px;grid-row-gap:40px}
+.wb-tree{position:sticky;top:24px;width:330px;flex-shrink:0;padding-top:20px;padding-right:20px;padding-bottom:20px;padding-left:20px;background-color:#e4e8ea}
+.wb-branch{margin-top:6px;margin-left:4px;padding-left:12px;border-left-style:solid;border-left-width:1px;border-left-color:#a9b0b5}
+.wb-finder{min-width:0px;flex-grow:1;flex-shrink:1;flex-basis:0%}
+.wb-part{margin-top:0px;margin-bottom:6px;font-size:24px;line-height:30px;font-weight:700;letter-spacing:-0.02em}
+.wb-rows{margin-top:16px;margin-bottom:40px}
 @media (max-width:991px){
+.wb-map{flex-direction:column;align-items:stretch}
+.wb-tree{position:static;width:100%}
+.wb-finder{flex-basis:auto}
 .wb-side{width:300px}
 .wb-controls{padding-right:16px;padding-left:16px}
 .wb-title{font-size:22px;line-height:24px}
@@ -172,6 +181,9 @@ html:has([data-sb-menu=right][data-scroll-lock=on] [popover]:popover-open){overf
 .wb-row .wb-segment{min-width:40px}.wb-picks+.wb-hint{margin-bottom:12px}.wb-picks+.wb-row{margin-top:12px}.wb-controls .wb-row .wb-segments{flex:0 1 auto}
 #wb-motion .wb-picks{margin-bottom:12px}.wb-play{position:sticky;bottom:0}
 #wb-motion .wb-label{margin-top:12px}
+.wb-row:hover .wb-value{background-color:#0a0a0a;color:#fff}
+.wb-tree .wb-text{font-size:14px;line-height:20px}
+@media(max-width:767px){.wb-stage .wb-segment{min-width:0;padding:0 7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style></head><body>
 <header class="sb-nav" data-sb-menu="right" data-open-time="280ms" data-scroll-lock="on" data-stagger="off" data-stagger-delay="40ms" data-canvas="closed"><div class="sb-nav-dim"></div><div class="sb-nav-inner"><a class="sb-nav-brand" href="/">SmashBurger</a><button class="sb-nav-button" type="button" popovertarget="sb-nav-panel-right" popovertargetaction="toggle" aria-label="Menu"><div class="sb-nav-icon" aria-hidden="true"><div class="sb-nav-bar"></div><div class="sb-nav-bar"></div><div class="sb-nav-bar"></div></div></button><nav class="sb-nav-panel-right" id="sb-nav-panel-right" popover="auto" aria-label="Main"><button class="sb-nav-close" type="button" popovertarget="sb-nav-panel-right" popovertargetaction="hide" aria-label="Close menu"><div class="sb-nav-icon" aria-hidden="true"><div class="sb-nav-bar"></div><div class="sb-nav-bar"></div><div class="sb-nav-bar"></div></div></button><div class="sb-nav-links-tall"><a class="sb-nav-link" href="#workbench">Workbench</a><a class="sb-nav-link" href="#guide">How to use it</a><a class="sb-nav-link" href="#edit">Edit it in Webflow</a><a class="sb-nav-link" href="#notes">Good to know</a></div><a class="sb-nav-action" href="https://www.madewithpixels.co.uk/">Made by madewithpixels</a></nav></div></header>
 <main class="wb-page">
@@ -207,7 +219,7 @@ html:has([data-sb-menu=right][data-scroll-lock=on] [popover]:popover-open){overf
 <button type="button" class="wb-row" role="switch" data-set="arrow" aria-checked="true" data-show="sub"><span>Submenu arrow</span><div class="wb-switch" aria-hidden="true"><div class="wb-knob"></div></div></button>
 <button type="button" class="wb-row" role="switch" data-set="cta" aria-checked="true"><span>Button</span><div class="wb-switch" aria-hidden="true"><div class="wb-knob"></div></div></button>
 <button type="button" class="wb-row" role="switch" data-set="social" aria-checked="true"><span>Social links</span><div class="wb-switch" aria-hidden="true"><div class="wb-knob"></div></div></button>
-<div class="wb-sub" data-show="social"><button type="button" class="wb-row" popovertarget="wb-social" popovertargetaction="toggle" data-beside><span>Which links</span><div class="wb-value" id="wb-social-value">2 chosen</div></button><div class="wb-segments" role="radiogroup" aria-label="Show social links as">
+<div class="wb-sub" data-show="social"><button type="button" class="wb-row" popovertarget="wb-social" popovertargetaction="toggle" data-beside><span>Which links</span><div class="wb-value">Edit</div></button><div class="wb-segments" role="radiogroup" aria-label="Show social links as">
 <button type="button" class="wb-segment" role="radio" data-set="soc" data-value="labels" aria-checked="true">Labels</button>
 <button type="button" class="wb-segment" role="radio" data-set="soc" data-value="icons" aria-checked="false">Icons</button>
 <button type="button" class="wb-segment" role="radio" data-set="soc" data-value="both" aria-checked="false">Both</button>
@@ -224,7 +236,7 @@ html:has([data-sb-menu=right][data-scroll-lock=on] [popover]:popover-open){overf
 <button type="button" class="wb-row" role="switch" data-set="word" aria-checked="false" data-show="lines"><span>The word “Menu”</span><div class="wb-switch" aria-hidden="true"><div class="wb-knob"></div></div></button>
 </div>
 <div class="wb-group"><h2 class="wb-label">Motion</h2>
-<button type="button" class="wb-row" popovertarget="wb-motion" popovertargetaction="toggle" data-beside><span>Movement and timing</span><div class="wb-value" id="wb-motion-value">Matches layout</div></button>
+<button type="button" class="wb-row" popovertarget="wb-motion" popovertargetaction="toggle" data-beside><span>Movement and timing</span><div class="wb-value">Edit</div></button>
 </div>
 <div class="wb-group"><h2 class="wb-label">Page behind the menu</h2>
 <div data-show="behind">
@@ -236,7 +248,7 @@ html:has([data-sb-menu=right][data-scroll-lock=on] [popover]:popover-open){overf
 </div></div>
 <button type="button" class="wb-row" role="switch" data-set="blur" aria-checked="false"><span>Blur it</span><div class="wb-switch" aria-hidden="true"><div class="wb-knob"></div></div></button>
 </div>
-<div class="wb-row"><span>Stop it scrolling</span><div class="wb-segments" role="radiogroup" aria-label="Stop the page scrolling">
+<div class="wb-row"><span>Stop page scrolling behind menu</span><div class="wb-segments" role="radiogroup" aria-label="Stop page scrolling behind menu">
 <button type="button" class="wb-segment" role="radio" data-set="lock" data-value="auto" aria-checked="true">Auto</button>
 <button type="button" class="wb-segment" role="radio" data-set="lock" data-value="on" aria-checked="false">On</button>
 <button type="button" class="wb-segment" role="radio" data-set="lock" data-value="off" aria-checked="false">Off</button>
@@ -248,6 +260,7 @@ html:has([data-sb-menu=right][data-scroll-lock=on] [popover]:popover-open){overf
 </div>
 <div class="wb-stage">
 <div class="wb-bar"><div class="wb-segments" role="radiogroup" aria-label="Preview size">
+<button type="button" class="wb-segment" role="radio" data-device="Wide" aria-checked="false" data-show="wide" hidden>Wide</button>
 <button type="button" class="wb-segment" role="radio" data-device="Desktop" aria-checked="false">Desktop</button>
 <button type="button" class="wb-segment" role="radio" data-device="Tablet" aria-checked="false">Tablet</button>
 <button type="button" class="wb-segment" role="radio" data-device="Phone" aria-checked="true">Phone</button>
@@ -293,7 +306,7 @@ html:has([data-sb-menu=right][data-scroll-lock=on] [popover]:popover-open){overf
 <div class="wb-panel" id="wb-motion" popover="auto" role="dialog" aria-label="Movement and timing">
 <div class="wb-code-head"><h2 class="wb-panel-title">Movement and timing</h2><button type="button" class="wb-reset" popovertarget="wb-motion" popovertargetaction="hide">Done</button></div>
 <div class="wb-picks" role="radiogroup" aria-label="Movement">
-<button type="button" class="wb-pick" role="radio" data-set="move" data-value="auto" aria-checked="true">Match layout</button>
+<button type="button" class="wb-pick" role="radio" data-set="move" data-value="auto" aria-checked="true">Default</button>
 <button type="button" class="wb-pick" role="radio" data-set="move" data-value="down" aria-checked="false">Drop down</button>
 <button type="button" class="wb-pick" role="radio" data-set="move" data-value="up" aria-checked="false">Rise up</button>
 <button type="button" class="wb-pick" role="radio" data-set="move" data-value="left" aria-checked="false">From left</button>
@@ -366,16 +379,14 @@ html:has([data-sb-menu=right][data-scroll-lock=on] [popover]:popover-open){overf
 <section id="edit" class="wb-section">
 <h2 class="wb-heading">Make it yours in Webflow</h2>
 <div class="wb-list">
-<div class="wb-item"><h3 class="wb-subheading">Colours</h3><p class="wb-text">Set the background and text colour on the sb-nav class and the whole menu follows. The button has its own class, sb-nav-action.</p></div>
 <div class="wb-item"><h3 class="wb-subheading">Links</h3><p class="wb-text">Edit, duplicate or delete them like any other link. Desktop and mobile share the same set, so you only do it once.</p></div>
 <div class="wb-item"><h3 class="wb-subheading">Social icons</h3><p class="wb-text">Each icon is a small code embed inside its link. To change one, open the embed and paste in a different SVG.</p></div>
-<div class="wb-item"><h3 class="wb-subheading">Motion</h3><p class="wb-text">Select the panel, whose class starts sb-nav-panel, at your collapse breakpoint. Under Effects, Opacity and Move set where it arrives from, and Transitions sets the closing time and easing. Webflow has no style control for opening time, stagger, arrow turn and scroll lock, so those are custom attributes on the header, in Settings.</p></div>
-<div class="wb-item"><h3 class="wb-subheading">Page behind the menu</h3><p class="wb-text">Select sb-nav-dim in the Navigator. Its background colour sets the tint and strength, and Backdrop filters sets the blur.</p></div>
 <div class="wb-item"><h3 class="wb-subheading">Your own animation</h3><p class="wb-text">Set the movement to Custom. In a Webflow interaction, add a Custom event trigger named sb-open, and another named sb-close. In your own code, listen for the same two events on the header. Match your closing animation to the closing time you set here.</p></div>
 <div class="wb-item"><h3 class="wb-subheading">The open menu</h3><p class="wb-text">Select the header, open Settings and change the custom attribute data-canvas from closed to open. The menu and any submenu then show in the Designer while you style them. Visitors never see this setting.</p></div>
 <div class="wb-item"><h3 class="wb-subheading">Every page</h3><p class="wb-text">Turn the header into a Webflow component, then add it to your other pages.</p></div>
 </div>
 </section>
+<section id="find" class="wb-section"><h2 class="wb-heading">Change a menu you’ve already pasted</h2><p class="wb-text">You don’t need to start again. Find what you want to change below, then select that class in Webflow. In the HTML and Astro versions, the same names are in the style block and on the header.</p><div class="wb-map"><div class="wb-tree"><p class="wb-text"><strong>sb-nav</strong> the whole header</p><div class="wb-branch"><p class="wb-text"><strong>sb-nav-dim</strong> the tint over the page</p></div><div class="wb-branch"><p class="wb-text"><strong>sb-nav-inner</strong> the bar</p><div class="wb-branch"><p class="wb-text"><strong>sb-nav-brand</strong> your name or logo</p></div><div class="wb-branch"><p class="wb-text"><strong>sb-nav-button</strong> opens the menu</p><div class="wb-branch"><p class="wb-text"><strong>sb-nav-icon</strong></p><div class="wb-branch"><p class="wb-text"><strong>sb-nav-bar</strong> each line</p></div></div></div><div class="wb-branch"><p class="wb-text"><strong>sb-nav-panel-…</strong> the menu itself</p><div class="wb-branch"><p class="wb-text"><strong>sb-nav-close</strong> drawers and overlay</p></div><div class="wb-branch"><p class="wb-text"><strong>sb-nav-links</strong></p><div class="wb-branch"><p class="wb-text"><strong>sb-nav-link</strong></p></div><div class="wb-branch"><p class="wb-text"><strong>sb-nav-sub</strong></p><div class="wb-branch"><p class="wb-text"><strong>sb-nav-sub-button</strong></p><div class="wb-branch"><p class="wb-text"><strong>sb-nav-chevron</strong> the arrow</p></div></div><div class="wb-branch"><p class="wb-text"><strong>sb-nav-sub-panel</strong></p><div class="wb-branch"><p class="wb-text"><strong>sb-nav-sub-link</strong></p></div></div></div></div><div class="wb-branch"><p class="wb-text"><strong>sb-nav-action</strong> the button</p></div><div class="wb-branch"><p class="wb-text"><strong>sb-nav-social</strong></p><div class="wb-branch"><p class="wb-text"><strong>sb-nav-social-link</strong></p><div class="wb-branch"><p class="wb-text"><strong>sb-nav-social-icon</strong></p></div></div></div></div></div></div><div class="wb-finder"><h3 class="wb-part">The bar</h3><p class="wb-text">Style these at Desktop.</p><div class="wb-rows"><div class="wb-item"><h4 class="wb-subheading">Colours</h4><p class="wb-text"><strong>sb-nav</strong><br>Background and text colour. The whole menu follows.</p></div><div class="wb-item"><h4 class="wb-subheading">Height and side space</h4><p class="wb-text"><strong>sb-nav-inner</strong><br>Min height and padding.</p></div><div class="wb-item"><h4 class="wb-subheading">Line under the bar</h4><p class="wb-text"><strong>sb-nav</strong><br>Bottom border.</p></div><div class="wb-item"><h4 class="wb-subheading">Brand</h4><p class="wb-text"><strong>sb-nav-brand</strong><br>Typography.</p></div><div class="wb-item"><h4 class="wb-subheading">Links</h4><p class="wb-text"><strong>sb-nav-link</strong><br>Typography. The underline is on its Hover state.</p></div><div class="wb-item"><h4 class="wb-subheading">Space between links</h4><p class="wb-text"><strong>sb-nav-links</strong><br>Gap.</p></div><div class="wb-item"><h4 class="wb-subheading">Submenu box</h4><p class="wb-text"><strong>sb-nav-sub-panel</strong><br>Padding, corners and shadow. Its links are sb-nav-sub-link.</p></div><div class="wb-item"><h4 class="wb-subheading">Action button</h4><p class="wb-text"><strong>sb-nav-action</strong><br>Background, text colour, padding and corners.</p></div></div><h3 class="wb-part">The open menu</h3><p class="wb-text">Style these at the breakpoint where your menu collapses. The panel’s class ends with its layout, such as sb-nav-panel-dropdown.</p><div class="wb-rows"><div class="wb-item"><h4 class="wb-subheading">Size and space</h4><p class="wb-text"><strong>sb-nav-panel-…</strong><br>Width, padding, corners and shadow.</p></div><div class="wb-item"><h4 class="wb-subheading">Link size and dividers</h4><p class="wb-text"><strong>sb-nav-link</strong><br>Typography and bottom border.</p></div><div class="wb-item"><h4 class="wb-subheading">Where it moves from</h4><p class="wb-text"><strong>sb-nav-panel-…</strong><br>Opacity, and Move under 2D and 3D transforms. This is the closed position.</p></div><div class="wb-item"><h4 class="wb-subheading">Closing time and easing</h4><p class="wb-text"><strong>sb-nav-panel-…</strong><br>Transitions. Give sb-nav-dim the same time.</p></div><div class="wb-item"><h4 class="wb-subheading">Tint and blur</h4><p class="wb-text"><strong>sb-nav-dim</strong><br>Background colour and Backdrop filters.</p></div><div class="wb-item"><h4 class="wb-subheading">Burger lines</h4><p class="wb-text"><strong>sb-nav-bar</strong><br>Height and colour. Keep the height plus the gap on sb-nav-icon at 7px, so the cross still lines up.</p></div><div class="wb-item"><h4 class="wb-subheading">Burger to cross time</h4><p class="wb-text"><strong>sb-nav-bar</strong><br>Transitions.</p></div><div class="wb-item"><h4 class="wb-subheading">Social links</h4><p class="wb-text"><strong>sb-nav-social-link</strong><br>Typography. The space between them is on sb-nav-social.</p></div></div><h3 class="wb-part">Settings on the header</h3><p class="wb-text">Webflow has no style control for these. Select sb-nav, open Settings and look under Custom attributes.</p><div class="wb-rows"><div class="wb-item"><h4 class="wb-subheading">Opening time</h4><p class="wb-text"><strong>data-open-time</strong><br>Such as 280ms.</p></div><div class="wb-item"><h4 class="wb-subheading">Stagger the links</h4><p class="wb-text"><strong>data-stagger</strong><br>off, in or both. data-stagger-delay sets the time between links.</p></div><div class="wb-item"><h4 class="wb-subheading">Stop page scrolling behind menu</h4><p class="wb-text"><strong>data-scroll-lock</strong><br>on or off.</p></div><div class="wb-item"><h4 class="wb-subheading">How far the submenu arrow turns</h4><p class="wb-text"><strong>data-arrow-turn</strong><br>Such as 180deg. Its speed is under Transitions on sb-nav-chevron.</p></div></div><h3 class="wb-part">Exceptions</h3><div class="wb-rows"><div class="wb-item"><h4 class="wb-subheading">Larger breakpoints</h4><p class="wb-text">If your menu collapses above Desktop, it’s the other way round. Style the open menu at Desktop, and the bar at the larger breakpoint you chose. If it always shows the menu button, style everything at Desktop.</p></div><div class="wb-item"><h4 class="wb-subheading">Overlay and drawers</h4><p class="wb-text">The overlay uses sb-nav-link-large and sb-nav-sub-button-large. It and the drawers use sb-nav-links-tall, and the left drawer uses sb-nav-close-left.</p></div><div class="wb-item"><h4 class="wb-subheading">When to paste a fresh copy</h4><p class="wb-text">Changing the layout or the collapse breakpoint. Both are built into several classes and the embeds, so a new copy is quicker.</p></div></div></div></div></section>
 <section id="notes" class="wb-section">
 <h2 class="wb-heading">Good to know</h2>
 <div class="wb-list">
@@ -383,7 +394,7 @@ html:has([data-sb-menu=right][data-scroll-lock=on] [popover]:popover-open){overf
 <div class="wb-item"><h3 class="wb-subheading">Pasting a changed version</h3><p class="wb-text">Delete the old header and clean up unused classes first. Otherwise Webflow keeps both sets of styles and adds a number to the new class names.</p></div>
 <div class="wb-item"><h3 class="wb-subheading">Custom code</h3><p class="wb-text">The menu opens and closes without any. Two small embeds inside the header join up the animation, the close icon, the dimmed page and a few keyboard extras. They take their settings from the classes and attributes, so you never need to edit them.</p></div>
 <div class="wb-item"><h3 class="wb-subheading">HTML, Astro and Stacki</h3><p class="wb-text">You can copy the same menu as code, with your own breakpoint in px, em or rem. For Astro and Stacki, save it as Header.astro in src/components. Stacki lists it with your other components, with the brand name and button as editable fields.</p></div>
-<div class="wb-item"><h3 class="wb-subheading">Browsers</h3><p class="wb-text">It uses the popover built into Chrome and Edge 114, Safari 17, Firefox 125 and anything newer.</p></div>
+<div class="wb-item"><h3 class="wb-subheading">Browsers</h3><p class="wb-text">It uses the popover built into Chrome and Edge 114, Safari 17, Firefox 125 and anything newer. In older browsers, a small script opens the same menu.</p></div>
 <div class="wb-item"><h3 class="wb-subheading">Copy and paste</h3><p class="wb-text">Copying uses Webflow’s own clipboard format, which Webflow could change. If a paste does nothing, try again in Chrome on a computer, then let us know.</p></div>
 </div>
 </section>
@@ -435,7 +446,7 @@ function classes(o){
   const btn=box('padding','0px')+nob+`background-color:transparent;color:inherit;font-size:16px;line-height:24px;font-weight:500;cursor:pointer;min-width:44px;min-height:44px;justify-content:flex-end;align-items:center;${gap('10px')}`;
   const link='color:inherit;font-size:16px;line-height:24px;font-weight:500;text-decoration:none;';
   const small=box('padding','12px 0px')+'font-size:17px;'+brd('bottom'),large=box('padding','10px 0px')+'font-size:34px;line-height:40px;font-weight:600;letter-spacing:-0.02em;';
-  const row=L==='overlay'?large:small,hover={hover:'text-decoration:underline;'};
+  const row=L==='overlay'?large:small,line='text-decoration:underline;',hover={hover:line},states={hover:line,current:line};
   return{
     'sb-nav':[`position:relative;z-index:100;background-color:${o.surface};color:${o.text};${brd('bottom')}`,''],
     'sb-nav-inner':[`display:flex;min-height:64px;${box('padding','0px 24px')}justify-content:${o.brand===false?'flex-end':'space-between'};align-items:center;${gap('32px')}background-color:inherit;`,''],
@@ -448,12 +459,12 @@ function classes(o){
     'sb-nav-icon':[`display:flex;width:22px;flex-direction:column;${gap('5px')}`,''],
     'sb-nav-bar':['width:100%;height:2px;background-color:currentColor;'+glide('all',o.burger??200,'soft'),''],
     'sb-nav-links':[`display:flex;align-items:center;${gap('28px')}background-color:inherit;`,`flex-direction:column;align-items:stretch;${gap('0px')}${cover?'flex-grow:1;':''}`],
-    'sb-nav-link':[link,row,,hover],
+    'sb-nav-link':[link,row,,states],
     'sb-nav-sub':['position:relative;background-color:inherit;','position:static;'],
     'sb-nav-sub-button':[`display:flex;justify-content:space-between;align-items:center;${gap('8px')}${link}cursor:pointer;`,row,,hover],
     'sb-nav-chevron':['width:8px;height:8px;margin-top:-4px;margin-right:2px;border-right-style:solid;border-right-width:2px;border-right-color:currentColor;border-bottom-style:solid;border-bottom-width:2px;border-bottom-color:currentColor;transform:rotate(45deg);'+glide('transform',o.arrowTime??200,o.arrowEase),''],
     'sb-nav-sub-panel':[`position:absolute;top:100%;left:-16px;z-index:5;display:flex;min-width:200px;margin-top:28px;${box('padding','8px 16px')}flex-direction:column;background-color:inherit;${rad('8px')}box-shadow:0 8px 24px 0 rgba(0,0,0,0.16);`,`position:static;min-width:0px;margin-top:0px;${box('padding','8px 0px 8px 16px')}${rad('0px')}box-shadow:none;`],
-    'sb-nav-sub-link':['color:inherit;font-size:16px;line-height:24px;font-weight:500;text-decoration:none;'+box('padding','8px 0px'),'',,hover],
+    'sb-nav-sub-link':['color:inherit;font-size:16px;line-height:24px;font-weight:500;text-decoration:none;'+box('padding','8px 0px'),'',,states],
     'sb-nav-action':[`${box('padding','9px 18px')}${rad('6px')}background-color:${o.action};color:${inkOn(o.action)};font-size:16px;line-height:24px;font-weight:600;text-align:center;text-decoration:none;`,
       `width:100%;max-width:360px;margin-top:20px;align-self:flex-start;${box('padding','12px 18px')}`],
     'sb-nav-social':['display:none;','display:flex;flex-wrap:wrap;flex-shrink:0;margin-top:12px;grid-column-gap:20px;grid-row-gap:0px;'],
@@ -464,25 +475,28 @@ const mq=(o,css)=>o.bp==='main'?css:`@media (max-width:${o.at||PX[o.bp]+'px'}){$
 /* The settings that Webflow has no style control for. They sit on the header as custom attributes. */
 const settings=o=>{const s=o.stag||'off',k=motion(o).kind;return{'data-open-time':(k==='none'?0:o.open??280)+'ms','data-scroll-lock':locks(o)?'on':'off','data-stagger':/none|custom/.test(k)?'off':s,'data-stagger-delay':(o.step??40)+'ms',...(o.nav!==false&&o.sub&&o.arrow!==false?{'data-arrow-turn':(o.arrowTurn??180)+'deg'}:{}),...(k==='custom'?{'data-motion':'custom'}:{})}};
 const lift=d=>+(Math.min(180,Math.abs(d))/45).toFixed(2)+'px';
+/* Open, in any browser: those without popovers (Safari 16, Chrome 113, Firefox 124 and older) get data-sb-open from the script below. */
+const SHOWN=':is(:popover-open,[data-sb-open])';
 /* Joins the classes together: open and closed states, the X icon, focus rings, page lock. It reads its values from the classes and attributes, so nothing here needs editing. */
 function extra(o){
-  const M=`[data-sb-menu=${o.layout}]`,P=`${M} [popover]`,B=`${M} [popovertargetaction=toggle]`,C=`${M} [popovertargetaction=hide]`,cover=isCover(o),S=settings(o);
-  const H='html:not(.wf-design-mode) ',Q=H+P,O=Q+':popover-open',X=Q+':not(:popover-open)',opened=`${H}${M}:has([popover]:popover-open)`;
+  const M=`[data-sb-menu=${o.layout}]`,W=`:where(${M})`,P=`${M} [popover]`,B=`${M} [popovertargetaction=toggle]`,C=`${M} [popovertargetaction=hide]`,cover=isCover(o),S=settings(o);
+  const H='html:not(.wf-design-mode) ',Q=H+P,O=Q+SHOWN,X=Q+`:not(${SHOWN})`,opened=`${H}${M}:has([popover]${SHOWN})`;
   const bar=(p,n,of,css)=>`${p}>div>div:nth-child(${n}):nth-last-child(${of+1-n}){${css}}`;
   const cross=p=>bar(p,1,1,'transform:rotate(45deg)')+`${p}>div>div:only-child::after{transform:rotate(90deg)}`+bar(p,1,2,'transform:translateY(3.5px) rotate(45deg)')+bar(p,2,2,'transform:translateY(-3.5px) rotate(-45deg)')+bar(p,1,3,'transform:translateY(7px) rotate(45deg)')+bar(p,2,3,'opacity:0')+bar(p,3,3,'transform:translateY(-7px) rotate(-45deg)');
   const many=[2,3,4,5,6,7,8],tail=['>a','>div:last-child:not(:first-of-type)'],items=p=>['>div:first-of-type>*',...tail].map(s=>p+s).join(),n='var(--sb-last,0)',d='var(--sb-step)',away='opacity:0;transform:translateY(8px)';
-  const G=(k,p)=>p.replace(M,`${M}[data-stagger${k}]`);
+  const G=(k,p)=>p.replace(M,`${M}[data-stagger${k}]`),on=p=>p.replace(M,`${M}:not([data-stagger=off])`);
   return`/* SmashBurger. The menu opens and closes without this. It joins up the motion, X icon and focus rings.
    To change them, use the Style panel on the classes and the custom attributes on the header. */
 ${M}{--sb-open:${S['data-open-time']};--sb-step:${S['data-stagger-delay']};--sb-turn:${S['data-arrow-turn']||'180deg'};--sb-lift:${lift(o.arrowTurn??180)}}
 ${M} button{font-family:inherit}${M} summary{list-style:none}${M} summary::-webkit-details-marker{display:none}
-${M} a,${M} summary{text-underline-offset:.35em;text-decoration-thickness:1px}${P} .w--current{text-decoration:underline}
-${M} :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+${W} a,${W} summary{text-underline-offset:.35em;text-decoration-thickness:1px}
+${W} :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 ${M} details[open]>summary>div{transform:translateY(var(--sb-lift)) rotate(calc(45deg + var(--sb-turn)))}
 ${cover?'':`${B}{anchor-name:--sb-${o.layout}}${P}{position-anchor:--sb-${o.layout}}
 `}${B}>div>div:only-child::after,${C}>div>div:only-child::after{content:"";display:block;height:2px;background:currentColor;transition:inherit}
 ${cover?`${cross(C)}@starting-style{${O} button>div>div,${O} button>div>div::after{opacity:1;transform:none}}`:cross(opened+' [popovertargetaction=toggle]')}
-${mq(o,`${Q}{display:flex;transition-behavior:allow-discrete}
+${mq(o,`${cover?'':`:where(${P}){max-height:calc(100dvh - 90px)}
+`}${Q}{display:flex;transition-behavior:allow-discrete}
 ${X}{visibility:hidden;pointer-events:none}
 ${O}{visibility:visible;opacity:1;transform:none;transition-duration:var(--sb-open)}
 ${opened}>div:first-child:not(:has([popover])){opacity:1;transition-duration:var(--sb-open)}
@@ -490,13 +504,13 @@ ${Q.replace(M,M+'[data-motion=custom]')}{transition-property:display,visibility,
 ${H}${M}[data-stagger] [popover]>div:first-of-type{transition-property:none;transition-duration:inherit;transition-timing-function:inherit}
 ${items(G('=in',Q))},${items(G('=both',Q))}{transition-property:opacity,transform;transition-duration:inherit;transition-timing-function:inherit}
 ${many.map(i=>`${Q}:has(>div:first-of-type>:nth-child(${i})){--sb-last:${i-1}}`).join('')}
-${many.map(i=>`${G('',O)}>div:first-of-type>:nth-child(${i}){transition-delay:calc(${i-1}*${d})}`).join('')}${tail.map((s,i)=>`${G('',O)}${s}{transition-delay:calc((${n} + ${i+1})*${d})}`).join('')}
+${many.map(i=>`${on(O)}>div:first-of-type>:nth-child(${i}){transition-delay:calc(${i-1}*${d})}`).join('')}${tail.map((s,i)=>`${on(O)}${s}{transition-delay:calc((${n} + ${i+1})*${d})}`).join('')}
 ${items(G('=in',X))}{${away};transition-timing-function:step-end}
 ${items(G('=both',X))}{${away}}
 ${[1,...many].map(i=>`${G('=both',X)}>div:first-of-type>:nth-last-child(${i}){transition-delay:calc(${i}*${d})}`).join('')}
 ${G('=both',X)}{transition-delay:calc((${n} + 1)*${d})}
-html:has(${M}[data-scroll-lock=on] [popover]:popover-open){overflow:hidden}
-${cover?'':`@supports not (position-area:bottom){${P}{top:${o.layout==='dropdown'?72:65}px;margin-top:0${o.layout==='dropdown'?';right:16px':''}}}`}`)}
+html:has(${M}[data-scroll-lock=on] [popover]${SHOWN}){overflow:hidden}
+${cover?'':`@supports not (position-area:bottom){${P}{top:${o.layout==='dropdown'?72:65}px;margin-top:0${o.layout==='dropdown'?';right:24px':''}}}`}`)}
 @media (prefers-reduced-motion:reduce){html ${M}[data-sb-menu] *,html ${M}[data-sb-menu] ::after{transition:none!important}}
 /* Webflow Designer: set data-canvas to open on the header to style the panel, then back to closed. */
 .wf-design-mode ${M}>.w-embed{display:none}
@@ -505,12 +519,18 @@ ${mq(o,`.wf-design-mode ${M}[data-canvas=open] [popover]{display:flex;opacity:1;
 .wf-design-mode ${M}[data-canvas=open]>div:first-child:not(:has([popover])){opacity:1}`)}`}
 /* Extras for links, tabbing and resizing. Safe to include more than once. */
 const SCRIPT=`(()=>{document.querySelectorAll('[data-sb-menu]').forEach(h=>{const g=n=>(h.getAttribute('data-'+n)||'').trim(),s=(n,v)=>h.style.setProperty('--sb-'+n,v),t=parseFloat(g('arrow-turn'));for(const[a,n]of[['open-time','open'],['stagger-delay','step']]){const v=g(a);if(v)s(n,/[a-z]$/i.test(v)?v:v+'ms')}if(!isNaN(t)){s('turn',t+'deg');s('lift',Math.min(180,Math.abs(t))/45+'px')}});
-if(window.sbMenu)return;window.sbMenu=1;const D=document,open=p=>p.matches(':popover-open'),all=s=>D.querySelectorAll('[data-sb-menu] '+s),subs=(keep,t)=>all('details[open]').forEach(d=>{if(!open(d.closest('[popover]'))&&!d.contains(t))d.open=false});
-D.addEventListener('click',e=>{const a=e.target.closest('[data-sb-menu] [popover] a');if(a){const p=a.closest('[popover]');if(open(p))p.hidePopover()}subs(0,e.target)});
+if(window.sbMenu)return;window.sbMenu=1;const D=document,N='popover'in HTMLElement.prototype,open=p=>N?p.matches(':popover-open'):p.hasAttribute('data-sb-open'),btn=p=>D.querySelector('[popovertarget="'+p.id+'"]'),hide=p=>N?p.hidePopover():set(p,false),all=s=>D.querySelectorAll('[data-sb-menu] '+s),subs=(keep,t)=>all('details[open]').forEach(d=>{if(!open(d.closest('[popover]'))&&!d.contains(t))d.open=false});
+D.addEventListener('click',e=>{const a=e.target.closest('[data-sb-menu] [popover] a');if(a){const p=a.closest('[popover]');if(open(p))hide(p)}subs(0,e.target)});
 D.addEventListener('beforetoggle',e=>{const p=e.target,h=p.closest?.('[data-sb-menu]');if(!h||!p.matches('[popover]'))return;const n=e.newState==='open'?'sb-open':'sb-close';h.dispatchEvent(new CustomEvent(n,{bubbles:true,detail:{panel:p}}));try{window.Webflow?.require('ix3')?.emit(n)}catch(x){}},true);
-D.addEventListener('focusout',e=>{const t=e.relatedTarget;if(!t)return;subs(0,t);const p=e.target.closest('[data-sb-menu] [popover]');if(p&&open(p)&&!p.contains(t)&&!t.closest('[popovertarget]'))p.hidePopover()});
+D.addEventListener('focusout',e=>{const t=e.relatedTarget;if(!t)return;subs(0,t);const p=e.target.closest('[data-sb-menu] [popover]');if(p&&open(p)&&!p.contains(t)&&!t.closest('[popovertarget]'))hide(p)});
 D.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const d=D.activeElement.closest('[data-sb-menu] details[open]');if(d&&!open(d.closest('[popover]'))){d.open=false;d.querySelector('summary').focus()}});
-addEventListener('resize',()=>all('[popover]').forEach(p=>{const b=D.querySelector('[popovertarget="'+p.id+'"]');if(open(p)&&b&&getComputedStyle(b).display==='none')p.hidePopover()}))})()`;
+addEventListener('resize',()=>all('[popover]').forEach(p=>{const b=btn(p);if(open(p)&&b&&getComputedStyle(b).display==='none')hide(p)}));
+/* A tap outside closes the menu. iPhones before iOS 18.3 need this. */
+let from;D.addEventListener('pointerdown',e=>from=e.target,true);D.addEventListener('pointerup',e=>{if(!e.target.closest?.('[popovertarget]'))all('[popover]').forEach(p=>{if(open(p)&&!p.contains(e.target)&&!p.contains(from))hide(p)})});
+/* Browsers without popovers: the same menu, opened from here. */
+function set(p,v){if(open(p)===v)return;const e=new Event('beforetoggle'),b=btn(p),f=!v&&p.contains(D.activeElement);e.newState=v?'open':'closed';p.dispatchEvent(e);p.toggleAttribute('data-sb-open',v);if(f&&b)b.focus()}
+if(!N){D.addEventListener('click',e=>{const t=e.target.closest('[data-sb-menu] [popovertarget]');all('[popover]').forEach(p=>{if(t&&t.getAttribute('popovertarget')===p.id)set(p,t.getAttribute('popovertargetaction')!=='hide'&&!open(p))})});
+D.addEventListener('keydown',e=>{if(e.key==='Escape')all('[popover]').forEach(p=>set(p,false))})}})()`;
 /* Icons from Bootstrap Icons 1.13 (MIT licence). */
 const svg=d=>`<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="display:block"><path d="${d}"/></svg>`;
 /* name: [address, icon] */
@@ -554,7 +574,7 @@ function tree(o){
       ...(o.social?[['div','sb-nav-social',{},(K.social||(o.links||['Instagram','LinkedIn']).map(n=>[n,SOCIAL[n][0]])).map(soc)]]:[])]]]]]]}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const html=(n,o)=>{const[t,c,at,ch]=n;if(t==='embed')return`<div class="${c}">${ch}</div>`;return`<${t}${c?` class="${className(c,o)}"`:''}${Object.entries(at).map(([k,v])=>` ${k}="${esc(v)}"`).join('')}>${Array.isArray(ch)?ch.map(x=>html(x,o)).join(''):esc(ch)}</${t}>`};
-const sel=(n,k)=>`.${n}${k==='backdrop'?'::':':'}${k}`;
+const sel=(n,k)=>`.${n}${k==='current'?'.w--current':(k==='backdrop'?'::':':')+k}`;
 function css(o){const e=Object.entries(classes(o)).map(([n,v])=>[className(n,o),v]);
   return e.map(([n,[b,,,s={}]])=>`.${n}{${b}}`+Object.entries(s).map(([k,v])=>`${sel(n,k)}{${v}}`).join('')).join('\n')+mq(o,e.map(([n,[,c,s={}]])=>(c?`.${n}{${c}}`:'')+Object.entries(s||{}).map(([k,v])=>`${sel(n,k)}{${v}}`).join('')).join('\n'))+extra(o)}
 /* Plain HTML for Astro and other sites: the same menu without the Webflow-only parts. */
@@ -565,7 +585,7 @@ function plain(o,astro,at){
   const line=(n,d)=>{const[t,c,at,ch]=n,p='  '.repeat(d);if(t==='embed')return`${p}<div class="${c}">${ch}</div>`;
     const open=`${p}<${t}${c?` class="${className(c,o)}"`:''}${Object.entries(at).filter(([k])=>k!=='data-canvas').map(([k,v])=>` ${k}="${esc(v)}"`).join('')}>`;
     return Array.isArray(ch)?ch.length?`${open}\n${ch.map(x=>line(x,d+1)).join('\n')}\n${p}</${t}>`:`${open}</${t}>`:`${open}${esc(ch)}</${t}>`};
-  const style=css(o).split('\n').filter(l=>l.trim()&&!/wf-design-mode|Webflow Designer/.test(l)).join('\n').replace(/\}\/\*/g,'}\n/*');
+  const style=css(o).replaceAll('html:not(.wf-design-mode) ','html:root ').split('\n').filter(l=>l.trim()&&!/wf-design-mode|Webflow Designer/.test(l)).join('\n').replace(/\}\/\*/g,'}\n/*');
   const front=astro?`---
 // SmashBurger menu. Save as src/components/Header.astro.
 interface Props {${B?`
@@ -617,10 +637,9 @@ $$('[data-field]').forEach(d=>{const l=document.createElement('label'),i=documen
 $$('[data-number]').forEach(d=>{const i=document.createElement('input');i.type='number';i.min=0;i.step='any';i.className=d.className;i.id='wb-size';i.setAttribute('aria-label',d.dataset.number);d.replaceWith(i)});
 const START={layout:'dropdown',surface:'#ffffff',text:'#1a1a1a',action:'#1a1a1a',bp:'medium',sub:true,cta:true,social:true,word:false,dim:true,soc:'labels',dimc:'#000000',dims:'40',blur:false,links:['Instagram','LinkedIn'],brand:true,nav:true,arrow:true,lines:'3',lock:'auto',brandName:'',brandLink:'',ctaText:'',ctaLink:'',
   move:'auto',dist:'',ease:'smooth',open:280,close:220,stag:'off',step:40,burger:200,arrowTime:200,arrowTurn:180,arrowEase:'smooth'};
-/* The desktop preview is always just wide enough to show the full menu. */
-const wid=()=>({Desktop:isUp(o)?PX[o.bp]+1:1200,Tablet:820,Phone:390})[dev],SHOW={social:()=>o.social,dim:()=>o.dim,behind:()=>o.layout!=='overlay',nav:()=>o.nav,sub:()=>o.nav&&o.sub,arrow:()=>o.nav&&o.sub&&o.arrow,brand:()=>o.brand,cta:()=>o.cta,lines:()=>o.lines!=='0',
+/* Desktop is a normal desktop. Wide appears when the menu collapses above that, and is just wide enough to show the full menu. */
+const wid=()=>({Wide:isUp(o)?PX[o.bp]+1:1200,Desktop:1200,Tablet:820,Phone:390})[dev],SHOW={wide:()=>isUp(o),social:()=>o.social,dim:()=>o.dim,behind:()=>o.layout!=='overlay',nav:()=>o.nav,sub:()=>o.nav&&o.sub,arrow:()=>o.nav&&o.sub&&o.arrow,brand:()=>o.brand,cta:()=>o.cta,lines:()=>o.lines!=='0',
   custom:()=>o.move==='custom',moves:()=>!/none|custom/.test(o.move),stagger:()=>!/none|custom/.test(o.move)&&o.stag!=='off',closes:()=>o.move!=='none',travels:()=>!/none|custom|fade/.test(motion(o).kind),bounce:()=>!motion(o).whole};
-const MOVES={auto:'Matches layout',down:'Drops down',up:'Rises up',left:'From left',right:'From right',fade:'Fades',none:'None',custom:'Custom'};
 /* The same sizes as the Webflow Designer. Desktop is the widest until a larger breakpoint is added.
    Each entry: [breakpoint, name, tooltip, sentence]. */
 let added=[];const every='Every size, so the menu button always shows',UP={1280:'large',1440:'xl',1920:'xxl'};
@@ -633,16 +652,18 @@ let o={...START},dev='Phone',want=true,busy=false,sig='';
 const fr=document.createElement('iframe');fr.title='Menu preview';view.append(fr);
 const D=()=>fr.contentDocument,panel=()=>D().querySelector('[popover]'),collapsed=()=>wid()<=PX[o.bp];
 const PAGE='<main style="max-width:760px;margin:0 auto;padding:56px 24px 400px"><h1 style="font-size:44px;line-height:1.05;letter-spacing:-.03em;margin:0 0 20px">Your page goes here</h1><p style="font-size:18px;line-height:1.55;margin:0;max-width:34em">Open the menu and try it. This is the same menu you will paste.</p></main>';
+const near=()=>dev==='Wide'&&PX[o.bp]>=1200?'Desktop':PX[o.bp]>=820?'Tablet':'Phone';
 function sync(){
+  if(dev==='Wide'&&!isUp(o))dev='Desktop';
   $$('[data-set]').forEach(e=>{const k=e.dataset.set;if(e.type==='color')e.value=o[k];else e.setAttribute('aria-checked',e.dataset.value?o[k]===e.dataset.value:o[k])});
   $$('[data-device]').forEach(e=>e.setAttribute('aria-checked',e.dataset.device===dev));
   $$('[role=radio]').forEach(e=>e.tabIndex=e.getAttribute('aria-checked')==='true'?0:-1);
   const S=sizes();$$('[data-size]').forEach(e=>{const s=S[e.dataset.size];e.hidden=!s;if(!s)return;const on=o.bp===s[0];e.setAttribute('aria-checked',on);e.setAttribute('aria-label',s[1]+', '+s[2]);e.querySelector('[data-tip]').textContent=s[2];if(on)$('#wb-hint').textContent=s[3]});
   const vis=$$('[data-size]').filter(e=>!e.hidden);vis.forEach((e,i)=>{const c=e.querySelector('.wb-tip').classList;c.toggle('to-right',i<vis.length/2);c.toggle('to-left',i>=vis.length/2)});
   $$('[data-add]').forEach(e=>e.setAttribute('aria-checked',added.includes(+e.dataset.add)));
-  $$('[data-link]').forEach(e=>e.setAttribute('aria-pressed',o.links.includes(e.dataset.link)));$('#wb-social-value').textContent=o.links.length+' chosen';
+  $$('[data-link]').forEach(e=>e.setAttribute('aria-pressed',o.links.includes(e.dataset.link)));
   $$('[data-show]').forEach(e=>e.hidden=!SHOW[e.dataset.show]());
-  $$('input[data-field]').forEach(e=>{if(e!==document.activeElement)e.value=o[e.dataset.field]});$('#wb-motion-value').textContent=MOVES[o.move];
+  $$('input[data-field]').forEach(e=>{if(e!==document.activeElement)e.value=o[e.dataset.field]});
   $('#wb-empty').textContent=o.nav||o.cta||o.social&&o.links.length?'':'The menu is empty. Switch on links, the button or social links.';
   const r=contrast(o.text,o.surface);$('#wb-note').textContent=r<4.5?`This text is hard to read on this background (contrast ${r.toFixed(1)}, aim for 4.5 or more).`:''}
 function label(){const b=$('#wb-toggle');b.hidden=!collapsed();b.textContent=want?'Close menu':'Open menu'}
@@ -661,9 +682,9 @@ function render(){
 const HIDDEN=['layout','social','word','dim','soc','dimc','dims','blur','links','lines','lock'];
 /* After a change to the motion, play it: close the menu, then open it again. */
 const MOTION=['move','dist','ease','open','close','stag','step','burger'],ARROW=['arrowTime','arrowTurn','arrowEase'];
-function play(){if(!collapsed()){dev=PX[o.bp]>=820?'Tablet':'Phone';sync();size()}want=true;clearTimeout(play.t);busy=true;const p=panel();if(p.matches(':popover-open'))p.hidePopover();play.t=setTimeout(()=>{show();setTimeout(()=>busy=false,60)},+o.close+150+(o.stag==='both'?o.step*9:0))}
-function swing(){if(!collapsed()){dev=PX[o.bp]>=820?'Tablet':'Phone';sync();size()}want=true;setTimeout(()=>{show();const d=D().querySelector('details');if(d)d.open=!d.open},60)}
-function change(k,v){o[k]=v;if(HIDDEN.includes(k)&&!collapsed()){dev=PX[o.bp]>=820?'Tablet':'Phone';want=true}$('#wb-message').textContent=HELP;render();if(MOTION.includes(k))play();if(ARROW.includes(k))swing()}
+function play(){if(!collapsed()){dev=near();sync();size()}want=true;clearTimeout(play.t);busy=true;const p=panel();if(p.matches(':popover-open'))p.hidePopover();play.t=setTimeout(()=>{show();setTimeout(()=>busy=false,60)},+o.close+150+(o.stag==='both'?o.step*9:0))}
+function swing(){if(!collapsed()){dev=near();sync();size()}want=true;setTimeout(()=>{show();const d=D().querySelector('details');if(d)d.open=!d.open},60)}
+function change(k,v){o[k]=v;if(HIDDEN.includes(k)&&!collapsed()){dev=near();want=true}$('#wb-message').textContent=HELP;render();if(MOTION.includes(k))play();if(ARROW.includes(k))swing()}
 $$('[data-set]').forEach(e=>{const k=e.dataset.set;
   if(e.type==='color')e.addEventListener('input',()=>change(k,e.value));
   else e.addEventListener('click',()=>change(k,e.dataset.value||!o[k]))});
@@ -685,7 +706,7 @@ $$('[data-open]').forEach(b=>b.addEventListener('click',()=>{form=b.dataset.open
 $$('[data-format]').forEach(b=>b.addEventListener('click',()=>{form=b.dataset.format;code()}));
 $$('[data-unit]').forEach(b=>b.addEventListener('click',()=>{const n=parseFloat(num.value),u=b.dataset.unit;if(n&&(unit==='px')!==(u==='px'))num.value=trim(u==='px'?n*16:n/16);unit=u;code()}));
 $('#wb-code-copy').addEventListener('click',()=>{const n=parseFloat(num.value);$('#wb-code-message').textContent=put(plain(clean(),form!=='html',n>0?trim(n)+unit:''))?'Copied. '+{html:'Paste it where your header goes.',astro:'Save it as Header.astro in src/components.',stacki:'Save it as Header.astro in src/components, and Stacki lists it for you.'}[form]:'Your browser blocked the copy. Try again in Chrome on a computer.'});
-$$('[data-size]').forEach(e=>e.addEventListener('click',()=>change('bp',sizes()[e.dataset.size][0])));
+$$('[data-size]').forEach(e=>e.addEventListener('click',()=>{if(dev==='Wide')dev='Desktop';change('bp',sizes()[e.dataset.size][0])}));
 $$('[data-add]').forEach(e=>e.addEventListener('click',()=>{const n=+e.dataset.add;added=added.includes(n)?added.filter(x=>x!==n):[...added,n].sort((a,b)=>a-b);if(!Object.values(sizes()).some(s=>s[0]===o.bp))o.bp=sizes().desktop[0];render()}));
 $$('[data-link]').forEach(e=>e.addEventListener('click',()=>{const n=e.dataset.link;change('links',o.links.includes(n)?o.links.filter(x=>x!==n):[...o.links,n])}));
 addEventListener('resize',()=>$$('.wb-panel:popover-open').forEach(p=>p.hidePopover()));

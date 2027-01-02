@@ -33,7 +33,7 @@
 .wb-device{position:relative;display:flex;min-width:36px;height:40px;padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0px;flex-grow:1;flex-shrink:1;flex-basis:0%;justify-content:center;align-items:center;border-top-style:none;border-right-style:none;border-bottom-style:none;border-left-style:none;background-color:#e4e8ea;color:#0a0a0a;cursor:pointer}
 .wb-tip{position:absolute;bottom:46px;z-index:5;display:none;width:150px;padding-top:7px;padding-right:10px;padding-bottom:7px;padding-left:10px;background-color:#0a0a0a;color:#ffffff;font-size:13px;line-height:17px;text-align:left}
 .wb-tip-name{font-weight:700}
-.wb-value{color:#50565b;font-size:14px;line-height:20px}
+.wb-value{padding-top:5px;padding-right:16px;padding-bottom:5px;padding-left:16px;flex-shrink:0;border-top-style:solid;border-right-style:solid;border-bottom-style:solid;border-left-style:solid;border-top-width:1px;border-right-width:1px;border-bottom-width:1px;border-left-width:1px;border-top-color:#0a0a0a;border-right-color:#0a0a0a;border-bottom-color:#0a0a0a;border-left-color:#0a0a0a;background-color:#fff;color:#0a0a0a;font-size:14px;line-height:20px}
 .wb-panel{width:330px;max-width:92vw;max-height:88vh;overflow-x:hidden;overflow-y:auto;padding-top:20px;padding-right:20px;padding-bottom:20px;padding-left:20px;border-top-style:none;border-right-style:none;border-bottom-style:none;border-left-style:none;background-color:#ffffff;box-shadow:0 8px 40px 0 rgba(10,10,10,0.28);color:#0a0a0a;font-size:15px;line-height:20px}
 .wb-panel-title{margin-top:0px;margin-bottom:0px;font-size:18px;line-height:24px;font-weight:700}
 .wb-picks{display:flex;flex-wrap:wrap;grid-column-gap:4px;grid-row-gap:4px}
@@ -64,7 +64,16 @@
 .wb-item{display:flex;padding-top:18px;padding-bottom:18px;grid-column-gap:32px;grid-row-gap:4px;border-top-style:solid;border-top-width:1px;border-top-color:#d5d9dc}
 .wb-footer{max-width:1160px;margin-right:auto;margin-left:auto;padding-top:56px;padding-right:24px;padding-bottom:56px;padding-left:24px}
 .wb-link{color:#0a0a0a;text-decoration:underline}
+.wb-map{display:flex;margin-top:32px;align-items:flex-start;grid-column-gap:64px;grid-row-gap:40px}
+.wb-tree{position:sticky;top:24px;width:330px;flex-shrink:0;padding-top:20px;padding-right:20px;padding-bottom:20px;padding-left:20px;background-color:#e4e8ea}
+.wb-branch{margin-top:6px;margin-left:4px;padding-left:12px;border-left-style:solid;border-left-width:1px;border-left-color:#a9b0b5}
+.wb-finder{min-width:0px;flex-grow:1;flex-shrink:1;flex-basis:0%}
+.wb-part{margin-top:0px;margin-bottom:6px;font-size:24px;line-height:30px;font-weight:700;letter-spacing:-0.02em}
+.wb-rows{margin-top:16px;margin-bottom:40px}
 @media (max-width:991px){
+.wb-map{flex-direction:column;align-items:stretch}
+.wb-tree{position:static;width:100%}
+.wb-finder{flex-basis:auto}
 .wb-side{width:300px}
 .wb-controls{padding-right:16px;padding-left:16px}
 .wb-title{font-size:22px;line-height:24px}
