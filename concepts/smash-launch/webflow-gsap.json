@@ -1,0 +1,454 @@
+[
+  {
+    "id": "i-9040ab7c",
+    "name": "SmashBurger · The first bite",
+    "pageId": "6a7d015abbb1360af4e66968",
+    "scope": {
+      "type": "pages",
+      "value": [
+        "6a7d015abbb1360af4e66968"
+      ]
+    },
+    "triggers": [
+      {
+        "extensionKey": "wf:load",
+        "config": {
+          "control": "play",
+          "controlType": "load"
+        }
+      }
+    ],
+    "timelines": [
+      {
+        "id": "t-d37de301",
+        "name": "Stamp, bounce and settle",
+        "pageId": "6a7d015abbb1360af4e66968",
+        "actions": [
+          {
+            "id": "a1",
+            "name": "Smash the type down",
+            "timing": {
+              "duration": 0.38,
+              "position": 0,
+              "ease": 14
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "scale": [
+                  1.38,
+                  1
+                ],
+                "rotation": [
+                  "-6deg",
+                  "0deg"
+                ],
+                "y": [
+                  "-68px",
+                  "0px"
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:class",
+                "value": [
+                  "18d7e593-740c-ae26-7ec4-ff0d7c1055cd"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          },
+          {
+            "id": "a2",
+            "name": "Bound in from the right",
+            "timing": {
+              "duration": 0.68,
+              "position": 0.1,
+              "ease": 14
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "xPercent": [
+                  88,
+                  0
+                ],
+                "rotation": [
+                  "22deg",
+                  "0deg"
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:class",
+                "value": [
+                  "371e796f-e1e9-e6d9-120b-0a17b7e6ce11"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          },
+          {
+            "id": "a3",
+            "name": "Land on the front foot",
+            "timing": {
+              "duration": 0.74,
+              "position": 0.1,
+              "ease": 17
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "y": [
+                  "-110px",
+                  "0px"
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:class",
+                "value": [
+                  "371e796f-e1e9-e6d9-120b-0a17b7e6ce11"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          },
+          {
+            "id": "a4",
+            "name": "Stamp the badge",
+            "timing": {
+              "duration": 0.32,
+              "position": 0.51,
+              "ease": 14
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "scale": [
+                  1.9,
+                  1
+                ],
+                "rotation": [
+                  "28deg",
+                  "-13deg"
+                ],
+                "opacity": [
+                  "0%",
+                  "100%"
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:class",
+                "value": [
+                  "a39b3660-bd16-767e-6a03-ee83b0d0f247"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          },
+          {
+            "id": "a5",
+            "name": "Flash the stars",
+            "timing": {
+              "duration": 0.43,
+              "position": 0.55,
+              "ease": 14
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "scale": [
+                  0.65,
+                  1
+                ],
+                "opacity": [
+                  "0%",
+                  "100%"
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:class",
+                "value": [
+                  "7bb97c4a-5c58-0996-0d0d-98c0fe0e83d0"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          },
+          {
+            "id": "a6",
+            "name": "Bring in the strapline",
+            "timing": {
+              "duration": 0.42,
+              "position": 0.25,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "y": [
+                  "24px",
+                  "0px"
+                ],
+                "opacity": [
+                  "0%",
+                  "100%"
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:class",
+                "value": [
+                  "1302eec7-94b2-810c-a55e-e429163cf7a2"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          },
+          {
+            "id": "a7",
+            "name": "Pop the buttons up",
+            "timing": {
+              "duration": 0.45,
+              "position": 0.36,
+              "ease": 14
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "y": [
+                  "20px",
+                  "0px"
+                ],
+                "opacity": [
+                  "0%",
+                  "100%"
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:class",
+                "value": [
+                  "84d4c269-f3d1-19d2-3c11-013d82ed1fe0"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          },
+          {
+            "id": "a8",
+            "name": "Slide in the strip",
+            "timing": {
+              "duration": 0.45,
+              "position": 0.42,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "y": [
+                  "64px",
+                  "0px"
+                ],
+                "opacity": [
+                  "0%",
+                  "100%"
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:class",
+                "value": [
+                  "e33f1611-cf2b-bc12-6cd3-046a5cfc4ea4"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          }
+        ],
+        "version": 1
+      }
+    ],
+    "conditionalPlayback": [
+      {
+        "type": "prefers-reduced-motion",
+        "behavior": "dont-animate"
+      }
+    ],
+    "version": 1
+  },
+  {
+    "id": "i-9b5d3e5d",
+    "name": "SmashBurger · Three moves",
+    "pageId": "6a7d015abbb1360af4e66968",
+    "scope": {
+      "type": "pages",
+      "value": [
+        "6a7d015abbb1360af4e66968"
+      ]
+    },
+    "triggers": [
+      {
+        "extensionKey": "wf:scroll",
+        "config": {
+          "controlType": "scroll",
+          "scrollTriggerConfig": {
+            "start": "top 85%",
+            "end": "bottom top",
+            "enter": "play",
+            "leave": "none",
+            "enterBack": "none",
+            "leaveBack": "none"
+          }
+        },
+        "target": {
+          "extensionKey": "wf:class",
+          "value": [
+            "49301b46-8867-8e66-f97b-757d39991624"
+          ],
+          "filterContext": {
+            "relationship": "none",
+            "filterBy": [
+              "wf:class",
+              []
+            ],
+            "firstMatchOnly": false
+          }
+        }
+      }
+    ],
+    "timelines": [
+      {
+        "id": "t-9c8e8042",
+        "name": "Stamp the numbers",
+        "pageId": "6a7d015abbb1360af4e66968",
+        "actions": [
+          {
+            "id": "a1",
+            "name": "One, two, three",
+            "timing": {
+              "duration": 0.58,
+              "position": 0,
+              "stagger": {
+                "each": 0.12
+              },
+              "ease": 14
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "scale": [
+                  0.36,
+                  1
+                ],
+                "rotation": [
+                  "-65deg",
+                  "-12deg"
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:class",
+                "value": [
+                  "63cf0aa5-d677-35ac-1fd9-6bd4a4c1e8b0"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          }
+        ],
+        "version": 1
+      }
+    ],
+    "conditionalPlayback": [
+      {
+        "type": "prefers-reduced-motion",
+        "behavior": "dont-animate"
+      }
+    ],
+    "version": 1
+  }
+]

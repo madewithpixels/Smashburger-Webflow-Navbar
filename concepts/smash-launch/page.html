@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Build a responsive Webflow menu on one page. Choose from five layouts, preview your changes, then copy and paste into Designer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23ffa2ce'/%3E%3Cpath d='M6 25Q9 7 32 7T58 25ZM6 30H58V37H6ZM6 42H58Q56 55 45 55H19Q8 55 6 42'/%3E%3C/svg%3E">
+<title>SmashBurger — The menu builder for Webflow</title>
+<style id="menu-styles"></style>
+<style>/*SITE*/</style>
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4H20V19" fill="none" stroke="currentColor" stroke-width="3.2"/></symbol>
+<symbol id="logo" viewBox="0 0 65 51">
+<path fill-rule="evenodd" d="M6 20C6 9 19 2 34 2S62 9 62 20Q62 22 60 22H8Q6 22 6 20ZM20 14a2.8 1.6 -38 1 0 .1 0M31 9a2.8 1.6 22 1 0 .1 0M44 13a2.8 1.6 40 1 0 .1 0M33 17a2.5 1.4 -20 1 0 .1 0"/>
+<path d="M6 29Q13 24 20 29T34 29T48 29T62 29" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"/>
+<path d="M6 37H62Q62 49 50 49H18Q6 49 6 37"/>
+</symbol>
+<symbol id="star" viewBox="0 0 60 76"><path d="M30 0C34 26 38 32 60 38C38 42 35 50 30 76C25 50 21 42 0 38C21 34 26 25 30 0"/></symbol>
+<symbol id="burst" viewBox="0 0 50 50"><path stroke="currentColor" stroke-width="8" d="M25 0V50M0 25H50M7 7L43 43M7 43L43 7"/></symbol>
+</defs>
+</svg>
+<template id="brand"><a href="#top" class="brand" aria-label="SmashBurger home"><svg aria-hidden="true"><use href="#logo"/></svg>SmashBurger</a></template>
+<div id="bar"><!--HEADER--></div>
+<main>
+<section class="hero" aria-label="SmashBurger">
+<div class="poster">
+<div class="copy">
+<h1 aria-label="SmashBurger"><!--TITLE--></h1>
+<p>Custom menus for Webflow.<br>Configure it, copy it, paste it in.</p>
+<div class="actions">
+<a class="pill" href="#workbench">Build your menu <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="demo" href="#how"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15.6" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="17" cy="10" r="2.1"/><path d="M15.1 14h3.8v11h-3.8z"/></svg>How it works</a>
+</div>
+</div>
+<div class="art">
+<img src="smash.png" width="1250" height="1250" alt="A grinning cheeseburger in red high-tops strides past, flashing a peace sign.">
+<svg class="flash f1"><use href="#star"/></svg>
+<svg class="flash f2"><use href="#star"/></svg>
+<svg class="flash f3"><use href="#star"/></svg>
+<svg class="shout" viewBox="0 0 100 100" aria-hidden="true"><path d="M80 52 57 6Q52 -3 42 4Q37 8 44 15ZM64 65 13 37Q4 32 1 44Q-2 53 11 54ZM58 80 15 82Q5 82 9 93Q11 100 21 96Z"/></svg>
+<div class="seal">
+<svg viewBox="0 0 150 150" role="img" aria-label="Built for Webflow">
+<path d="M75 3 A72 72 0 1 1 74.99 3Z" stroke="black" stroke-width="3.5" fill="var(--yellow)"/>
+<path id="top-ring" fill="none" d="M20 75a55 55 0 0 1 110 0"/>
+<path id="lower-ring" fill="none" d="M10 75a65 65 0 0 0 130 0"/>
+<text><textPath startOffset="50%" href="#top-ring">BUILT FOR</textPath></text>
+<text><textPath startOffset="50%" href="#lower-ring">WEBFLOW</textPath></text>
+<path d="M116 51 90 101H65l11-21h-.5Q62 98 36 101V80s17-1 26-11H36V51h27v15l9-15h20L81 72h.5L94 51Z"/>
+<use href="#burst" x="9" y="66" width="16" height="16"/><use href="#burst" x="125" y="66" width="16" height="16"/>
+</svg>
+</div>
+</div>
+</div>
+</section>
+<div class="ticker-wrap" aria-hidden="true"><div class="ticker"><div class="track"></div></div></div>
+<!--WORKBENCH-->
+<section id="how" class="section guide"><div class="container">
+<h2>HOW IT WORKS</h2>
+<ol>
+<li><span>01</span><h3>Stack it up.</h3><p>Choose a layout and decide when the links turn into a burger button. Add a submenu, social links or a call to action.</p></li>
+<li><span>02</span><h3>Add some sauce.</h3><p>Set your colours, change the motion and try the menu at phone, tablet and desktop sizes.</p></li>
+<li><span>03</span><h3>Serve it up.</h3><p>Hit <b>Copy to Webflow</b>. Select Body in the Designer’s Navigator, paste, then drag the header to the top of the page.</p></li>
+</ol>
+<!--GUIDE-->
+</div></section>
+<section class="section faq" id="faq"><div class="container">
+<h2>FAQ<span>s</span></h2>
+<div>
+<details><summary>Can I edit it after I paste?</summary><p>Yes. Change the links, type and colours in Webflow. Desktop and mobile share one set of links, so you only need to edit them once.</p></details>
+<details><summary>What comes with the menu?</summary><p>Webflow elements and classes, plus two small embeds for motion and keyboard controls. The builder includes a guide to the classes so you can find the part you want to style.</p></details>
+<details><summary>Can I use it outside Webflow?</summary><p>Yes. Go to the workbench and choose HTML, Astro or Stacki under <b>Or as code</b>.</p></details>
+<details><summary>How do I try a different layout?</summary><p>Pick a different layout in the <a href="#workbench">workbench</a>. Your colours and settings come with you. If you’ve already pasted a menu into Webflow, remove that copy and clean up its unused classes before pasting again.</p></details>
+</div></div></section>
+</main>
+<footer><div class="container"><div class="bottom"><a href="https://www.madewithpixels.co.uk/">Made by madewithpixels in Sheffield</a><a href="#top">Back to top ↑</a></div>
+<a href="#workbench" class="big">BUILD YOURS <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></footer>
+<script>/*APP*/</script>
+</body>
+</html>

@@ -1,5 +1,21 @@
 # SmashBurger — Status
 
+## 2 January 2027 — Launch files under version control — Codex
+
+**Changed** R-091. Michael requested a commit in chat. Collected the 51 outstanding launch files. The builder and test suite were already in `567e6d2`.
+
+**Outputs** [Launch artwork and Home handoff](concepts/smash-launch/README.md), including the original prototype, font files and licences, title parts, Webflow records, [variables](concepts/smash-launch/variables.md) and [landscape hero settings](concepts/smash-launch/landscape-hero.md).
+
+**Checked how** Checked JavaScript syntax, parsed 22 SVG and four JSON files, confirmed 15 title parts and built the portable prototype to a temporary file.
+
+**Still open** Local commit only. No push or publication. The original prototype predates current Home.
+
+**Needs Michael** Nothing for this commit.
+
+**Next useful action** Use the Home handoff when editing the Webflow page.
+
+**Reviewed at commit** 567e6d2.
+
 ## 2 January 2027 — Landscape hero alignment — Codex
 
 **Changed** R-091. Michael’s phone screenshot showed three different starting points. Aligned the title, copy and yellow button under the header burger mark on Mobile (L) and Tablet. Moved the introduction’s margin to the right to preserve line length.

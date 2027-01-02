@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="128" viewBox="-4 -6 73 64" color="#090806" fill="#090806"><g transform="rotate(-10 32.5 25.5)">
+<path fill-rule="evenodd" d="M6 20C6 9 19 2 34 2S62 9 62 20Q62 22 60 22H8Q6 22 6 20ZM20 14a2.8 1.6 -38 1 0 .1 0M31 9a2.8 1.6 22 1 0 .1 0M44 13a2.8 1.6 40 1 0 .1 0M33 17a2.5 1.4 -20 1 0 .1 0"/>
+<path d="M6 29Q13 24 20 29T34 29T48 29T62 29" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"/>
+<path d="M6 37H62Q62 49 50 49H18Q6 49 6 37"/>
+</g></svg>

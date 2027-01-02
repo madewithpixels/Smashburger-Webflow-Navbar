@@ -1,0 +1,1134 @@
+{
+  "title": {
+    "id": {
+      "component": "6a7d015abbb1360af4e66968",
+      "element": "4a39a5e7-c4c5-a244-b276-55c438c74db1"
+    },
+    "type": "Block",
+    "styleNames": [
+      "launch-title"
+    ],
+    "attributes": {
+      "role": "heading",
+      "aria-level": "1"
+    },
+    "settings": {
+      "tag": "div",
+      "visibility": true,
+      "block": {
+        "tag": "div"
+      }
+    },
+    "children": [
+      {
+        "id": {
+          "component": "6a7d015abbb1360af4e66968",
+          "element": "7b9b3331-13b1-a7f9-ca85-3e500ff210ce"
+        },
+        "type": "Image",
+        "styleNames": [
+          "launch-type"
+        ],
+        "settings": {
+          "visibility": true,
+          "assetId": "6b39062a3427869127bce3a3",
+          "altText": "SmashBurger"
+        }
+      },
+      {
+        "id": {
+          "component": "6a7d015abbb1360af4e66968",
+          "element": "38ec1311-be2d-3e9c-dca0-4a5c8c748202"
+        },
+        "type": "Image",
+        "styleNames": [
+          "launch-type"
+        ],
+        "attributes": {
+          "aria-hidden": "true"
+        },
+        "settings": {
+          "visibility": true,
+          "assetId": "6b3906413acd862f2ecd1872"
+        }
+      },
+      {
+        "id": {
+          "component": "6a7d015abbb1360af4e66968",
+          "element": "07624764-fc0c-b872-e91a-a62d617f606f"
+        },
+        "type": "Image",
+        "styleNames": [
+          "launch-type"
+        ],
+        "attributes": {
+          "aria-hidden": "true"
+        },
+        "settings": {
+          "visibility": true,
+          "assetId": "6b390641fd53f9a051475a39"
+        }
+      },
+      {
+        "id": {
+          "component": "6a7d015abbb1360af4e66968",
+          "element": "2bd06c23-5f3c-7872-c069-388003fb5820"
+        },
+        "type": "Image",
+        "styleNames": [
+          "launch-type"
+        ],
+        "attributes": {
+          "aria-hidden": "true"
+        },
+        "settings": {
+          "visibility": true,
+          "assetId": "6b390643cd393f03824ec3d2"
+        }
+      },
+      {
+        "id": {
+          "component": "6a7d015abbb1360af4e66968",
+          "element": "0e0521f6-9088-0c7d-3ed6-5e55f90ec9e5"
+        },
+        "type": "Image",
+        "styleNames": [
+          "launch-type"
+        ],
+        "attributes": {
+          "aria-hidden": "true"
+        },
+        "settings": {
+          "visibility": true,
+          "assetId": "6b390643f974903ce9a76ed7"
+        }
+      },
+      {
+        "id": {
+          "component": "6a7d015abbb1360af4e66968",
+          "element": "2ad1d798-5c6a-7965-d85e-29ac6c0a9c26"
+        },
+        "type": "Image",
+        "styleNames": [
+          "launch-type"
+        ],
+        "attributes": {
+          "aria-hidden": "true"
+        },
+        "settings": {
+          "visibility": true,
+          "assetId": "6b39064302086b5003377c0c"
+        }
+      },
+      {
+        "id": {
+          "component": "6a7d015abbb1360af4e66968",
+          "element": "b6753661-9151-b3f7-c8b6-7ba071c32997"
+        },
+        "type": "Image",
+        "styleNames": [
+          "launch-type"
+        ],
+        "attributes": {
+          "aria-hidden": "true"
+        },
+        "settings": {
+          "visibility": true,
+          "assetId": "6b390644d1fe769c64f173ea"
+        }
+      },
+      {
+        "id": {
+          "component": "6a7d015abbb1360af4e66968",
+          "element": "7888bd5f-b053-5f5d-8d59-11fd12d271dd"
+        },
+        "type": "Image",
+        "styleNames": [
+          "launch-type"
+        ],
+        "attributes": {
+          "aria-hidden": "true"
+        },
+        "settings": {
+          "visibility": true,
+          "assetId": "6b3906443acd862f2ecd1a8e"
+        }
+      },
+      {
+        "id": {
+          "component": "6a7d015abbb1360af4e66968",
+          "element": "dc938613-db87-53d7-dd16-d919aafaf401"
+        },
+        "type": "Image",
+        "styleNames": [
+          "launch-type"
+        ],
+        "attributes": {
+          "aria-hidden": "true"
+        },
+        "settings": {
+          "visibility": true,
+          "assetId": "6b39064a80ba591379316b8d"
+        }
+      },
+      {
+        "id": {
+          "component": "6a7d015abbb1360af4e66968",
+          "element": "fe4a7dd0-b268-ea55-9f75-656a5613f4e0"
+        },
+        "type": "Image",
+        "styleNames": [
+          "launch-type"
+        ],
+        "attributes": {
+          "aria-hidden": "true"
+        },
+        "settings": {
+          "visibility": true,
+          "assetId": "6b39064b6c10049cf2c50707"
+        }
+      },
+      {
+        "id": {
+          "component": "6a7d015abbb1360af4e66968",
+          "element": "6462379c-6ed1-948d-ab8f-a59fcae78695"
+        },
+        "type": "Image",
+        "styleNames": [
+          "launch-type"
+        ],
+        "attributes": {
+          "aria-hidden": "true"
+        },
+        "settings": {
+          "visibility": true,
+          "assetId": "6b39064b53dd466934300a16"
+        }
+      },
+      {
+        "id": {
+          "component": "6a7d015abbb1360af4e66968",
+          "element": "dac6c4af-5be2-e704-ba59-84fd757f6e43"
+        },
+        "type": "Image",
+        "styleNames": [
+          "launch-type"
+        ],
+        "attributes": {
+          "aria-hidden": "true"
+        },
+        "settings": {
+          "visibility": true,
+          "assetId": "6b39064ccd393f03824ec8fc"
+        }
+      },
+      {
+        "id": {
+          "component": "6a7d015abbb1360af4e66968",
+          "element": "f63c4ce6-051f-0132-4f95-de2d8c1bc44f"
+        },
+        "type": "Image",
+        "styleNames": [
+          "launch-type"
+        ],
+        "attributes": {
+          "aria-hidden": "true"
+        },
+        "settings": {
+          "visibility": true,
+          "assetId": "6b39064c6c10049cf2c50813"
+        }
+      },
+      {
+        "id": {
+          "component": "6a7d015abbb1360af4e66968",
+          "element": "9f699b09-d3ce-51e6-a108-0587cfc4de3c"
+        },
+        "type": "Image",
+        "styleNames": [
+          "launch-type"
+        ],
+        "attributes": {
+          "aria-hidden": "true"
+        },
+        "settings": {
+          "visibility": true,
+          "assetId": "6b39064c147235f3385c863a"
+        }
+      },
+      {
+        "id": {
+          "component": "6a7d015abbb1360af4e66968",
+          "element": "a0be9a94-c309-b137-8e81-315db785ab6c"
+        },
+        "type": "Image",
+        "styleNames": [
+          "launch-type"
+        ],
+        "attributes": {
+          "aria-hidden": "true"
+        },
+        "settings": {
+          "visibility": true,
+          "assetId": "6b39064c6f971158968f7945"
+        }
+      }
+    ]
+  },
+  "styles": [
+    {
+      "id": "5856bdf7-22a5-afa4-1e29-3ff89bd69873",
+      "name": "launch-title",
+      "isFromLibrary": false,
+      "isComboClass": false,
+      "type": "global",
+      "selector": ".launch-title",
+      "properties": {
+        "base": {
+          "properties": {
+            "position": "relative",
+            "width": "50%",
+            "margin-top": "0px",
+            "margin-bottom": "0px",
+            "aspect-ratio": "554 / 327",
+            "transform": "rotate(-2deg)"
+          }
+        }
+      }
+    },
+    {
+      "id": "18d7e593-740c-ae26-7ec4-ff0d7c1055cd",
+      "name": "launch-type",
+      "isFromLibrary": false,
+      "isComboClass": false,
+      "type": "global",
+      "selector": ".launch-type",
+      "properties": {
+        "base": {
+          "properties": {
+            "position": "absolute",
+            "left": "0px",
+            "top": "0px",
+            "display": "block",
+            "width": "100%",
+            "height": "auto"
+          }
+        }
+      }
+    }
+  ],
+  "interaction": {
+    "id": "i-9040ab7c",
+    "name": "SmashBurger · The first bite",
+    "pageId": "6a7d015abbb1360af4e66968",
+    "scope": {
+      "type": "pages",
+      "value": [
+        "6a7d015abbb1360af4e66968"
+      ]
+    },
+    "triggers": [
+      {
+        "extensionKey": "wf:load",
+        "config": {
+          "control": "play",
+          "controlType": "load"
+        }
+      }
+    ],
+    "timelines": [
+      {
+        "id": "t-d37de301",
+        "name": "Stamp, bounce and settle",
+        "pageId": "6a7d015abbb1360af4e66968",
+        "actions": [
+          {
+            "id": "a1",
+            "name": "SMASH · stamp down",
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6a7d015abbb1360af4e66968",
+                  "7b9b3331-13b1-a7f9-ca85-3e500ff210ce"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              },
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6a7d015abbb1360af4e66968",
+                  "38ec1311-be2d-3e9c-dca0-4a5c8c748202"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              },
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6a7d015abbb1360af4e66968",
+                  "07624764-fc0c-b872-e91a-a62d617f606f"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              },
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6a7d015abbb1360af4e66968",
+                  "2bd06c23-5f3c-7872-c069-388003fb5820"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              },
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6a7d015abbb1360af4e66968",
+                  "0e0521f6-9088-0c7d-3ed6-5e55f90ec9e5"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ],
+            "timing": {
+              "duration": 0.435,
+              "position": 0,
+              "ease": 14,
+              "stagger": {
+                "each": 0.062,
+                "from": "start"
+              }
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "scale": [
+                  1.22,
+                  1
+                ],
+                "rotation": [
+                  "-6deg",
+                  "0deg"
+                ],
+                "transformOrigin": "50% 25%",
+                "yPercent": [
+                  -24,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "id": "a9",
+            "name": "BURGER · spring up",
+            "timing": {
+              "duration": 0.435,
+              "position": 0.3,
+              "stagger": {
+                "each": 0.062,
+                "from": "start"
+              },
+              "ease": 14
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "scale": [
+                  1.22,
+                  1
+                ],
+                "transformOrigin": "50% 75%",
+                "rotation": [
+                  "4deg",
+                  "0deg"
+                ],
+                "yPercent": [
+                  21,
+                  0
+                ]
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6a7d015abbb1360af4e66968",
+                  "2ad1d798-5c6a-7965-d85e-29ac6c0a9c26"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              },
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6a7d015abbb1360af4e66968",
+                  "b6753661-9151-b3f7-c8b6-7ba071c32997"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              },
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6a7d015abbb1360af4e66968",
+                  "7888bd5f-b053-5f5d-8d59-11fd12d271dd"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              },
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6a7d015abbb1360af4e66968",
+                  "dc938613-db87-53d7-dd16-d919aafaf401"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              },
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6a7d015abbb1360af4e66968",
+                  "fe4a7dd0-b268-ea55-9f75-656a5613f4e0"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              },
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6a7d015abbb1360af4e66968",
+                  "6462379c-6ed1-948d-ab8f-a59fcae78695"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          },
+          {
+            "id": "a10",
+            "name": "S · big sparkle",
+            "timing": {
+              "duration": 0.5,
+              "position": 0.49,
+              "ease": 14
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "scale": [
+                  0.02,
+                  1
+                ],
+                "rotation": [
+                  "-125deg",
+                  "0deg"
+                ],
+                "transformOrigin": "14.4404% 7.3394%"
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6a7d015abbb1360af4e66968",
+                  "dac6c4af-5be2-e704-ba59-84fd757f6e43"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          },
+          {
+            "id": "a11",
+            "name": "S · little sparkle",
+            "timing": {
+              "duration": 0.38,
+              "position": 0.63,
+              "ease": 14
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "scale": [
+                  0.02,
+                  1
+                ],
+                "rotation": [
+                  "98deg",
+                  "0deg"
+                ],
+                "transformOrigin": "18.7726% 12.5382%"
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6a7d015abbb1360af4e66968",
+                  "f63c4ce6-051f-0132-4f95-de2d8c1bc44f"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          },
+          {
+            "id": "a12",
+            "name": "R · big sparkle",
+            "timing": {
+              "duration": 0.5,
+              "position": 1.01,
+              "ease": 14
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "scale": [
+                  0.02,
+                  1
+                ],
+                "rotation": [
+                  "-125deg",
+                  "0deg"
+                ],
+                "transformOrigin": "85.1986% 67.5841%"
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6a7d015abbb1360af4e66968",
+                  "9f699b09-d3ce-51e6-a108-0587cfc4de3c"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          },
+          {
+            "id": "a13",
+            "name": "R · little sparkle",
+            "timing": {
+              "duration": 0.38,
+              "position": 0.91,
+              "ease": 14
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "scale": [
+                  0.02,
+                  1
+                ],
+                "rotation": [
+                  "98deg",
+                  "0deg"
+                ],
+                "transformOrigin": "82.1300% 60.2446%"
+              }
+            },
+            "targets": [
+              {
+                "extensionKey": "wf:inst",
+                "value": [
+                  "6a7d015abbb1360af4e66968",
+                  "a0be9a94-c309-b137-8e81-315db785ab6c"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ]
+          },
+          {
+            "id": "a2",
+            "name": "Bound in from the right",
+            "targets": [
+              {
+                "extensionKey": "wf:class",
+                "value": [
+                  "371e796f-e1e9-e6d9-120b-0a17b7e6ce11"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ],
+            "timing": {
+              "duration": 0.68,
+              "position": 0.1,
+              "ease": 14
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "opacity": [
+                  "0%",
+                  "100%"
+                ],
+                "xPercent": [
+                  88,
+                  0
+                ],
+                "rotation": [
+                  "22deg",
+                  "0deg"
+                ]
+              }
+            }
+          },
+          {
+            "id": "a3",
+            "name": "Land on the front foot",
+            "targets": [
+              {
+                "extensionKey": "wf:class",
+                "value": [
+                  "371e796f-e1e9-e6d9-120b-0a17b7e6ce11"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ],
+            "timing": {
+              "duration": 0.74,
+              "position": 0.1,
+              "ease": 17
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "y": [
+                  "-110px",
+                  "0px"
+                ]
+              }
+            }
+          },
+          {
+            "id": "a4",
+            "name": "Stamp the badge",
+            "targets": [
+              {
+                "extensionKey": "wf:class",
+                "value": [
+                  "a39b3660-bd16-767e-6a03-ee83b0d0f247"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ],
+            "timing": {
+              "duration": 0.32,
+              "position": 0.51,
+              "ease": 14
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "scale": [
+                  1.9,
+                  1
+                ],
+                "rotation": [
+                  "28deg",
+                  "-13deg"
+                ],
+                "opacity": [
+                  "0%",
+                  "100%"
+                ]
+              }
+            }
+          },
+          {
+            "id": "a5",
+            "name": "Flash the stars",
+            "targets": [
+              {
+                "extensionKey": "wf:class",
+                "value": [
+                  "7bb97c4a-5c58-0996-0d0d-98c0fe0e83d0"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ],
+            "timing": {
+              "duration": 0.43,
+              "position": 0.55,
+              "ease": 14
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "scale": [
+                  0.65,
+                  1
+                ],
+                "opacity": [
+                  "0%",
+                  "100%"
+                ]
+              }
+            }
+          },
+          {
+            "id": "a6",
+            "name": "Bring in the strapline",
+            "targets": [
+              {
+                "extensionKey": "wf:class",
+                "value": [
+                  "1302eec7-94b2-810c-a55e-e429163cf7a2"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ],
+            "timing": {
+              "duration": 0.42,
+              "position": 0.25,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "y": [
+                  "24px",
+                  "0px"
+                ],
+                "opacity": [
+                  "0%",
+                  "100%"
+                ]
+              }
+            }
+          },
+          {
+            "id": "a7",
+            "name": "Pop the buttons up",
+            "targets": [
+              {
+                "extensionKey": "wf:class",
+                "value": [
+                  "84d4c269-f3d1-19d2-3c11-013d82ed1fe0"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ],
+            "timing": {
+              "duration": 0.45,
+              "position": 0.36,
+              "ease": 14
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "y": [
+                  "20px",
+                  "0px"
+                ],
+                "opacity": [
+                  "0%",
+                  "100%"
+                ]
+              }
+            }
+          },
+          {
+            "id": "a8",
+            "name": "Slide in the strip",
+            "targets": [
+              {
+                "extensionKey": "wf:class",
+                "value": [
+                  "e33f1611-cf2b-bc12-6cd3-046a5cfc4ea4"
+                ],
+                "filterContext": {
+                  "relationship": "none",
+                  "filterBy": [
+                    "wf:class",
+                    []
+                  ],
+                  "firstMatchOnly": false
+                }
+              }
+            ],
+            "timing": {
+              "duration": 0.45,
+              "position": 0.42,
+              "ease": 8
+            },
+            "tt": 2,
+            "properties": {
+              "wf:transform": {
+                "y": [
+                  "64px",
+                  "0px"
+                ],
+                "opacity": [
+                  "0%",
+                  "100%"
+                ]
+              }
+            }
+          }
+        ],
+        "version": 2
+      }
+    ],
+    "conditionalPlayback": [
+      {
+        "type": "prefers-reduced-motion",
+        "behavior": "dont-animate"
+      }
+    ],
+    "version": 2
+  },
+  "images": [
+    {
+      "name": "01 · S",
+      "file": "sb-sign-01-s.svg",
+      "assetId": "6b39062a3427869127bce3a3",
+      "element": "7b9b3331-13b1-a7f9-ca85-3e500ff210ce"
+    },
+    {
+      "name": "02 · M",
+      "file": "sb-sign-02-m.svg",
+      "assetId": "6b3906413acd862f2ecd1872",
+      "element": "38ec1311-be2d-3e9c-dca0-4a5c8c748202"
+    },
+    {
+      "name": "03 · A",
+      "file": "sb-sign-03-a.svg",
+      "assetId": "6b390641fd53f9a051475a39",
+      "element": "07624764-fc0c-b872-e91a-a62d617f606f"
+    },
+    {
+      "name": "04 · S",
+      "file": "sb-sign-04-s.svg",
+      "assetId": "6b390643cd393f03824ec3d2",
+      "element": "2bd06c23-5f3c-7872-c069-388003fb5820"
+    },
+    {
+      "name": "05 · H",
+      "file": "sb-sign-05-h.svg",
+      "assetId": "6b390643f974903ce9a76ed7",
+      "element": "0e0521f6-9088-0c7d-3ed6-5e55f90ec9e5"
+    },
+    {
+      "name": "06 · B",
+      "file": "sb-sign-06-b.svg",
+      "assetId": "6b39064302086b5003377c0c",
+      "element": "2ad1d798-5c6a-7965-d85e-29ac6c0a9c26"
+    },
+    {
+      "name": "07 · U",
+      "file": "sb-sign-07-u.svg",
+      "assetId": "6b390644d1fe769c64f173ea",
+      "element": "b6753661-9151-b3f7-c8b6-7ba071c32997"
+    },
+    {
+      "name": "08 · R",
+      "file": "sb-sign-08-r.svg",
+      "assetId": "6b3906443acd862f2ecd1a8e",
+      "element": "7888bd5f-b053-5f5d-8d59-11fd12d271dd"
+    },
+    {
+      "name": "09 · G",
+      "file": "sb-sign-09-g.svg",
+      "assetId": "6b39064a80ba591379316b8d",
+      "element": "dc938613-db87-53d7-dd16-d919aafaf401"
+    },
+    {
+      "name": "10 · E",
+      "file": "sb-sign-10-e.svg",
+      "assetId": "6b39064b6c10049cf2c50707",
+      "element": "fe4a7dd0-b268-ea55-9f75-656a5613f4e0"
+    },
+    {
+      "name": "11 · R",
+      "file": "sb-sign-11-r.svg",
+      "assetId": "6b39064b53dd466934300a16",
+      "element": "6462379c-6ed1-948d-ab8f-a59fcae78695"
+    },
+    {
+      "name": "12 · Glint-1",
+      "file": "sb-sign-12-glint-1.svg",
+      "assetId": "6b39064ccd393f03824ec8fc",
+      "element": "dac6c4af-5be2-e704-ba59-84fd757f6e43"
+    },
+    {
+      "name": "13 · Glint-2",
+      "file": "sb-sign-13-glint-2.svg",
+      "assetId": "6b39064c6c10049cf2c50813",
+      "element": "f63c4ce6-051f-0132-4f95-de2d8c1bc44f"
+    },
+    {
+      "name": "14 · Glint-3",
+      "file": "sb-sign-14-glint-3.svg",
+      "assetId": "6b39064c147235f3385c863a",
+      "element": "9f699b09-d3ce-51e6-a108-0587cfc4de3c"
+    },
+    {
+      "name": "15 · Glint-4",
+      "file": "sb-sign-15-glint-4.svg",
+      "assetId": "6b39064c6f971158968f7945",
+      "element": "a0be9a94-c309-b137-8e81-315db785ab6c"
+    }
+  ]
+}

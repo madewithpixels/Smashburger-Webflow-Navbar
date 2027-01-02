@@ -1,0 +1,520 @@
+{
+  "id": "i-417a578b",
+  "name": "SmashBurger · Title twinkles",
+  "pageId": "6a7d015abbb1360af4e66968",
+  "scope": {
+    "type": "pages",
+    "value": [
+      "6a7d015abbb1360af4e66968"
+    ]
+  },
+  "triggers": [
+    {
+      "extensionKey": "wf:load",
+      "config": {
+        "control": "play",
+        "controlType": "load"
+      }
+    }
+  ],
+  "timelines": [
+    {
+      "id": "t-7e39622b",
+      "name": "S and R · alternating glints",
+      "pageId": "6a7d015abbb1360af4e66968",
+      "actions": [
+        {
+          "id": "shine11",
+          "name": "S · big sparkle · dip",
+          "timing": {
+            "duration": 0.28,
+            "position": 1.63,
+            "ease": 4
+          },
+          "tt": 0,
+          "properties": {
+            "wf:transform": {
+              "scale": [
+                null,
+                0.38
+              ],
+              "rotation": [
+                null,
+                "68deg"
+              ],
+              "transformOrigin": "14.4404% 7.3394%"
+            }
+          },
+          "targets": [
+            {
+              "extensionKey": "wf:inst",
+              "value": [
+                "6a7d015abbb1360af4e66968",
+                "dac6c4af-5be2-e704-ba59-84fd757f6e43"
+              ],
+              "filterContext": {
+                "relationship": "none",
+                "filterBy": [
+                  "wf:class",
+                  []
+                ],
+                "firstMatchOnly": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "shine12",
+          "name": "S · big sparkle · flash",
+          "timing": {
+            "duration": 0.34,
+            "position": 1.91,
+            "ease": 0
+          },
+          "tt": 0,
+          "properties": {
+            "wf:transform": {
+              "scale": [
+                null,
+                1.19
+              ],
+              "rotation": [
+                null,
+                "294deg"
+              ],
+              "transformOrigin": "14.4404% 7.3394%"
+            }
+          },
+          "targets": [
+            {
+              "extensionKey": "wf:inst",
+              "value": [
+                "6a7d015abbb1360af4e66968",
+                "dac6c4af-5be2-e704-ba59-84fd757f6e43"
+              ],
+              "filterContext": {
+                "relationship": "none",
+                "filterBy": [
+                  "wf:class",
+                  []
+                ],
+                "firstMatchOnly": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "shine13",
+          "name": "S · big sparkle · settle",
+          "timing": {
+            "duration": 0.44,
+            "position": 2.25,
+            "ease": 8
+          },
+          "tt": 0,
+          "properties": {
+            "wf:transform": {
+              "scale": [
+                null,
+                1
+              ],
+              "rotation": [
+                null,
+                "360deg"
+              ],
+              "transformOrigin": "14.4404% 7.3394%"
+            }
+          },
+          "targets": [
+            {
+              "extensionKey": "wf:inst",
+              "value": [
+                "6a7d015abbb1360af4e66968",
+                "dac6c4af-5be2-e704-ba59-84fd757f6e43"
+              ],
+              "filterContext": {
+                "relationship": "none",
+                "filterBy": [
+                  "wf:class",
+                  []
+                ],
+                "firstMatchOnly": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "shine21",
+          "name": "S · little sparkle · dip",
+          "timing": {
+            "duration": 0.28,
+            "position": 1.8,
+            "ease": 4
+          },
+          "tt": 0,
+          "properties": {
+            "wf:transform": {
+              "scale": [
+                null,
+                0.12
+              ],
+              "rotation": [
+                null,
+                "-68deg"
+              ],
+              "transformOrigin": "18.7726% 12.5382%"
+            }
+          },
+          "targets": [
+            {
+              "extensionKey": "wf:inst",
+              "value": [
+                "6a7d015abbb1360af4e66968",
+                "f63c4ce6-051f-0132-4f95-de2d8c1bc44f"
+              ],
+              "filterContext": {
+                "relationship": "none",
+                "filterBy": [
+                  "wf:class",
+                  []
+                ],
+                "firstMatchOnly": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "shine22",
+          "name": "S · little sparkle · flash",
+          "timing": {
+            "duration": 0.34,
+            "position": 2.08,
+            "ease": 0
+          },
+          "tt": 0,
+          "properties": {
+            "wf:transform": {
+              "scale": [
+                null,
+                1.45
+              ],
+              "rotation": [
+                null,
+                "-294deg"
+              ],
+              "transformOrigin": "18.7726% 12.5382%"
+            }
+          },
+          "targets": [
+            {
+              "extensionKey": "wf:inst",
+              "value": [
+                "6a7d015abbb1360af4e66968",
+                "f63c4ce6-051f-0132-4f95-de2d8c1bc44f"
+              ],
+              "filterContext": {
+                "relationship": "none",
+                "filterBy": [
+                  "wf:class",
+                  []
+                ],
+                "firstMatchOnly": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "shine23",
+          "name": "S · little sparkle · settle",
+          "timing": {
+            "duration": 0.44,
+            "position": 2.42,
+            "ease": 8
+          },
+          "tt": 0,
+          "properties": {
+            "wf:transform": {
+              "scale": [
+                null,
+                1
+              ],
+              "rotation": [
+                null,
+                "-360deg"
+              ],
+              "transformOrigin": "18.7726% 12.5382%"
+            }
+          },
+          "targets": [
+            {
+              "extensionKey": "wf:inst",
+              "value": [
+                "6a7d015abbb1360af4e66968",
+                "f63c4ce6-051f-0132-4f95-de2d8c1bc44f"
+              ],
+              "filterContext": {
+                "relationship": "none",
+                "filterBy": [
+                  "wf:class",
+                  []
+                ],
+                "firstMatchOnly": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "shine31",
+          "name": "R · big sparkle · dip",
+          "timing": {
+            "duration": 0.28,
+            "position": 3.54,
+            "ease": 4
+          },
+          "tt": 0,
+          "properties": {
+            "wf:transform": {
+              "scale": [
+                null,
+                0.38
+              ],
+              "rotation": [
+                null,
+                "68deg"
+              ],
+              "transformOrigin": "85.1986% 67.5841%"
+            }
+          },
+          "targets": [
+            {
+              "extensionKey": "wf:inst",
+              "value": [
+                "6a7d015abbb1360af4e66968",
+                "9f699b09-d3ce-51e6-a108-0587cfc4de3c"
+              ],
+              "filterContext": {
+                "relationship": "none",
+                "filterBy": [
+                  "wf:class",
+                  []
+                ],
+                "firstMatchOnly": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "shine32",
+          "name": "R · big sparkle · flash",
+          "timing": {
+            "duration": 0.34,
+            "position": 3.82,
+            "ease": 0
+          },
+          "tt": 0,
+          "properties": {
+            "wf:transform": {
+              "scale": [
+                null,
+                1.19
+              ],
+              "rotation": [
+                null,
+                "294deg"
+              ],
+              "transformOrigin": "85.1986% 67.5841%"
+            }
+          },
+          "targets": [
+            {
+              "extensionKey": "wf:inst",
+              "value": [
+                "6a7d015abbb1360af4e66968",
+                "9f699b09-d3ce-51e6-a108-0587cfc4de3c"
+              ],
+              "filterContext": {
+                "relationship": "none",
+                "filterBy": [
+                  "wf:class",
+                  []
+                ],
+                "firstMatchOnly": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "shine33",
+          "name": "R · big sparkle · settle",
+          "timing": {
+            "duration": 0.44,
+            "position": 4.16,
+            "ease": 8
+          },
+          "tt": 0,
+          "properties": {
+            "wf:transform": {
+              "scale": [
+                null,
+                1
+              ],
+              "rotation": [
+                null,
+                "360deg"
+              ],
+              "transformOrigin": "85.1986% 67.5841%"
+            }
+          },
+          "targets": [
+            {
+              "extensionKey": "wf:inst",
+              "value": [
+                "6a7d015abbb1360af4e66968",
+                "9f699b09-d3ce-51e6-a108-0587cfc4de3c"
+              ],
+              "filterContext": {
+                "relationship": "none",
+                "filterBy": [
+                  "wf:class",
+                  []
+                ],
+                "firstMatchOnly": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "shine41",
+          "name": "R · little sparkle · dip",
+          "timing": {
+            "duration": 0.28,
+            "position": 3.36,
+            "ease": 4
+          },
+          "tt": 0,
+          "properties": {
+            "wf:transform": {
+              "scale": [
+                null,
+                0.12
+              ],
+              "rotation": [
+                null,
+                "-68deg"
+              ],
+              "transformOrigin": "82.1300% 60.2446%"
+            }
+          },
+          "targets": [
+            {
+              "extensionKey": "wf:inst",
+              "value": [
+                "6a7d015abbb1360af4e66968",
+                "a0be9a94-c309-b137-8e81-315db785ab6c"
+              ],
+              "filterContext": {
+                "relationship": "none",
+                "filterBy": [
+                  "wf:class",
+                  []
+                ],
+                "firstMatchOnly": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "shine42",
+          "name": "R · little sparkle · flash",
+          "timing": {
+            "duration": 0.34,
+            "position": 3.64,
+            "ease": 0
+          },
+          "tt": 0,
+          "properties": {
+            "wf:transform": {
+              "scale": [
+                null,
+                1.45
+              ],
+              "rotation": [
+                null,
+                "-294deg"
+              ],
+              "transformOrigin": "82.1300% 60.2446%"
+            }
+          },
+          "targets": [
+            {
+              "extensionKey": "wf:inst",
+              "value": [
+                "6a7d015abbb1360af4e66968",
+                "a0be9a94-c309-b137-8e81-315db785ab6c"
+              ],
+              "filterContext": {
+                "relationship": "none",
+                "filterBy": [
+                  "wf:class",
+                  []
+                ],
+                "firstMatchOnly": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "shine43",
+          "name": "R · little sparkle · settle",
+          "timing": {
+            "duration": 0.44,
+            "position": 3.98,
+            "ease": 8
+          },
+          "tt": 0,
+          "properties": {
+            "wf:transform": {
+              "scale": [
+                null,
+                1
+              ],
+              "rotation": [
+                null,
+                "-360deg"
+              ],
+              "transformOrigin": "82.1300% 60.2446%"
+            }
+          },
+          "targets": [
+            {
+              "extensionKey": "wf:inst",
+              "value": [
+                "6a7d015abbb1360af4e66968",
+                "a0be9a94-c309-b137-8e81-315db785ab6c"
+              ],
+              "filterContext": {
+                "relationship": "none",
+                "filterBy": [
+                  "wf:class",
+                  []
+                ],
+                "firstMatchOnly": false
+              }
+            }
+          ]
+        }
+      ],
+      "settings": {
+        "repeat": -1
+      },
+      "version": 1
+    }
+  ],
+  "conditionalPlayback": [
+    {
+      "type": "prefers-reduced-motion",
+      "behavior": "dont-animate"
+    }
+  ],
+  "version": 1
+}

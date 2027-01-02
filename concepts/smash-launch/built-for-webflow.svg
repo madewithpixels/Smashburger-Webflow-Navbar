@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 150 150" role="img" aria-label="Built for Webflow">
+<symbol id="burst" viewBox="0 0 50 50"><path stroke="currentColor" stroke-width="8" d="M25 0V50M0 25H50M7 7L43 43M7 43L43 7"/></symbol><path d="M75 3 A72 72 0 1 1 74.99 3Z" stroke="black" stroke-width="3.5" fill="#ffdf19"/>
+<path id="top-ring" fill="none" d="M20 75a55 55 0 0 1 110 0"/>
+<path id="lower-ring" fill="none" d="M10 75a65 65 0 0 0 130 0"/>
+<text text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="bold" letter-spacing="2" stroke="black" stroke-width=".8"><textPath startOffset="50%" href="#top-ring">BUILT FOR</textPath></text>
+<text text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="bold" letter-spacing="2" stroke="black" stroke-width=".8"><textPath startOffset="50%" href="#lower-ring">WEBFLOW</textPath></text>
+<path d="M116 51 90 101H65l11-21h-.5Q62 98 36 101V80s17-1 26-11H36V51h27v15l9-15h20L81 72h.5L94 51Z"/>
+<use href="#burst" x="9" y="66" width="16" height="16"/><use href="#burst" x="125" y="66" width="16" height="16"/>
+</svg>
